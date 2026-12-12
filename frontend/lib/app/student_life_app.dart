@@ -98,7 +98,6 @@ class _StudentLifeAppState extends State<StudentLifeApp> {
     _gardenRoute.value = widget.initialRoute;
     _popup.value = false;
     _gardenObserver = GardenRouteObserver(_gardenRoute, _popup);
-    _garden.sound = false;
   }
 
   void _detach(CloudSyncController? cloud) {
@@ -204,8 +203,6 @@ class _CloudRouteObserver extends NavigatorObserver {
     final name = topRoute.settings.name;
     final safe =
         name == AppRoutes.home ||
-        name == AppRoutes.bedroom ||
-        name == AppRoutes.menu ||
         GardenRoutes.hubs.contains(name) ||
         name == CloudPage.route;
     cloud.routeChanged(safe: safe);

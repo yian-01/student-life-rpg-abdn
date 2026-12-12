@@ -26,11 +26,10 @@ args = parser.parse_args()
 root = args.root.resolve(strict=True)
 required = {
     'index.html', 'main.dart.js', 'flutter_bootstrap.js', 'flutter.js',
-    'student_life_browser.js', 'garden_audio.js', 'assets/FontManifest.json',
-    'assets/assets/garden/plants.json', 'assets/assets/garden/blossom.png',
+    'student_life_browser.js', 'assets/FontManifest.json',
     'assets/assets/fonts/GardenSerif-Regular.ttf',
     'assets/assets/fonts/OFL.txt', 'assets/assets/fonts/PROVENANCE.txt',
-    'assets/assets/garden/PROVENANCE.txt', 'assets/NOTICES',
+    'assets/NOTICES',
     'canvaskit/canvaskit.wasm',
 }
 index = root / 'index.html'

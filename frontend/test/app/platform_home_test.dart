@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:student_life_rpg/app/app_data.dart';
 import 'package:student_life_rpg/app/garden/garden_routes.dart';
-import 'package:student_life_rpg/app/garden/garden_scene.dart';
 import 'package:student_life_rpg/app/student_life_app.dart';
 import 'package:student_life_rpg/features/schedule/models/task.dart';
 import 'package:student_life_rpg/features/schedule/repositories/in_memory_task_repository.dart';
@@ -26,7 +25,6 @@ void main() {
     addTearDown(campus.dispose);
     AppData.useCampusData(campus);
     AppData.useTaskRepository(InMemoryTaskRepository());
-    await tester.runAsync(() => GardenArtwork.load());
     await tester.pumpWidget(
       MediaQuery(
         data: MediaQueryData(
@@ -68,7 +66,7 @@ void main() {
     tester,
   ) async {
     await prepare(tester, 390, scale: 1.4);
-    expect(find.byType(GardenScene), findsOneWidget);
+    expect(find.byType(GardenLandingPage), findsOneWidget);
     expect(find.text('添加第一门课程'), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
     expect(tester.takeException(), isNull);

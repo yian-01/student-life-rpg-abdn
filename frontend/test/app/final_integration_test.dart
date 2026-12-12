@@ -242,7 +242,7 @@ void main() {
     const Size(390, 844),
     const Size(1600, 900),
   ]) {
-    testWidgets('Hall doors fit $size with enlarged text', (tester) async {
+    testWidgets('Tool groups fit $size with enlarged text', (tester) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
@@ -255,13 +255,19 @@ void main() {
             ).copyWith(textScaler: const TextScaler.linear(1.5)),
             child: child!,
           ),
-          initialRoute: AppRoutes.menu,
+          initialRoute: '/garden/more',
           onGenerateRoute: AppRoutes.generateRoute,
         ),
       );
       await tester.pumpAndSettle();
-      for (final id in ['schedule', 'gpa', 'finance', 'dashboard']) {
-        expect(find.byKey(Key('door-$id')), findsOneWidget);
+      for (final id in [
+        '/focus',
+        '/today',
+        '/dashboard',
+        '/people',
+        '/backup',
+      ]) {
+        expect(find.byKey(ValueKey('garden-tool-$id')), findsOneWidget);
       }
       expect(find.byType(NavigationBar), findsNothing);
       expect(find.byType(AppBar), findsNothing);

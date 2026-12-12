@@ -15,8 +15,13 @@ abstract final class GardenRoutes {
   static const receipts = '/finance/receipts';
   static const hubs = ['/', study, days, finance, more];
   static const names = ['首页', '学业', '日程', '财务', '更多'];
-  static const plants = ['cherry', 'maple', 'bush', 'ginkgo', 'bamboo'];
-  static const english = ['HOME', 'STUDY', 'DAYS', 'LIVING', 'LITTLE THINGS'];
+  static const english = [
+    'HOME',
+    'STUDY',
+    'DAYS',
+    'LIVING',
+    'TOOLS & PERSONAL',
+  ];
   static const intros = [
     '今天，也慢慢来。',
     '把好奇心，慢慢养大。',
@@ -38,10 +43,8 @@ abstract final class GardenRoutes {
     [
       ('专注计时', '/focus'),
       ('备份与恢复', '/backup'),
-      ('像素房间', '/bedroom'),
       ('今日规划', '/today'),
       ('数据概览', '/dashboard'),
-      ('像素大厅', '/menu'),
       ('个人资料与好友', '/people'),
     ],
   ];
@@ -79,125 +82,183 @@ class GardenRouteObserver extends NavigatorObserver {
 class GardenLandingPage extends StatelessWidget {
   const GardenLandingPage({super.key, this.section = 0});
   final int section;
+
+  static const descriptions = <String, String>{
+    '/academic': '学期、课程与课表导入',
+    '/gpa': '成绩记录与目标绩点试算',
+    '/assignments': '截止时间与提交状态',
+    '/exams': '时间、地点与考试安排',
+    '/week': '一周课程与日程总览',
+    '/todo': '优先级、截止时间与子步骤',
+    '/events': '活动与个人时间安排',
+    '/schedule': '按日期查看与调整安排',
+    '/finance': '记录收入、支出与报销',
+    '/finance/statistics': '了解每周收支变化',
+    '/finance/categories': '管理收支分类',
+    '/finance/budgets': '设定分类预算',
+    '/finance/receipts': '查找票据与报销记录',
+    '/focus': '选择时长，专注一件事',
+    '/today': '查看接下来的安排与截止事项',
+    '/dashboard': '汇总任务、学业与账本',
+    '/people': '编辑资料、添加好友与私信',
+    '/backup': '导出数据或从文件恢复',
+  };
+
   @override
   Widget build(BuildContext context) => Scaffold(
     body: LayoutBuilder(
       builder: (context, box) {
         final theme = Theme.of(context);
-        if (section == 0) {
-          final date = DateTime.now();
-          const weekdays = ['一', '二', '三', '四', '五', '六', '日'];
-          return Align(
-            alignment: const Alignment(0, -.65),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '今天，也慢慢来。',
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w300,
-                    letterSpacing: 3,
-                  ),
-                ),
-                const SizedBox(height: 9),
-                Text(
-                  '${date.month} 月 ${date.day} 日 · 星期${weekdays[date.weekday - 1]}',
-                  style: theme.textTheme.bodySmall,
-                ),
-                const SizedBox(height: 20),
-                const Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 32),
-                  child: GardenHomeSummary(),
-                ),
-              ],
-            ),
-          );
-        }
-        final entries = GardenRoutes.tools[section];
-        final compact = box.maxWidth < 760;
-        final contentWidth = compact ? box.maxWidth - 56 : box.maxWidth * .34;
-        return Stack(
+        final width = box.maxWidth < 760 ? box.maxWidth - 56 : 760.0;
+        final tileWidth = width < 460 ? width : (width - 28) / 2;
+        Widget entries(Iterable<(String, String)> rows) => Wrap(
+          spacing: 28,
+          runSpacing: 10,
           children: [
-            Positioned(
-              left: compact ? 28 : box.maxWidth * .21,
-              top: compact ? 100 : box.maxHeight * .24,
-              bottom: compact ? box.maxHeight * .36 : 24,
-              width: contentWidth,
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      '0${section + 1} / ${GardenRoutes.english[section]}',
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        letterSpacing: 2,
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    Text(
-                      GardenRoutes.names[section],
-                      style: theme.textTheme.headlineMedium,
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      GardenRoutes.intros[section],
-                      style: theme.textTheme.bodySmall?.copyWith(fontSize: 14),
-                    ),
-                    SizedBox(height: compact ? 24 : 42),
-                    Wrap(
-                      spacing: 18,
-                      runSpacing: 18,
-                      children: [
-                        for (var i = 0; i < entries.length; i++)
-                          SizedBox(
-                            width: (contentWidth - 18) / 2,
-                            child: TextButton(
-                              key: ValueKey('garden-tool-${entries[i].$2}'),
-                              style: TextButton.styleFrom(
-                                alignment: Alignment.centerLeft,
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: 8,
-                                ),
-                                foregroundColor: theme.colorScheme.onSurface,
-                              ),
-                              onPressed: () => Navigator.of(
-                                context,
-                              ).pushNamed(entries[i].$2),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    '0${i + 1}',
-                                    style: theme.textTheme.bodySmall?.copyWith(
-                                      color: theme.colorScheme.onSurfaceVariant
-                                          .withValues(alpha: .55),
-                                    ),
-                                  ),
-                                  const SizedBox(width: 11),
-                                  Flexible(
-                                    child: Text(
-                                      entries[i].$1,
-                                      style: const TextStyle(
-                                        fontSize: 14,
-                                        letterSpacing: 2,
-                                        fontWeight: FontWeight.w300,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ],
+            for (final row in rows)
+              SizedBox(
+                width: tileWidth,
+                child: GardenToolLink(
+                  title: row.$1,
+                  description: descriptions[row.$2] ?? '',
+                  route: row.$2,
                 ),
               ),
-            ),
           ],
+        );
+        Widget group(String title, List<String> routes) => Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+            const SizedBox(height: 12),
+            entries([
+              for (final route in routes)
+                GardenRoutes.tools[section].firstWhere(
+                  (row) => row.$2 == route,
+                ),
+            ]),
+          ],
+        );
+        final date = DateTime.now();
+        const weekdays = ['一', '二', '三', '四', '五', '六', '日'];
+        return Align(
+          alignment: Alignment.topCenter,
+          child: SizedBox(
+            width: width,
+            child: SingleChildScrollView(
+              padding: EdgeInsets.only(
+                top: box.maxHeight < 500 ? 76 : 128,
+                bottom: 44,
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    section == 0
+                        ? 'KEYULIFE / TODAY'
+                        : GardenRoutes.english[section],
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      letterSpacing: 2,
+                    ),
+                  ),
+                  const SizedBox(height: 18),
+                  Text(
+                    section == 0
+                        ? '今天，也慢慢来。'
+                        : section == 4
+                        ? '工具与个人'
+                        : GardenRoutes.names[section],
+                    style: theme.textTheme.headlineMedium,
+                  ),
+                  const SizedBox(height: 16),
+                  Text(
+                    section == 0
+                        ? '${date.month} 月 ${date.day} 日 · 星期${weekdays[date.weekday - 1]}'
+                        : GardenRoutes.intros[section],
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  const SizedBox(height: 36),
+                  if (section == 0)
+                    const GardenHomeSummary()
+                  else if (section == 4) ...[
+                    group('学习与规划', ['/today', '/focus', '/dashboard']),
+                    const SizedBox(height: 32),
+                    group('账号与数据', ['/people', '/backup']),
+                  ] else
+                    entries(GardenRoutes.tools[section]),
+                ],
+              ),
+            ),
+          ),
         );
       },
     ),
   );
+}
+
+class GardenToolLink extends StatefulWidget {
+  const GardenToolLink({
+    super.key,
+    required this.title,
+    required this.description,
+    required this.route,
+  });
+  final String title, description, route;
+  @override
+  State<GardenToolLink> createState() => _GardenToolLinkState();
+}
+
+class _GardenToolLinkState extends State<GardenToolLink> {
+  bool _hover = false, _focus = false;
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final active = _hover || _focus;
+    return MouseRegion(
+      onEnter: (_) => setState(() => _hover = true),
+      onExit: (_) => setState(() => _hover = false),
+      child: FocusableActionDetector(
+        onShowFocusHighlight: (v) => setState(() => _focus = v),
+        child: AnimatedContainer(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 160),
+          padding: EdgeInsets.only(left: active ? 6 : 0),
+          decoration: BoxDecoration(
+            border: Border(
+              bottom: BorderSide(
+                color: active
+                    ? theme.colorScheme.primary
+                    : theme.colorScheme.outlineVariant,
+              ),
+            ),
+          ),
+          child: TextButton(
+            key: ValueKey('garden-tool-${widget.route}'),
+            style: TextButton.styleFrom(
+              alignment: Alignment.centerLeft,
+              padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+            ),
+            onPressed: () => Navigator.of(context).pushNamed(widget.route),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.title,
+                  style: theme.textTheme.titleMedium?.copyWith(fontSize: 17),
+                ),
+                const SizedBox(height: 7),
+                Text(widget.description, style: theme.textTheme.bodySmall),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

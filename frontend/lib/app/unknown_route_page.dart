@@ -20,8 +20,8 @@ class UnknownRoutePage extends StatelessWidget {
             FilledButton(
               onPressed: () => Navigator.of(
                 context,
-              ).pushNamedAndRemoveUntil(AppRoutes.bedroom, (_) => false),
-              child: const Text('回到卧室'),
+              ).pushNamedAndRemoveUntil(AppRoutes.home, (_) => false),
+              child: const Text('返回首页'),
             ),
           ],
         ),

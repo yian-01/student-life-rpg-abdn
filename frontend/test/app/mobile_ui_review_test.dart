@@ -11,7 +11,6 @@ import 'package:student_life_rpg/features/academic/models/semester.dart';
 import 'package:student_life_rpg/features/academic/models/course.dart';
 import 'package:student_life_rpg/features/academic/models/course_slot.dart';
 import 'package:student_life_rpg/features/schedule/models/event.dart';
-import 'package:student_life_rpg/features/menu/presentation/menu_page.dart';
 import 'package:student_life_rpg/app/app_routes.dart';
 import 'package:student_life_rpg/app/student_life_app.dart';
 import 'package:student_life_rpg/features/finance/finance_memory_scope.dart';
@@ -41,11 +40,6 @@ void main() {
   tearDown(FinanceMemoryScope.resetShared);
 
   final cases = <(String, String, Size)>[
-    ('bedroom-390', AppRoutes.bedroom, const Size(390, 844)),
-    ('menu-360', AppRoutes.menu, const Size(360, 800)),
-    ('menu-390', AppRoutes.menu, const Size(390, 844)),
-    ('menu-430', AppRoutes.menu, const Size(430, 932)),
-    ('desktop-phone-frame', AppRoutes.menu, const Size(1280, 900)),
     ('schedule', AppRoutes.schedule, const Size(390, 844)),
     ('schedule-editor', AppRoutes.schedule, const Size(390, 844)),
     ('gpa', AppRoutes.gpa, const Size(390, 844)),
@@ -142,62 +136,14 @@ void main() {
             child: StudentLifeApp(initialRoute: route),
           ),
         );
-        await tester.runAsync(() async {
-          final context = tester.element(find.byType(StudentLifeApp));
-          for (final asset in [
-            'assets/images/bedroom_world_v1.png',
-            'assets/images/campus_hall_v1.png',
-            'assets/images/player_idle_down.png',
-          ]) {
-            await precacheImage(AssetImage(asset), context);
-          }
-        });
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         final navigator = find.byType(Navigator).first;
         expect(tester.getSize(navigator).width, size.width);
-        if (route == AppRoutes.menu || route == AppRoutes.bedroom) {
-          expect(find.byType(AppBar), findsNothing);
-          final viewport = tester.getRect(
-            find.byKey(const Key('scene-viewport')),
-          );
-          final background = tester.getRect(
-            find.byKey(
-              Key(
-                route == AppRoutes.menu
-                    ? 'hall-background'
-                    : 'bedroom-background',
-              ),
-            ),
-          );
-          final backgroundImage = find.descendant(
-            of: find.byKey(
-              Key(
-                route == AppRoutes.menu
-                    ? 'hall-background'
-                    : 'bedroom-background',
-              ),
-            ),
-            matching: find.byType(RawImage),
-          );
-          expect(
-            tester.widget<RawImage>(backgroundImage).image,
-            isNotNull,
-            reason: 'Review captures must contain decoded room artwork',
-          );
-          expect(background.left, lessThanOrEqualTo(viewport.left + 0.01));
-          expect(background.right, greaterThanOrEqualTo(viewport.right - 0.01));
-          expect(background.top, lessThanOrEqualTo(viewport.top + 0.01));
-          expect(
-            background.bottom,
-            greaterThanOrEqualTo(viewport.bottom - 0.01),
-          );
-        } else {
-          expect(
-            tester.getSize(find.byType(AppBar).first).width,
-            lessThanOrEqualTo(430),
-          );
-        }
+        expect(
+          tester.getSize(find.byType(AppBar).first).width,
+          lessThanOrEqualTo(430),
+        );
         if (name == 'academic-courses') {
           await tester.tap(find.text('课程').first);
           await tester.pumpAndSettle();
@@ -267,24 +213,4 @@ void main() {
       await tester.pumpWidget(const SizedBox());
     },
   );
-
-  testWidgets('hall has four guarded doors and no app-style navigation', (
-    tester,
-  ) async {
-    await tester.pumpWidget(const StudentLifeApp(initialRoute: AppRoutes.menu));
-    await tester.pumpAndSettle();
-    expect(find.byType(MenuPage), findsOneWidget);
-    expect(find.byType(NavigationBar), findsNothing);
-    for (final id in ['schedule', 'gpa', 'finance', 'dashboard']) {
-      await tester.tap(find.byKey(Key('door-$id')));
-      await tester.pumpAndSettle();
-      expect(find.byType(MenuPage), findsOneWidget);
-    }
-    expect(
-      tester.state<NavigatorState>(find.byType(Navigator)).canPop(),
-      isFalse,
-    );
-    expect(tester.takeException(), isNull);
-    await tester.pumpWidget(const SizedBox());
-  });
 }

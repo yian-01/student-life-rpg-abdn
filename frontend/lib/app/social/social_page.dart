@@ -452,7 +452,7 @@ class _ProfileEditorState extends State<_ProfileEditor> {
                 const SizedBox(height: 24),
                 DropdownButtonFormField<String>(
                   initialValue: _avatar,
-                  decoration: const InputDecoration(labelText: '像素头像'),
+                  decoration: const InputDecoration(labelText: '头像样式'),
                   items: [
                     for (final entry in profileAvatars.entries)
                       DropdownMenuItem(
