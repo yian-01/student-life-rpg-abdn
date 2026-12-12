@@ -3,9 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import 'app_routes.dart';
-import 'atmosphere.dart';
-import 'app_theme.dart';
-import 'app_viewport.dart';
 import 'cloud/cloud_page.dart';
 import 'cloud/cloud_scope.dart';
 import 'cloud/cloud_sync_controller.dart';
@@ -128,7 +125,7 @@ class _StudentLifeAppState extends State<StudentLifeApp> {
     final observer = _observer;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final desktop = constraints.maxWidth >= 1000;
+        const desktop = true;
         return ListenableBuilder(
           listenable: _garden,
           builder: (context, _) {
@@ -137,30 +134,20 @@ class _StudentLifeAppState extends State<StudentLifeApp> {
               title: '课屿 · 校园生活',
               debugShowCheckedModeBanner: false,
               navigatorKey: _navigator,
-              theme: desktop
-                  ? GardenTheme.forBrightness(Brightness.light)
-                  : AppTheme.light,
-              darkTheme: desktop
-                  ? GardenTheme.forBrightness(Brightness.dark)
-                  : null,
-              themeMode: desktop ? _garden.theme : ThemeMode.light,
+              theme: GardenTheme.forBrightness(Brightness.light),
+              darkTheme: GardenTheme.forBrightness(Brightness.dark),
+              themeMode: _garden.theme,
               navigatorObservers: [_gardenObserver, ?observer],
               builder: (context, child) {
-                final content = desktop
-                    ? Overlay.wrap(
-                        child: GardenFrame(
-                          settings: _garden,
-                          route: _gardenRoute,
-                          popup: _popup,
-                          navigator: _navigator,
-                          child: child ?? const SizedBox.shrink(),
-                        ),
-                      )
-                    : AppViewport(
-                        child: AtmosphereBackdrop(
-                          child: child ?? const SizedBox.shrink(),
-                        ),
-                      );
+                final content = Overlay.wrap(
+                  child: GardenFrame(
+                    settings: _garden,
+                    route: _gardenRoute,
+                    popup: _popup,
+                    navigator: _navigator,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
+                );
                 return cloud == null
                     ? content
                     : ListenableBuilder(

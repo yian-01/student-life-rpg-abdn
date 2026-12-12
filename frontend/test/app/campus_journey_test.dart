@@ -13,6 +13,13 @@ import 'package:student_life_rpg/features/schedule/repositories/in_memory_task_r
 import '../support/campus_fixture.dart';
 
 void main() {
+  // Business assertions wait for a settled frame; plant motion is covered separately.
+  setUp(() {
+    final binding = TestWidgetsFlutterBinding.ensureInitialized();
+    binding.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(binding.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  });
   late CampusData data;
   late MemoryCampusDocuments documents;
   setUp(() {
@@ -93,7 +100,19 @@ void main() {
         reason: 'Management round trip preserves the chosen date',
       );
       final title = find.text('项目讨论');
-      await tester.ensureVisible(title);
+      for (var i = 0; i < 30 && title.evaluate().isEmpty; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+      await tester.scrollUntilVisible(
+        title,
+        150,
+        scrollable: find
+            .descendant(
+              of: find.byKey(const Key('schedule-day-list')),
+              matching: find.byType(Scrollable),
+            )
+            .first,
+      );
       expect(title, findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());

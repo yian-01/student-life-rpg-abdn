@@ -45,6 +45,13 @@ class _AccountPageApi extends HttpCloudSyncApi {
 }
 
 void main() {
+  // Business assertions wait for a settled frame; plant motion is covered separately.
+  setUp(() {
+    final binding = TestWidgetsFlutterBinding.ensureInitialized();
+    binding.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(binding.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  });
   testWidgets('account page survives sign-in and sign-out', (tester) async {
     final root = Directory.systemTemp.createTempSync('campus-account-page-');
     var active = root;

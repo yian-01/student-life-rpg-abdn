@@ -23,7 +23,7 @@ void main() {
   for (final (name, size, scale) in [
     ('desktop-home', const Size(1440, 900), 1.0),
     ('desktop-home-large-text', const Size(1000, 600), 1.5),
-    ('phone-home', const Size(390, 844), 1.0),
+    ('narrow-garden-home', const Size(390, 844), 1.0),
   ]) {
     testWidgets('full app layout review $name', (tester) async {
       tester.view.devicePixelRatio = 1;
@@ -57,7 +57,7 @@ void main() {
       await tester.runAsync(() => Future<void>.delayed(Duration.zero));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
-      if (size.width >= 1000) {
+      {
         expect(find.text('添加第一门课程'), findsOneWidget);
         expect(find.textContaining('今日课程', findRichText: true), findsOneWidget);
       }

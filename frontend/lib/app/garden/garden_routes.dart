@@ -66,7 +66,9 @@ class GardenRouteObserver extends NavigatorObserver {
     _top = topRoute;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (navigator?.mounted != true || _top != topRoute) return;
-      popup.value = topRoute is PopupRoute;
+      // Unnamed detail routes own their full-screen app bar, just like dialogs
+      // own their overlay; outer chrome must not intercept their back buttons.
+      popup.value = topRoute is PopupRoute || topRoute.settings.name == null;
       if (topRoute is! PopupRoute && topRoute.settings.name != null) {
         route.value = topRoute.settings.name!;
       }
@@ -113,76 +115,84 @@ class GardenLandingPage extends StatelessWidget {
           );
         }
         final entries = GardenRoutes.tools[section];
+        final compact = box.maxWidth < 760;
+        final contentWidth = compact ? box.maxWidth - 56 : box.maxWidth * .34;
         return Stack(
           children: [
             Positioned(
-              left: box.maxWidth * .21,
-              top: box.maxHeight * .24,
-              width: box.maxWidth * .34,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '0${section + 1} / ${GardenRoutes.english[section]}',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      letterSpacing: 2,
+              left: compact ? 28 : box.maxWidth * .21,
+              top: compact ? 100 : box.maxHeight * .24,
+              bottom: compact ? box.maxHeight * .36 : 24,
+              width: contentWidth,
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '0${section + 1} / ${GardenRoutes.english[section]}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        letterSpacing: 2,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    GardenRoutes.names[section],
-                    style: theme.textTheme.headlineMedium,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    GardenRoutes.intros[section],
-                    style: theme.textTheme.bodySmall?.copyWith(fontSize: 14),
-                  ),
-                  const SizedBox(height: 42),
-                  Wrap(
-                    spacing: 18,
-                    runSpacing: 18,
-                    children: [
-                      for (var i = 0; i < entries.length; i++)
-                        SizedBox(
-                          width: (box.maxWidth * .34 - 18) / 2,
-                          child: TextButton(
-                            key: ValueKey('garden-tool-${entries[i].$2}'),
-                            style: TextButton.styleFrom(
-                              alignment: Alignment.centerLeft,
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              foregroundColor: theme.colorScheme.onSurface,
-                            ),
-                            onPressed: () =>
-                                Navigator.of(context).pushNamed(entries[i].$2),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  '0${i + 1}',
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: theme.colorScheme.onSurfaceVariant
-                                        .withValues(alpha: .55),
-                                  ),
+                    const SizedBox(height: 14),
+                    Text(
+                      GardenRoutes.names[section],
+                      style: theme.textTheme.headlineMedium,
+                    ),
+                    const SizedBox(height: 16),
+                    Text(
+                      GardenRoutes.intros[section],
+                      style: theme.textTheme.bodySmall?.copyWith(fontSize: 14),
+                    ),
+                    SizedBox(height: compact ? 24 : 42),
+                    Wrap(
+                      spacing: 18,
+                      runSpacing: 18,
+                      children: [
+                        for (var i = 0; i < entries.length; i++)
+                          SizedBox(
+                            width: (contentWidth - 18) / 2,
+                            child: TextButton(
+                              key: ValueKey('garden-tool-${entries[i].$2}'),
+                              style: TextButton.styleFrom(
+                                alignment: Alignment.centerLeft,
+                                padding: const EdgeInsets.symmetric(
+                                  vertical: 8,
                                 ),
-                                const SizedBox(width: 11),
-                                Flexible(
-                                  child: Text(
-                                    entries[i].$1,
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      letterSpacing: 2,
-                                      fontWeight: FontWeight.w300,
+                                foregroundColor: theme.colorScheme.onSurface,
+                              ),
+                              onPressed: () => Navigator.of(
+                                context,
+                              ).pushNamed(entries[i].$2),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    '0${i + 1}',
+                                    style: theme.textTheme.bodySmall?.copyWith(
+                                      color: theme.colorScheme.onSurfaceVariant
+                                          .withValues(alpha: .55),
                                     ),
                                   ),
-                                ),
-                              ],
+                                  const SizedBox(width: 11),
+                                  Flexible(
+                                    child: Text(
+                                      entries[i].$1,
+                                      style: const TextStyle(
+                                        fontSize: 14,
+                                        letterSpacing: 2,
+                                        fontWeight: FontWeight.w300,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                    ],
-                  ),
-                ],
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

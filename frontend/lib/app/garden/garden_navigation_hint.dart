@@ -74,18 +74,20 @@ class _GardenNavigationHintState extends State<GardenNavigationHint> {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            TextButton(
-              onPressed: () {
-                _dismiss();
-                widget.onOpenNavigation();
-              },
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  const Text('点击 KEYU 展开导航'),
-                  Text('也可左右滑动切换栏目', style: theme.textTheme.bodySmall),
-                ],
+            Flexible(
+              child: TextButton(
+                onPressed: () {
+                  _dismiss();
+                  widget.onOpenNavigation();
+                },
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Text('点击 KEYU 展开导航'),
+                    Text('也可左右滑动切换栏目', style: theme.textTheme.bodySmall),
+                  ],
+                ),
               ),
             ),
             IconButton(

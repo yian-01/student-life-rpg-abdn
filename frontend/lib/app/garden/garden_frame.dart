@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart' show CupertinoSlider;
 import 'package:flutter/services.dart';
 import '../cloud/cloud_page.dart';
+import '../command_palette.dart';
 import 'garden_audio.dart';
 import 'garden_routes.dart';
 import 'garden_navigation_hint.dart';
@@ -48,6 +49,17 @@ class _GardenFrameState extends State<GardenFrame> {
     setState(() => _navigation = false);
     if (widget.route.value != route) {
       widget.navigator.currentState?.pushReplacementNamed(route);
+    }
+  }
+
+  Future<void> _commands() async {
+    final navigator = widget.navigator.currentState;
+    final context = navigator?.overlay?.context;
+    if (context == null || widget.popup.value) return;
+    setState(() => _navigation = false);
+    final route = await showCampusCommands(context);
+    if (mounted && route != null) {
+      await navigator!.pushNamed(route);
     }
   }
 
@@ -118,15 +130,15 @@ class _GardenFrameState extends State<GardenFrame> {
         final immersive =
             widget.route.value == '/bedroom' || widget.route.value == '/menu';
         final colors = Theme.of(context).colorScheme;
-        final contentInsets = hub || immersive
-            ? EdgeInsets.zero
-            : EdgeInsets.fromLTRB(
-                size.width >= 1300 ? 168 : 125,
-                78,
-                size.width >= 1300 ? 270 : 205,
-                36,
-              );
-        final sceneRect = home
+        final compact = size.width < 760;
+        final sceneRect = compact
+            ? Rect.fromLTWH(
+                size.width * .10,
+                size.height * (home ? .50 : .65),
+                size.width * .80,
+                size.height * (home ? .38 : .30),
+              )
+            : home
             ? Rect.fromLTWH(
                 size.width * .27,
                 size.height * .38,
@@ -147,12 +159,19 @@ class _GardenFrameState extends State<GardenFrame> {
                 size.height * .45,
               );
         return Focus(
+          autofocus: true,
           onKeyEvent: (node, event) {
             if (event is! KeyDownEvent ||
                 _editing ||
                 _settings ||
                 widget.popup.value) {
               return KeyEventResult.ignored;
+            }
+            if (event.logicalKey == LogicalKeyboardKey.keyK &&
+                (HardwareKeyboard.instance.isControlPressed ||
+                    HardwareKeyboard.instance.isMetaPressed)) {
+              unawaited(_commands());
+              return KeyEventResult.handled;
             }
             if (event.logicalKey == LogicalKeyboardKey.arrowLeft) {
               _step(-1);
@@ -185,13 +204,14 @@ class _GardenFrameState extends State<GardenFrame> {
                   : GardenTheme.paper,
               child: Stack(
                 children: [
-                  Positioned.fill(
-                    child: Padding(padding: contentInsets, child: widget.child),
-                  ),
+                  Positioned.fill(child: widget.child),
                   Positioned.fromRect(
                     rect: sceneRect,
                     child: Visibility(
-                      visible: !widget.popup.value && !immersive,
+                      visible:
+                          !widget.popup.value &&
+                          !immersive &&
+                          (size.width >= 1000 || hub),
                       maintainState: true,
                       child: GardenScene(
                         key: const Key('garden-scene'),
@@ -200,7 +220,9 @@ class _GardenFrameState extends State<GardenFrame> {
                       ),
                     ),
                   ),
-                  if (!widget.popup.value) ...[
+                  if (!widget.popup.value &&
+                      !immersive &&
+                      (hub || size.height >= 500)) ...[
                     if (_navigation)
                       Positioned(
                         left: 0,
@@ -260,8 +282,10 @@ class _GardenFrameState extends State<GardenFrame> {
                       ),
                     ),
                     Positioned(
-                      left: 28,
-                      top: 62,
+                      left: compact ? 12 : 28,
+                      top: compact ? null : 62,
+                      bottom: compact ? 12 : null,
+                      width: compact ? size.width - 24 : 340,
                       child: Offstage(
                         offstage: _navigation || _settings,
                         child: GardenNavigationHint(
@@ -337,6 +361,10 @@ class _GardenFrameState extends State<GardenFrame> {
                                     ),
                                   ),
                                 const Spacer(),
+                                _navAction(
+                                  '搜索功能',
+                                  () => unawaited(_commands()),
+                                ),
                                 _navAction('互动设置', () {
                                   setState(() {
                                     _navigation = false;
@@ -400,9 +428,9 @@ class _GardenFrameState extends State<GardenFrame> {
                       ),
                     if (_settings)
                       Positioned(
-                        right: size.width * .04,
-                        top: size.height * .1,
-                        width: 286,
+                        right: compact ? 12 : size.width * .04,
+                        top: math.max(72, size.height * .1),
+                        width: math.min(286, size.width - 24),
                         child: ConstrainedBox(
                           constraints: BoxConstraints(
                             maxHeight: size.height * .84,

@@ -21,6 +21,13 @@ import 'package:student_life_rpg/shared/models/time_range.dart';
 import 'package:student_life_rpg/shared/storage/json_document_store.dart';
 
 void main() {
+  // Business assertions wait for a settled frame; plant motion is covered separately.
+  setUp(() {
+    final binding = TestWidgetsFlutterBinding.ensureInitialized();
+    binding.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(binding.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  });
   late Directory directory;
   late String path;
 

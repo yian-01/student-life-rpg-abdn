@@ -29,6 +29,13 @@ TimeRange get times =>
     TimeRange(start: DateTime(2028, 2, 28, 9), end: DateTime(2028, 2, 28, 10));
 
 void main() {
+  // Business assertions wait for a settled frame; plant motion is covered separately.
+  setUp(() {
+    final binding = TestWidgetsFlutterBinding.ensureInitialized();
+    binding.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(binding.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  });
   late CampusData data;
   late MemoryCampusDocuments documents;
   late InMemoryTaskRepository tasks;

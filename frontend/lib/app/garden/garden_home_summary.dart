@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../features/academic/models/assignment.dart';
 import '../../shared/models/schedule_item.dart';
 import '../app_data.dart';
+import '../cloud/cloud_scope.dart';
 
 class GardenHomeSnapshot {
   const GardenHomeSnapshot({
@@ -66,11 +67,22 @@ class _GardenHomeSummaryState extends State<GardenHomeSummary>
     with WidgetsBindingObserver {
   late Future<GardenHomeSnapshot> _future = widget.load();
   DateTime _loadedDate = DateTime.now();
+  int? _cloudRevision;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final revision = CloudScope.maybeOf(context)?.dataRevision;
+    if (_cloudRevision != null && revision != _cloudRevision) {
+      _future = widget.load();
+    }
+    _cloudRevision = revision;
   }
 
   @override

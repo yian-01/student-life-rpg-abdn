@@ -98,6 +98,13 @@ Finder moduleBodyFinder(String name) => switch (name) {
 };
 
 void main() {
+  // Business assertions wait for a settled frame; plant motion is covered separately.
+  setUp(() {
+    final binding = TestWidgetsFlutterBinding.ensureInitialized();
+    binding.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(binding.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  });
   setUp(() {
     AppData.useTaskRepository(InMemoryTaskRepository());
     AppData.useCampusData(emptyCampusData());
