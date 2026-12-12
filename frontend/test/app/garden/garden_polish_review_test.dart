@@ -6,6 +6,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:student_life_rpg/app/app_data.dart';
+import 'package:student_life_rpg/app/garden/garden_scene.dart';
 import 'package:student_life_rpg/app/student_life_app.dart';
 import 'package:student_life_rpg/features/schedule/repositories/in_memory_task_repository.dart';
 import '../../support/campus_fixture.dart';
@@ -38,6 +39,7 @@ void main() {
       addTearDown(campus.dispose);
       AppData.useCampusData(campus);
       AppData.useTaskRepository(InMemoryTaskRepository());
+      await tester.runAsync(() => GardenArtwork.load());
       final boundaryKey = GlobalKey();
       await tester.pumpWidget(
         RepaintBoundary(

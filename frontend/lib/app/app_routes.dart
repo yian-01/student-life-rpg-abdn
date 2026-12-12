@@ -6,6 +6,7 @@ import 'app_data.dart';
 import 'cloud/cloud_page.dart';
 import '../features/local_records/local_records_page.dart';
 
+import '../features/bedroom/presentation/bedroom_page.dart';
 import '../features/dashboard/presentation/dashboard_page.dart';
 import '../features/finance/presentation/finance_page.dart';
 import '../features/gpa/presentation/gpa_page.dart';
@@ -14,6 +15,7 @@ import '../features/schedule/presentation/event_management_page.dart';
 import 'campus_data_host.dart';
 import 'campus_recovery.dart';
 import 'full_backup_page.dart';
+import '../features/menu/presentation/menu_page.dart';
 import 'unknown_route_page.dart';
 import 'task_schedule_host.dart';
 import 'garden/garden_routes.dart';
@@ -41,10 +43,6 @@ abstract final class AppRoutes {
   static const focus = '/focus';
 
   static Route<void> generateRoute(RouteSettings settings) {
-    // Keep old bookmarks usable without exposing the retired game spaces.
-    if (settings.name == bedroom || settings.name == menu) {
-      return generateRoute(const RouteSettings(name: home));
-    }
     final page = switch (settings.name) {
       home => const GardenLandingPage(),
       GardenRoutes.study => const GardenLandingPage(section: 1),
@@ -76,6 +74,8 @@ abstract final class AppRoutes {
             FinanceFilterPage(controller: data.finance, receiptsOnly: true),
       ),
       profile => const SocialPage(),
+      bedroom => const BedroomPage(),
+      menu => const MenuPage(),
       schedule => const TaskScheduleHost(),
       gpa => CampusDataHost(
         title: '学业档案',
@@ -128,7 +128,29 @@ abstract final class AppRoutes {
     };
     return MaterialPageRoute<void>(
       settings: settings,
-      builder: (context) => GardenRoutes.hubs.contains(settings.name)
+      builder: (context) => settings.name == bedroom
+          ? Stack(
+              fit: StackFit.expand,
+              children: [
+                page,
+                if (Navigator.of(context).canPop())
+                  Positioned(
+                    top: 12,
+                    left: 0,
+                    right: 0,
+                    child: SafeArea(
+                      child: Center(
+                        child: FilledButton.tonalIcon(
+                          onPressed: () => Navigator.of(context).pop(),
+                          icon: const Icon(Icons.arrow_back_rounded, size: 18),
+                          label: const Text('返回'),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
+            )
+          : settings.name == menu || GardenRoutes.hubs.contains(settings.name)
           ? page
           : _GardenBusinessViewport(child: page),
     );

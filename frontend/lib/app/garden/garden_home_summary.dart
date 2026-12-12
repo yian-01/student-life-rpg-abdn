@@ -157,25 +157,6 @@ class _GardenHomeSummaryState extends State<GardenHomeSummary>
                 metric('今日截止作业', summary.assignmentsToday, '/assignments'),
               ],
             ),
-            const SizedBox(height: 16),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 16,
-              children: [
-                TextButton(
-                  onPressed: () => _open('/today'),
-                  child: const Text('今日规划'),
-                ),
-                TextButton(
-                  onPressed: () => _open('/todo'),
-                  child: const Text('待办清单'),
-                ),
-                TextButton(
-                  onPressed: () => _open('/finance'),
-                  child: const Text('生活账本'),
-                ),
-              ],
-            ),
             if (!summary.hasCourses)
               TextButton.icon(
                 onPressed: () => _open('/academic'),

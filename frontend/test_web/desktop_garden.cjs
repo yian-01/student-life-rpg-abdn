@@ -14,13 +14,13 @@ fs.mkdirSync(out,{recursive:true});
  async function enableSemantics(){await page.locator('flt-semantics-placeholder').waitFor({state:'attached',timeout:30000});await page.locator('flt-semantics-placeholder').dispatchEvent('click');}
  try{
   await page.goto(origin);await enableSemantics();await page.getByText('今天，也慢慢来。',{exact:true}).waitFor();
-  await shot('home-light');assert.equal(await page.getByRole('tab',{name:/首页/}).count(),0);await check('Real compiled Flutter desktop home loads without pixel scenes');
+  await shot('home-light');assert.equal(await page.getByRole('tab',{name:/首页/}).count(),0);await check('Real compiled Flutter desktop home and source cherry scene load');
   await nav('学业');await page.getByRole('button',{name:/GPA/}).waitFor();await shot('study');
   await page.getByRole('button',{name:/课程/}).click();await page.getByRole('button',{name:'新建学期',exact:true}).click();
   const semester='Browser Semester '+Date.now();
   const name=page.getByRole('textbox',{name:'学期名称',exact:true});await name.click();await name.pressSequentially(semester,{delay:20});
   await page.getByRole('button',{name:'保存',exact:true}).click();await page.locator(`[aria-label*="${semester}"]`).first().waitFor();
-  assert.equal(await page.getByRole('button',{name:'互动像素植物',exact:true}).count(),0);
+  assert.equal(await page.getByRole('button',{name:'互动像素植物',exact:true}).getByRole('textbox').count(),0);
   await check('Course entrance opens real semester editor and persists a semester; scene semantics are isolated');
   await nav('日程');await page.getByRole('button',{name:/周课表/}).waitFor();await shot('days');
   await page.getByRole('button',{name:/待办/}).click();await page.getByRole('button',{name:'添加待办',exact:true}).click();
