@@ -59,7 +59,7 @@ class PlatformProfilePage extends StatelessWidget {
           _link(
             context,
             Icons.person_outline,
-            '个人空间与好友',
+            '个人资料与好友',
             '头像、个人 ID、好友和私信',
             SocialPage.route,
           ),
@@ -104,7 +104,7 @@ class PlatformProfilePage extends StatelessWidget {
                 _link(
                   context,
                   Icons.cottage_outlined,
-                  '我的空间',
+                  '像素房间',
                   '回到熟悉的校园卧室',
                   AppRoutes.bedroom,
                 ),

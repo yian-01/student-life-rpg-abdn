@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../cloud/cloud_page.dart';
 import 'garden_audio.dart';
 import 'garden_routes.dart';
+import 'garden_navigation_hint.dart';
 import 'garden_scene.dart';
 import 'garden_settings.dart';
 import 'garden_theme.dart';
@@ -128,9 +129,9 @@ class _GardenFrameState extends State<GardenFrame> {
         final sceneRect = home
             ? Rect.fromLTWH(
                 size.width * .27,
-                size.height * .29,
+                size.height * .38,
                 size.width * .46,
-                size.height * .55,
+                size.height * .49,
               )
             : hub
             ? Rect.fromLTWH(
@@ -255,6 +256,17 @@ class _GardenFrameState extends State<GardenFrame> {
                               ),
                             ),
                           ],
+                        ),
+                      ),
+                    ),
+                    Positioned(
+                      left: 28,
+                      top: 62,
+                      child: Offstage(
+                        offstage: _navigation || _settings,
+                        child: GardenNavigationHint(
+                          onOpenNavigation: () =>
+                              setState(() => _navigation = true),
                         ),
                       ),
                     ),

@@ -17,7 +17,7 @@ class SocialPage extends StatelessWidget {
     final session = cloud?.session;
     if (session == null || cloud!.expired) {
       return Scaffold(
-        appBar: AppBar(title: const Text('个人空间')),
+        appBar: AppBar(title: const Text('个人资料与好友')),
         body: Center(
           child: TextButton(
             onPressed: () => Navigator.of(context).pushNamed(CloudPage.route),
@@ -125,7 +125,7 @@ class _SpaceState extends State<_Space> {
     length: 3,
     child: Scaffold(
       appBar: AppBar(
-        title: const Text('个人空间'),
+        title: const Text('个人资料与好友'),
         actions: [
           IconButton(
             onPressed: _busy ? null : _refresh,

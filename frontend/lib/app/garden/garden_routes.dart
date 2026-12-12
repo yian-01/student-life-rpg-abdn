@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'garden_home_summary.dart';
 
 abstract final class GardenRoutes {
   static const study = '/garden/study';
@@ -37,11 +38,11 @@ abstract final class GardenRoutes {
     [
       ('专注计时', '/focus'),
       ('备份与恢复', '/backup'),
-      ('我的空间', '/bedroom'),
+      ('像素房间', '/bedroom'),
       ('今日规划', '/today'),
       ('数据概览', '/dashboard'),
-      ('校园大厅', '/menu'),
-      ('个人空间与好友', '/people'),
+      ('像素大厅', '/menu'),
+      ('个人资料与好友', '/people'),
     ],
   ];
   static int section(String route) {
@@ -85,7 +86,7 @@ class GardenLandingPage extends StatelessWidget {
           final date = DateTime.now();
           const weekdays = ['一', '二', '三', '四', '五', '六', '日'];
           return Align(
-            alignment: const Alignment(0, -.61),
+            alignment: const Alignment(0, -.65),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -101,6 +102,11 @@ class GardenLandingPage extends StatelessWidget {
                 Text(
                   '${date.month} 月 ${date.day} 日 · 星期${weekdays[date.weekday - 1]}',
                   style: theme.textTheme.bodySmall,
+                ),
+                const SizedBox(height: 20),
+                const Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 32),
+                  child: GardenHomeSummary(),
                 ),
               ],
             ),
@@ -130,7 +136,7 @@ class GardenLandingPage extends StatelessWidget {
                   const SizedBox(height: 16),
                   Text(
                     GardenRoutes.intros[section],
-                    style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
+                    style: theme.textTheme.bodySmall?.copyWith(fontSize: 14),
                   ),
                   const SizedBox(height: 42),
                   Wrap(

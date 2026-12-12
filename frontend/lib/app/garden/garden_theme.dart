@@ -8,7 +8,7 @@ abstract final class GardenTheme {
     final dark = brightness == Brightness.dark;
     final background = dark ? night : paper;
     final ink = dark ? const Color(0xFFE1E4DB) : const Color(0xFF3C4540);
-    final muted = dark ? const Color(0xFFA0AAA0) : const Color(0xFF788179);
+    final muted = dark ? const Color(0xFFA0AAA0) : const Color(0xFF626D65);
     final accent = dark ? const Color(0xFFD9A6B6) : flower;
     final scheme = ColorScheme.fromSeed(
       seedColor: accent,
@@ -40,9 +40,9 @@ abstract final class GardenTheme {
           letterSpacing: 2,
         ),
         titleMedium: TextStyle(fontSize: 15, color: ink),
-        bodyLarge: TextStyle(fontSize: 14, height: 1.7, color: ink),
-        bodyMedium: TextStyle(fontSize: 13, height: 1.7, color: ink),
-        bodySmall: TextStyle(fontSize: 11, height: 1.7, color: muted),
+        bodyLarge: TextStyle(fontSize: 16, height: 1.7, color: ink),
+        bodyMedium: TextStyle(fontSize: 15, height: 1.7, color: ink),
+        bodySmall: TextStyle(fontSize: 13, height: 1.7, color: muted),
       ),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
@@ -87,7 +87,7 @@ abstract final class GardenTheme {
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: ink,
-          textStyle: const TextStyle(fontFamily: 'GardenSerif', fontSize: 12),
+          textStyle: const TextStyle(fontFamily: 'GardenSerif', fontSize: 14),
         ),
       ),
       checkboxTheme: CheckboxThemeData(

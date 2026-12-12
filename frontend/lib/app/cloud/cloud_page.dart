@@ -283,7 +283,7 @@ class _CloudPageState extends State<CloudPage> {
     return [
       ListTile(
         leading: const Icon(Icons.person_outline),
-        title: const Text('个人空间与好友'),
+        title: const Text('个人资料与好友'),
         subtitle: const Text('头像、昵称、个人 ID 与好友私信'),
         trailing: const Icon(Icons.chevron_right),
         onTap: cloud.working
