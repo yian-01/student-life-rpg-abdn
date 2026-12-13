@@ -554,9 +554,11 @@ class _GardenFrameState extends State<GardenFrame> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const UiText(
-              '互动设置',
-              style: TextStyle(fontSize: 19, letterSpacing: 2),
+            const Expanded(
+              child: UiText(
+                '互动设置',
+                style: TextStyle(fontSize: 19, letterSpacing: 2),
+              ),
             ),
             TextButton(
               key: const Key('garden-close-settings'),
