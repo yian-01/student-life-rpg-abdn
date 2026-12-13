@@ -1,3 +1,4 @@
+import '../../app/l10n/ui_text.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -203,100 +204,110 @@ class _ScnuBrowserState extends State<_ScnuBrowser> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: const Text('华师个人课表'),
-      actions: [
-        IconButton(
-          tooltip: '重新打开课表网址',
-          onPressed: _controller == null || _reading ? null : _reload,
-          icon: const Icon(Icons.refresh),
-        ),
-      ],
-    ),
-    body: FutureBuilder<WebViewEnvironment?>(
-      future: _environment,
-      builder: (context, snapshot) {
-        if (snapshot.connectionState != ConnectionState.done) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        if (snapshot.hasError) {
-          return const Center(
-            child: Text('需要 Microsoft Edge WebView2 Runtime。安装后重试，或返回粘贴课表文本。'),
-          );
-        }
-        return Column(
-          children: [
-            if (_loading) const LinearProgressIndicator(),
-            if (_error case final error?)
-              Padding(padding: const EdgeInsets.all(8), child: Text(error)),
-            Expanded(
-              child: InAppWebView(
-                webViewEnvironment: snapshot.data,
-                initialUrlRequest: URLRequest(
-                  url: WebUri(widget.url.toString()),
-                ),
-                initialSettings: ScnuWebSession.browserSettings(),
-                onWebViewCreated: (controller) {
-                  if (mounted) setState(() => _controller = controller);
-                },
-                shouldOverrideUrlLoading: (controller, action) async {
-                  if (action.isForMainFrame == false) {
-                    return NavigationActionPolicy.ALLOW;
-                  }
-                  final uri = Uri.tryParse(action.request.url.toString());
-                  if (uri != null && isScnuBrowserUrl(uri)) {
-                    return NavigationActionPolicy.ALLOW;
-                  }
-                  if (mounted) {
-                    setState(() {
-                      _error = '已阻止跳转到非学校网址。请核对链接后重试。';
-                      _loading = false;
-                    });
-                  }
-                  return NavigationActionPolicy.CANCEL;
-                },
-                onLoadStart: (controller, url) {
-                  if (!mounted) return;
-                  final uri = Uri.tryParse(url?.toString() ?? '');
-                  if (uri != null && isScnuBrowserUrl(uri)) {
-                    setState(() => _loading = true);
-                  } else {
-                    unawaited(_stopLoading(controller));
-                    setState(() {
-                      _loading = false;
-                      _error = '已阻止打开非学校网址。';
-                    });
-                  }
-                },
-                onLoadStop: (_, _) {
-                  if (mounted) setState(() => _loading = false);
-                },
-                onReceivedError: (_, request, _) {
-                  if (mounted && request.isForMainFrame == true) {
-                    setState(() {
-                      _loading = false;
-                      _error = '页面加载失败，请检查网络并重新打开课表网址。';
-                    });
-                  }
-                },
-              ),
-            ),
-            SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: FilledButton(
-                  onPressed: _controller == null || _loading || _reading
-                      ? null
-                      : _capture,
-                  child: Text(_reading ? '正在读取…' : '读取当前课表'),
-                ),
-              ),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return Scaffold(
+        appBar: AppBar(
+          title: const UiText('华师个人课表'),
+          actions: [
+            IconButton(
+              tooltip: AppLanguage.text('重新打开课表网址'),
+              onPressed: _controller == null || _reading ? null : _reload,
+              icon: const Icon(Icons.refresh),
             ),
           ],
-        );
-      },
-    ),
+        ),
+        body: FutureBuilder<WebViewEnvironment?>(
+          future: _environment,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+              return const Center(child: CircularProgressIndicator());
+            }
+            if (snapshot.hasError) {
+              return const Center(
+                child: UiText(
+                  '需要 Microsoft Edge WebView2 Runtime。安装后重试，或返回粘贴课表文本。',
+                ),
+              );
+            }
+            return Column(
+              children: [
+                if (_loading) const LinearProgressIndicator(),
+                if (_error case final error?)
+                  Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: UiText(error),
+                  ),
+                Expanded(
+                  child: InAppWebView(
+                    webViewEnvironment: snapshot.data,
+                    initialUrlRequest: URLRequest(
+                      url: WebUri(widget.url.toString()),
+                    ),
+                    initialSettings: ScnuWebSession.browserSettings(),
+                    onWebViewCreated: (controller) {
+                      if (mounted) setState(() => _controller = controller);
+                    },
+                    shouldOverrideUrlLoading: (controller, action) async {
+                      if (action.isForMainFrame == false) {
+                        return NavigationActionPolicy.ALLOW;
+                      }
+                      final uri = Uri.tryParse(action.request.url.toString());
+                      if (uri != null && isScnuBrowserUrl(uri)) {
+                        return NavigationActionPolicy.ALLOW;
+                      }
+                      if (mounted) {
+                        setState(() {
+                          _error = '已阻止跳转到非学校网址。请核对链接后重试。';
+                          _loading = false;
+                        });
+                      }
+                      return NavigationActionPolicy.CANCEL;
+                    },
+                    onLoadStart: (controller, url) {
+                      if (!mounted) return;
+                      final uri = Uri.tryParse(url?.toString() ?? '');
+                      if (uri != null && isScnuBrowserUrl(uri)) {
+                        setState(() => _loading = true);
+                      } else {
+                        unawaited(_stopLoading(controller));
+                        setState(() {
+                          _loading = false;
+                          _error = '已阻止打开非学校网址。';
+                        });
+                      }
+                    },
+                    onLoadStop: (_, _) {
+                      if (mounted) setState(() => _loading = false);
+                    },
+                    onReceivedError: (_, request, _) {
+                      if (mounted && request.isForMainFrame == true) {
+                        setState(() {
+                          _loading = false;
+                          _error = '页面加载失败，请检查网络并重新打开课表网址。';
+                        });
+                      }
+                    },
+                  ),
+                ),
+                SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsets.all(8),
+                    child: FilledButton(
+                      onPressed: _controller == null || _loading || _reading
+                          ? null
+                          : _capture,
+                      child: UiText(_reading ? '正在读取…' : '读取当前课表'),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        ),
+      );
+    },
   );
 }

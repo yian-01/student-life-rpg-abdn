@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/models/time_range.dart';
@@ -111,7 +112,7 @@ class _TaskEditorDialogState extends State<TaskEditorDialog> {
     final result = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('编辑子步骤'),
+        title: const UiText('编辑子步骤'),
         content: TextFormField(
           initialValue: title,
           onChanged: (value) => title = value,
@@ -119,13 +120,13 @@ class _TaskEditorDialogState extends State<TaskEditorDialog> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('取消'),
+            child: const UiText('取消'),
           ),
           FilledButton(
             onPressed: () {
               if (title.trim().isNotEmpty) Navigator.pop(context, title.trim());
             },
-            child: const Text('确定'),
+            child: const UiText('确定'),
           ),
         ],
       ),
@@ -203,180 +204,192 @@ class _TaskEditorDialogState extends State<TaskEditorDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: !_saving,
-    child: AlertDialog(
-      scrollable: true,
-      title: Text(
-        widget.copying
-            ? '复制任务'
-            : widget.task == null
-            ? '添加任务'
-            : '编辑任务',
-      ),
-      content: SizedBox(
-        width: 340,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            TextField(
-              key: const Key('add-task-title'),
-              controller: _title,
-              enabled: !_saving,
-              autofocus: true,
-              decoration: const InputDecoration(labelText: '标题'),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              key: const Key('add-task-minutes'),
-              controller: _minutes,
-              enabled: !_saving,
-              keyboardType: TextInputType.number,
-              decoration: const InputDecoration(labelText: '预计分钟'),
-            ),
-            SwitchListTile(
-              key: const Key('task-scheduled-switch'),
-              contentPadding: EdgeInsets.zero,
-              title: const Text('安排时间'),
-              value: _scheduled,
-              onChanged: _saving ? null : (v) => setState(() => _scheduled = v),
-            ),
-            if (_scheduled) ...[
-              CivilDateTimeField(
-                label: '开始',
-                value: _start,
-                enabled: !_saving,
-                onChanged: (v) => setState(() => _start = v),
-              ),
-              CivilDateTimeField(
-                label: '结束',
-                value: _end,
-                enabled: !_saving,
-                onChanged: (v) => setState(() => _end = v),
-              ),
-            ],
-            SwitchListTile(
-              key: const Key('task-due-switch'),
-              contentPadding: EdgeInsets.zero,
-              title: const Text('截止时间'),
-              value: _hasDue,
-              onChanged: _saving ? null : (v) => setState(() => _hasDue = v),
-            ),
-            if (_hasDue)
-              CivilDateTimeField(
-                label: '截止',
-                value: _due,
-                enabled: !_saving,
-                onChanged: (v) => setState(() => _due = v),
-              ),
-            if (widget.copying && _hasDue && widget.task?.dueAt != null)
-              Wrap(
-                children: [
-                  TextButton(
-                    onPressed: _saving
-                        ? null
-                        : () => setState(() => _due = widget.task!.dueAt!),
-                    child: const Text('保留原截止'),
-                  ),
-                  if (widget.copyAnchor != null)
-                    TextButton(
-                      onPressed: _saving
-                          ? null
-                          : () => setState(_shiftDeadline),
-                      child: const Text('随目标日期平移'),
-                    ),
-                ],
-              ),
-            TextField(
-              controller: _note,
-              enabled: !_saving,
-              decoration: const InputDecoration(labelText: '备注（可选）'),
-            ),
-            DropdownButtonFormField<TaskPriority>(
-              initialValue: _priority,
-              decoration: const InputDecoration(labelText: '优先级'),
-              items: [
-                for (final priority in TaskPriority.values)
-                  DropdownMenuItem(
-                    value: priority,
-                    child: Text(priority.label),
-                  ),
-              ],
-              onChanged: _saving
-                  ? null
-                  : (value) {
-                      if (value != null) setState(() => _priority = value);
-                    },
-            ),
-            if (_steps.isNotEmpty)
-              Text(
-                '子步骤 ${_steps.where((step) => step.done).length}/${_steps.length}（任务完成状态单独设置）',
-              ),
-            for (final (index, step) in _steps.indexed)
-              ListTile(
-                key: ValueKey(step.id),
-                contentPadding: EdgeInsets.zero,
-                leading: Checkbox(
-                  value: step.done,
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return PopScope(
+        canPop: !_saving,
+        child: AlertDialog(
+          scrollable: true,
+          title: UiText(
+            widget.copying
+                ? '复制任务'
+                : widget.task == null
+                ? '添加任务'
+                : '编辑任务',
+          ),
+          content: SizedBox(
+            width: 340,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                TextField(
+                  key: const Key('add-task-title'),
+                  controller: _title,
+                  enabled: !_saving,
+                  autofocus: true,
+                  decoration: const InputDecoration(label: UiText('标题')),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  key: const Key('add-task-minutes'),
+                  controller: _minutes,
+                  enabled: !_saving,
+                  keyboardType: TextInputType.number,
+                  decoration: const InputDecoration(label: UiText('预计分钟')),
+                ),
+                SwitchListTile(
+                  key: const Key('task-scheduled-switch'),
+                  contentPadding: EdgeInsets.zero,
+                  title: const UiText('安排时间'),
+                  value: _scheduled,
                   onChanged: _saving
                       ? null
-                      : (value) => setState(() {
-                          _steps[index] = TaskStep(
-                            id: step.id,
-                            title: step.title,
-                            done: value ?? false,
-                          );
-                        }),
+                      : (v) => setState(() => _scheduled = v),
                 ),
-                title: Text(step.title),
-                onTap: _saving ? null : () => _renameStep(index),
-                trailing: IconButton(
-                  tooltip: '删除子步骤',
-                  onPressed: _saving
+                if (_scheduled) ...[
+                  CivilDateTimeField(
+                    label: '开始',
+                    value: _start,
+                    enabled: !_saving,
+                    onChanged: (v) => setState(() => _start = v),
+                  ),
+                  CivilDateTimeField(
+                    label: '结束',
+                    value: _end,
+                    enabled: !_saving,
+                    onChanged: (v) => setState(() => _end = v),
+                  ),
+                ],
+                SwitchListTile(
+                  key: const Key('task-due-switch'),
+                  contentPadding: EdgeInsets.zero,
+                  title: const UiText('截止时间'),
+                  value: _hasDue,
+                  onChanged: _saving
                       ? null
-                      : () => setState(() => _steps.removeAt(index)),
-                  icon: const Icon(Icons.close),
+                      : (v) => setState(() => _hasDue = v),
                 ),
-              ),
-            TextField(
-              controller: _step,
-              enabled: !_saving,
-              onSubmitted: (_) => _addStep(),
-              decoration: InputDecoration(
-                labelText: '新子步骤',
-                suffixIcon: IconButton(
-                  tooltip: '添加子步骤',
-                  onPressed: _saving ? null : _addStep,
-                  icon: const Icon(Icons.add),
+                if (_hasDue)
+                  CivilDateTimeField(
+                    label: '截止',
+                    value: _due,
+                    enabled: !_saving,
+                    onChanged: (v) => setState(() => _due = v),
+                  ),
+                if (widget.copying && _hasDue && widget.task?.dueAt != null)
+                  Wrap(
+                    children: [
+                      TextButton(
+                        onPressed: _saving
+                            ? null
+                            : () => setState(() => _due = widget.task!.dueAt!),
+                        child: const UiText('保留原截止'),
+                      ),
+                      if (widget.copyAnchor != null)
+                        TextButton(
+                          onPressed: _saving
+                              ? null
+                              : () => setState(_shiftDeadline),
+                          child: const UiText('随目标日期平移'),
+                        ),
+                    ],
+                  ),
+                TextField(
+                  controller: _note,
+                  enabled: !_saving,
+                  decoration: const InputDecoration(label: UiText('备注（可选）')),
                 ),
+                DropdownButtonFormField<TaskPriority>(
+                  initialValue: _priority,
+                  decoration: const InputDecoration(label: UiText('优先级')),
+                  items: [
+                    for (final priority in TaskPriority.values)
+                      DropdownMenuItem(
+                        value: priority,
+                        child: UiText(priority.label),
+                      ),
+                  ],
+                  onChanged: _saving
+                      ? null
+                      : (value) {
+                          if (value != null) setState(() => _priority = value);
+                        },
+                ),
+                if (_steps.isNotEmpty)
+                  UiText.template("子步骤 {0}/{1}（任务完成状态单独设置）", [
+                    _steps.where((step) => step.done).length,
+                    _steps.length,
+                  ]),
+                for (final (index, step) in _steps.indexed)
+                  ListTile(
+                    key: ValueKey(step.id),
+                    contentPadding: EdgeInsets.zero,
+                    leading: Checkbox(
+                      value: step.done,
+                      onChanged: _saving
+                          ? null
+                          : (value) => setState(() {
+                              _steps[index] = TaskStep(
+                                id: step.id,
+                                title: step.title,
+                                done: value ?? false,
+                              );
+                            }),
+                    ),
+                    title: Text(step.title),
+                    onTap: _saving ? null : () => _renameStep(index),
+                    trailing: IconButton(
+                      tooltip: AppLanguage.text('删除子步骤'),
+                      onPressed: _saving
+                          ? null
+                          : () => setState(() => _steps.removeAt(index)),
+                      icon: const Icon(Icons.close),
+                    ),
+                  ),
+                TextField(
+                  controller: _step,
+                  enabled: !_saving,
+                  onSubmitted: (_) => _addStep(),
+                  decoration: InputDecoration(
+                    labelText: '新子步骤',
+                    suffixIcon: IconButton(
+                      tooltip: AppLanguage.text('添加子步骤'),
+                      onPressed: _saving ? null : _addStep,
+                      icon: const Icon(Icons.add),
+                    ),
+                  ),
+                ),
+                if (_error != null)
+                  Text(
+                    _error!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: _saving ? null : () => Navigator.pop(context),
+              child: const UiText('取消'),
+            ),
+            FilledButton(
+              onPressed: _saving ? null : _save,
+              child: UiText(
+                _saving
+                    ? '保存中…'
+                    : widget.task == null
+                    ? '添加'
+                    : '保存',
               ),
             ),
-            if (_error != null)
-              Text(
-                _error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
           ],
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: _saving ? null : () => Navigator.pop(context),
-          child: const Text('取消'),
-        ),
-        FilledButton(
-          onPressed: _saving ? null : _save,
-          child: Text(
-            _saving
-                ? '保存中…'
-                : widget.task == null
-                ? '添加'
-                : '保存',
-          ),
-        ),
-      ],
-    ),
+      );
+    },
   );
 }
 

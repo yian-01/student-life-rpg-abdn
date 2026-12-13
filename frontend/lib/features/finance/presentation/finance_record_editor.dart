@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/presentation/civil_datetime_field.dart';
 import '../../../shared/presentation/record_editor_dialog.dart';
@@ -71,56 +72,63 @@ class _FinanceRecordEditorState extends State<FinanceRecordEditor> {
   }
 
   @override
-  Widget build(BuildContext context) => RecordEditorDialog(
-    title: widget.duplicate ? '复制记账' : '编辑收支',
-    onSave: _save,
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (widget.duplicate) const Text('已填入原分类、金额和备注，日期默认为今天。'),
-        DropdownButtonFormField<String>(
-          initialValue: _category,
-          isExpanded: true,
-          decoration: const InputDecoration(labelText: '分类（决定收支类型）'),
-          items: widget.controller.availableCategories
-              .map(
-                (c) => DropdownMenuItem(
-                  value: c.id,
-                  child: Text(c.name, overflow: TextOverflow.ellipsis),
-                ),
-              )
-              .toList(),
-          onChanged: (v) {
-            if (v != null) setState(() => _category = v);
-          },
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return RecordEditorDialog(
+        title: widget.duplicate ? '复制记账' : '编辑收支',
+        onSave: _save,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (widget.duplicate) const UiText('已填入原分类、金额和备注，日期默认为今天。'),
+            DropdownButtonFormField<String>(
+              initialValue: _category,
+              isExpanded: true,
+              decoration: const InputDecoration(label: UiText('分类（决定收支类型）')),
+              items: widget.controller.availableCategories
+                  .map(
+                    (c) => DropdownMenuItem(
+                      value: c.id,
+                      child: Text(c.name, overflow: TextOverflow.ellipsis),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (v) {
+                if (v != null) setState(() => _category = v);
+              },
+            ),
+            TextField(
+              key: const Key('finance-edit-amount'),
+              controller: _amount,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: const InputDecoration(label: UiText('金额（元）')),
+            ),
+            TextField(
+              controller: _note,
+              decoration: const InputDecoration(label: UiText('备注')),
+            ),
+            if (_isExpense)
+              ReceiptFields(
+                status: _status,
+                receipt: _receipt,
+                onChanged: (status, image) => setState(() {
+                  _status = status;
+                  _receipt = image;
+                }),
+              ),
+            const SizedBox(height: 12),
+            CivilDateTimeField(
+              label: '发生时间',
+              value: _date,
+              enabled: true,
+              onChanged: (v) => setState(() => _date = v),
+            ),
+          ],
         ),
-        TextField(
-          key: const Key('finance-edit-amount'),
-          controller: _amount,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: const InputDecoration(labelText: '金额（元）'),
-        ),
-        TextField(
-          controller: _note,
-          decoration: const InputDecoration(labelText: '备注'),
-        ),
-        if (_isExpense)
-          ReceiptFields(
-            status: _status,
-            receipt: _receipt,
-            onChanged: (status, image) => setState(() {
-              _status = status;
-              _receipt = image;
-            }),
-          ),
-        const SizedBox(height: 12),
-        CivilDateTimeField(
-          label: '发生时间',
-          value: _date,
-          enabled: true,
-          onChanged: (v) => setState(() => _date = v),
-        ),
-      ],
-    ),
+      );
+    },
   );
 }

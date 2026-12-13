@@ -1,3 +1,4 @@
+import 'l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 import '../features/schedule/models/task.dart';
 import '../features/schedule/presentation/focus_timer_page.dart';
@@ -18,12 +19,8 @@ import 'full_backup_page.dart';
 import '../features/menu/presentation/menu_page.dart';
 import 'unknown_route_page.dart';
 import 'task_schedule_host.dart';
-import 'platform_navigation.dart';
-import 'platform_home_page.dart';
-import 'platform_profile_page.dart';
 import 'garden/garden_routes.dart';
 import 'social/social_page.dart';
-import 'garden/garden_settings.dart';
 import 'garden/garden_business_pages.dart';
 import '../features/finance/presentation/finance_filter_page.dart';
 import '../features/finance/presentation/weekly_finance_page.dart';
@@ -48,11 +45,11 @@ abstract final class AppRoutes {
 
   static Route<void> generateRoute(RouteSettings settings) {
     final page = switch (settings.name) {
-      home => const _AdaptiveHome(),
-      GardenRoutes.study => const _AdaptiveGardenHub(section: 1),
-      GardenRoutes.days => const _AdaptiveGardenHub(section: 2),
-      GardenRoutes.finance => const _AdaptiveGardenHub(section: 3),
-      GardenRoutes.more => const _AdaptiveGardenHub(section: 4),
+      home => const GardenLandingPage(),
+      GardenRoutes.study => const GardenLandingPage(section: 1),
+      GardenRoutes.days => const GardenLandingPage(section: 2),
+      GardenRoutes.finance => const GardenLandingPage(section: 3),
+      GardenRoutes.more => const GardenLandingPage(section: 4),
       GardenRoutes.assignments || GardenRoutes.exams => CampusDataHost(
         title: settings.name == GardenRoutes.exams ? '考试' : '作业',
         builder: (_, data) => GardenAcademicRecords(
@@ -77,7 +74,7 @@ abstract final class AppRoutes {
         builder: (_, data) =>
             FinanceFilterPage(controller: data.finance, receiptsOnly: true),
       ),
-      profile => const PlatformProfilePage(),
+      profile => const SocialPage(),
       bedroom => const BedroomPage(),
       menu => const MenuPage(),
       schedule => const TaskScheduleHost(),
@@ -132,9 +129,7 @@ abstract final class AppRoutes {
     };
     return MaterialPageRoute<void>(
       settings: settings,
-      builder: (context) => PlatformNavigation.routes.contains(settings.name)
-          ? PlatformNavigation(route: settings.name!, child: page)
-          : settings.name == bedroom
+      builder: (context) => settings.name == bedroom
           ? Stack(
               fit: StackFit.expand,
               children: [
@@ -149,36 +144,42 @@ abstract final class AppRoutes {
                         child: FilledButton.tonalIcon(
                           onPressed: () => Navigator.of(context).pop(),
                           icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                          label: const Text('返回'),
+                          label: const UiText('返回'),
                         ),
                       ),
                     ),
                   ),
               ],
             )
-          : page,
+          : settings.name == menu || GardenRoutes.hubs.contains(settings.name)
+          ? page
+          : _GardenBusinessViewport(child: page),
     );
   }
 }
 
-class _AdaptiveHome extends StatelessWidget {
-  const _AdaptiveHome();
-  @override
-  Widget build(BuildContext context) => GardenScope.isDesktop(context)
-      ? const GardenLandingPage()
-      : const PlatformHomePage();
-}
+/// Space business pages inside the route, keeping Navigator overlays full-size.
+class _GardenBusinessViewport extends StatelessWidget {
+  const _GardenBusinessViewport({required this.child});
+  final Widget child;
 
-/// Resizing an open desktop hub must not leave a phone-sized window without
-/// navigation. Keep its route so expanding the window restores the same hub.
-class _AdaptiveGardenHub extends StatelessWidget {
-  const _AdaptiveGardenHub({required this.section});
-  final int section;
   @override
-  Widget build(BuildContext context) => GardenScope.isDesktop(context)
-      ? GardenLandingPage(section: section)
-      : const PlatformNavigation(
-          route: AppRoutes.home,
-          child: PlatformHomePage(),
-        );
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return LayoutBuilder(
+        builder: (context, box) => Padding(
+          padding: box.maxWidth < 1000
+              ? EdgeInsets.fromLTRB(12, box.maxHeight < 500 ? 0 : 64, 12, 12)
+              : EdgeInsets.fromLTRB(
+                  box.maxWidth >= 1300 ? 168 : 125,
+                  78,
+                  box.maxWidth >= 1300 ? 270 : 205,
+                  36,
+                ),
+          child: child,
+        ),
+      );
+    },
+  );
 }

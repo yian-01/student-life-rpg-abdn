@@ -1,3 +1,4 @@
+import '../l10n/ui_text.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
@@ -62,16 +63,16 @@ class _CloudPageState extends State<CloudPage> {
       await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: Text(title),
-          content: Text(detail),
+          title: UiText(title),
+          content: UiText(detail),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('取消'),
+              child: const UiText('取消'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: Text(label),
+              child: UiText(label),
             ),
           ],
         ),
@@ -117,12 +118,12 @@ class _CloudPageState extends State<CloudPage> {
       if (!mounted || selected == null) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('同步备份已保存。')));
+      ).showSnackBar(const SnackBar(content: UiText('同步备份已保存。')));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('无法保存同步备份，请换一个位置重试。')));
+      ).showSnackBar(const SnackBar(content: UiText('无法保存同步备份，请换一个位置重试。')));
     }
   }
 
@@ -134,17 +135,18 @@ class _CloudPageState extends State<CloudPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('无法读取同步备份。')));
+      ).showSnackBar(const SnackBar(content: UiText('无法读取同步备份。')));
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final cloud = CloudScope.maybeOf(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('账号与同步')),
+      appBar: AppBar(title: const UiText('账号与同步')),
       body: cloud == null
-          ? const Center(child: Text('当前环境未启用云同步。'))
+          ? const Center(child: UiText('当前环境未启用云同步。'))
           : ListenableBuilder(
               listenable: cloud,
               builder: (context, _) => PopScope(
@@ -163,7 +165,7 @@ class _CloudPageState extends State<CloudPage> {
                               padding: const EdgeInsets.symmetric(vertical: 10),
                               child: Semantics(
                                 liveRegion: true,
-                                child: Text(cloud.notice!),
+                                child: UiText(cloud.notice!),
                               ),
                             ),
                           if (cloud.session == null || cloud.expired)
@@ -186,7 +188,7 @@ class _CloudPageState extends State<CloudPage> {
                                           await cloud.signOut();
                                         }
                                       },
-                                child: const Text('退出账号'),
+                                child: const UiText('退出账号'),
                               ),
                             ),
                         ],
@@ -207,7 +209,7 @@ class _CloudPageState extends State<CloudPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Text(
+          UiText(
             active != null ? '重新登录 ${active.email}' : '在网站和安装包使用同一账号',
             style: Theme.of(context).textTheme.titleLarge,
           ),
@@ -218,42 +220,45 @@ class _CloudPageState extends State<CloudPage> {
                 controller: _server,
                 enabled: !cloud.working,
                 decoration: const InputDecoration(
-                  labelText: '云同步服务',
+                  label: UiText('云同步服务'),
                   hintText: 'https://sync.example.com',
                 ),
                 keyboardType: TextInputType.url,
                 autocorrect: false,
-                validator: (value) =>
-                    value?.trim().isEmpty ?? true ? '请输入服务地址' : null,
+                validator: (value) => AppLanguage.validation(
+                  value?.trim().isEmpty ?? true ? '请输入服务地址' : null,
+                ),
               ),
               const SizedBox(height: 10),
             ],
             TextFormField(
               controller: _email,
               enabled: !cloud.working,
-              decoration: const InputDecoration(labelText: '邮箱'),
+              decoration: const InputDecoration(label: UiText('邮箱')),
               keyboardType: TextInputType.emailAddress,
               autocorrect: false,
-              validator: (value) =>
-                  value?.trim().isEmpty ?? true ? '请输入邮箱' : null,
+              validator: (value) => AppLanguage.validation(
+                value?.trim().isEmpty ?? true ? '请输入邮箱' : null,
+              ),
             ),
             const SizedBox(height: 10),
           ],
           TextFormField(
             controller: _password,
             enabled: !cloud.working,
-            decoration: const InputDecoration(labelText: '密码'),
+            decoration: const InputDecoration(label: UiText('密码')),
             obscureText: true,
             autocorrect: false,
-            validator: (value) =>
-                (value?.runes.length ?? 0) < 8 ? '密码至少需要 8 个字符' : null,
+            validator: (value) => AppLanguage.validation(
+              (value?.runes.length ?? 0) < 8 ? '密码至少需要 8 个字符' : null,
+            ),
           ),
           if (register) ...[
             const SizedBox(height: 10),
             TextFormField(
               controller: _code,
               enabled: !cloud.working,
-              decoration: const InputDecoration(labelText: '注册邀请码（如有）'),
+              decoration: const InputDecoration(label: UiText('注册邀请码（如有）')),
               obscureText: true,
               autocorrect: false,
             ),
@@ -261,14 +266,14 @@ class _CloudPageState extends State<CloudPage> {
           const SizedBox(height: 14),
           FilledButton(
             onPressed: cloud.working ? null : () => _authenticate(cloud),
-            child: Text(register ? '注册并登录' : '登录'),
+            child: UiText(register ? '注册并登录' : '登录'),
           ),
           if (active == null)
             TextButton(
               onPressed: cloud.working
                   ? null
                   : () => setState(() => _register = !register),
-              child: Text(register ? '已有账号，返回登录' : '注册账号'),
+              child: UiText(register ? '已有账号，返回登录' : '注册账号'),
             ),
         ],
       ),
@@ -283,8 +288,8 @@ class _CloudPageState extends State<CloudPage> {
     return [
       ListTile(
         leading: const Icon(Icons.person_outline),
-        title: const Text('个人空间与好友'),
-        subtitle: const Text('头像、昵称、个人 ID 与好友私信'),
+        title: const UiText('个人资料与好友'),
+        subtitle: const UiText('头像、昵称、个人 ID 与好友私信'),
         trailing: const Icon(Icons.chevron_right),
         onTap: cloud.working
             ? null
@@ -296,19 +301,19 @@ class _CloudPageState extends State<CloudPage> {
           title: Text(cloud.session!.email),
           subtitle: Text(
             '${cloud.session!.origin.host}\n'
-            '${lastSync == null ? "尚未完成本轮同步" : "上次同步 ${MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(lastSync))}"}',
+            '${lastSync == null ? AppLanguage.text('尚未完成本轮同步') : AppLanguage.text('上次同步 {0}', args: [MaterialLocalizations.of(context).formatTimeOfDay(TimeOfDay.fromDateTime(lastSync))])}',
           ),
         ),
       ),
       const Padding(
         padding: EdgeInsets.symmetric(vertical: 12),
-        child: Text('应用在前台，返回房间或停留在此页时会自动同步。离线编辑会先保存在本机。'),
+        child: UiText('应用在前台，返回房间或停留在此页时会自动同步。离线编辑会先保存在本机。'),
       ),
       if (conflict == null)
         FilledButton.icon(
           onPressed: cloud.working ? null : () => cloud.sync(),
           icon: const Icon(Icons.sync),
-          label: const Text('立即同步'),
+          label: const UiText('立即同步'),
         )
       else
         _conflictCard(cloud, conflict),
@@ -325,7 +330,7 @@ class _CloudPageState extends State<CloudPage> {
                   if (confirmed && mounted) await cloud.importGuest();
                 },
           icon: const Icon(Icons.drive_folder_upload_outlined),
-          label: const Text('导入本机 V1.0 数据'),
+          label: const UiText('导入本机 V1.0 数据'),
         ),
       if (beforePull != null)
         _savedBackupButton(
@@ -355,7 +360,7 @@ class _CloudPageState extends State<CloudPage> {
         ? TextButton.icon(
             onPressed: busy ? null : () => _downloadSaved(file, name),
             icon: const Icon(Icons.download),
-            label: Text(label),
+            label: UiText(label),
           )
         : const SizedBox.shrink(),
   );
@@ -370,22 +375,24 @@ class _CloudPageState extends State<CloudPage> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
+            UiText(
               whole ? '关联记录无法合并' : '${rows.length} 条记录需要选择',
               style: Theme.of(context).textTheme.titleMedium,
             ),
             const SizedBox(height: 8),
-            Text(whole ? '请选择保留哪一整份数据。' : '选择冲突记录的版本，其余修改会自动合并。'),
+            UiText(whole ? '请选择保留哪一整份数据。' : '选择冲突记录的版本，其余修改会自动合并。'),
             for (final row in rows.take(8))
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(_tableNames[row.table] ?? row.table),
-                subtitle: Text(
-                  '本机：${_preview(row, row.local)}\n'
-                  '$other：${_preview(row, row.other)}',
-                ),
+                title: UiText(_tableNames[row.table] ?? row.table),
+                subtitle: UiText.template("本机：{0}\n{1}：{2}", [
+                  _preview(row, row.local),
+                  other,
+                  _preview(row, row.other),
+                ]),
               ),
-            if (rows.length > 8) Text('另有 ${rows.length - 8} 条冲突记录'),
+            if (rows.length > 8)
+              UiText.template("另有 {0} 条冲突记录", [rows.length - 8]),
             Wrap(
               spacing: 8,
               children: [
@@ -393,13 +400,13 @@ class _CloudPageState extends State<CloudPage> {
                   onPressed: cloud.working
                       ? null
                       : () => _resolve(cloud, conflict, SyncChoice.local),
-                  child: const Text('保留本机版本'),
+                  child: const UiText('保留本机版本'),
                 ),
                 OutlinedButton(
                   onPressed: cloud.working
                       ? null
                       : () => _resolve(cloud, conflict, SyncChoice.other),
-                  child: Text('保留$other版本'),
+                  child: UiText.template("保留{0}版本", [other]),
                 ),
               ],
             ),
@@ -409,17 +416,17 @@ class _CloudPageState extends State<CloudPage> {
                 TextButton(
                   onPressed: () =>
                       _download(conflict.local.backup, 'sync-local.json'),
-                  child: const Text('导出本机版'),
+                  child: const UiText('导出本机版'),
                 ),
                 TextButton(
                   onPressed: () =>
                       _download(conflict.other.backup, 'sync-other.json'),
-                  child: Text('导出$other版'),
+                  child: UiText.template("导出{0}版", [other]),
                 ),
                 if (conflict.guest)
                   TextButton(
                     onPressed: cloud.working ? null : cloud.cancelGuestImport,
-                    child: const Text('取消导入'),
+                    child: const UiText('取消导入'),
                   ),
               ],
             ),

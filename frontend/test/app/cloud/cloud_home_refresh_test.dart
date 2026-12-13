@@ -55,6 +55,11 @@ void main() {
   testWidgets(
     'remote pull refreshes the already visible home without navigation',
     (tester) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(disableAnimations: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
       final root = Directory.systemTemp.createTempSync('cloud-home-refresh-');
       const store = FileJsonDocumentStore();
       final api = _Cloud();
@@ -104,7 +109,10 @@ void main() {
       await tester.runAsync(() async {
         Future<void> waitForText(String text) async {
           final deadline = DateTime.now().add(const Duration(seconds: 10));
-          while (find.text(text).evaluate().isEmpty) {
+          while (find
+              .textContaining(text, findRichText: true)
+              .evaluate()
+              .isEmpty) {
             await Future<void>.delayed(const Duration(milliseconds: 5));
             await tester.pump(const Duration(milliseconds: 16));
             if (DateTime.now().isAfter(deadline)) {
@@ -114,13 +122,12 @@ void main() {
         }
 
         await tester.pumpWidget(StudentLifeApp(cloud: cloud));
-        await tester.scrollUntilVisible(
-          find.text('待办事项'),
-          250,
-          scrollable: find.byType(Scrollable).first,
+
+        await waitForText('未完成待办  0');
+        expect(
+          find.textContaining('未完成待办  0', findRichText: true),
+          findsOneWidget,
         );
-        await waitForText('暂时没有未完成事项');
-        expect(find.text('暂时没有未完成事项'), findsOneWidget);
         api.snapshot = RemoteSnapshot(
           1,
           FullBackup.validate(
@@ -151,9 +158,15 @@ void main() {
         expect(cloud.dataRevision, 1);
         expect(cloud.notice, isNull);
         await tester.pump();
-        await waitForText('来自另一设备的任务');
-        expect(find.text('来自另一设备的任务'), findsOneWidget);
-        expect(find.text('暂时没有未完成事项'), findsNothing);
+        await waitForText('未完成待办  1');
+        expect(
+          find.textContaining('未完成待办  1', findRichText: true),
+          findsOneWidget,
+        );
+        expect(
+          find.textContaining('未完成待办  0', findRichText: true),
+          findsNothing,
+        );
         await tester.pumpWidget(const SizedBox.shrink());
       });
     },

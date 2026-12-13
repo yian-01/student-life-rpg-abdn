@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
@@ -42,6 +43,7 @@ class _WeekTimetableGridState extends State<WeekTimetableGrid> {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final columns = [
       for (final (i, date) in widget.dates.indexed)
         placeWeekDay(date, widget.items[i]),
@@ -87,7 +89,7 @@ class _WeekTimetableGridState extends State<WeekTimetableGrid> {
                       Positioned(
                         top: _scrollbarSpace + 15,
                         left: 5,
-                        child: Text('时间', style: theme.textTheme.labelMedium),
+                        child: UiText('时间', style: theme.textTheme.labelMedium),
                       ),
                       for (var hour = firstHour; hour < lastHour; hour++)
                         Positioned(
@@ -149,9 +151,16 @@ class _WeekTimetableGridState extends State<WeekTimetableGrid> {
                                                     .primaryContainer,
                                               )
                                             : null,
-                                        child: Text(
-                                          '周${'一二三四五六日'[date.weekday - 1]} · ${date.month}/${date.day}',
-                                        ),
+                                        child:
+                                            UiText.template("周{0} · {1}/{2}", [
+                                              AppLanguage.weekday(
+                                                date.weekday,
+                                                AppLanguage.of(context),
+                                                short: true,
+                                              ),
+                                              date.month,
+                                              date.day,
+                                            ]),
                                       ),
                                     ),
                                     SizedBox(
@@ -251,6 +260,7 @@ class _GridEntry extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final item = placement.item;
     final scheme = Theme.of(context).colorScheme;
     final (background, foreground) = switch (item.sourceType) {

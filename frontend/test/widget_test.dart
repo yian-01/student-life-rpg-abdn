@@ -98,6 +98,13 @@ Finder moduleBodyFinder(String name) => switch (name) {
 };
 
 void main() {
+  // Business assertions wait for a settled frame; plant motion is covered separately.
+  setUp(() {
+    final binding = TestWidgetsFlutterBinding.ensureInitialized();
+    binding.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(binding.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  });
   setUp(() {
     AppData.useTaskRepository(InMemoryTaskRepository());
     AppData.useCampusData(emptyCampusData());
@@ -141,12 +148,12 @@ void main() {
         _ => AppRoutes.dashboard,
       });
 
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
       expectTitle('Menu');
       expect(tester.element(find.byType(MenuPage)), same(menu));
 
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
       expectTitle('Student Life RPG');
       expect(tester.element(find.byType(BedroomPage)), same(bedroom));
@@ -210,7 +217,7 @@ void main() {
       expectTitle(name);
       expect(moduleBodyFinder(name), findsOneWidget);
       expect(tester.takeException(), isNull);
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     }

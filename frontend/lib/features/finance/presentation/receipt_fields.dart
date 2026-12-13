@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -107,41 +108,46 @@ class _ReceiptFieldsState extends State<ReceiptFields> {
   }
 
   @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    children: [
-      DropdownButtonFormField<ReimbursementStatus>(
-        initialValue: widget.status,
-        decoration: const InputDecoration(labelText: '报销状态'),
-        items: [
-          for (final state in ReimbursementStatus.values)
-            DropdownMenuItem(value: state, child: Text(state.label)),
-        ],
-        onChanged: _picking
-            ? null
-            : (state) {
-                if (state != null) widget.onChanged(state, widget.receipt);
-              },
-      ),
-      if (widget.receipt case final image?) ReceiptPreview(encoded: image),
-      Wrap(
-        spacing: 8,
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TextButton(
-            onPressed: _picking ? null : _choose,
-            child: Text(_picking ? '读取中…' : '选择票据（JPEG / PNG，1 MB）'),
+          DropdownButtonFormField<ReimbursementStatus>(
+            initialValue: widget.status,
+            decoration: const InputDecoration(label: UiText('报销状态')),
+            items: [
+              for (final state in ReimbursementStatus.values)
+                DropdownMenuItem(value: state, child: UiText(state.label)),
+            ],
+            onChanged: _picking
+                ? null
+                : (state) {
+                    if (state != null) widget.onChanged(state, widget.receipt);
+                  },
           ),
-          if (widget.receipt != null)
-            TextButton(
-              onPressed: _picking
-                  ? null
-                  : () => widget.onChanged(widget.status, null),
-              child: const Text('移除票据'),
-            ),
+          if (widget.receipt case final image?) ReceiptPreview(encoded: image),
+          Wrap(
+            spacing: 8,
+            children: [
+              TextButton(
+                onPressed: _picking ? null : _choose,
+                child: UiText(_picking ? '读取中…' : '选择票据（JPEG / PNG，1 MB）'),
+              ),
+              if (widget.receipt != null)
+                TextButton(
+                  onPressed: _picking
+                      ? null
+                      : () => widget.onChanged(widget.status, null),
+                  child: const UiText('移除票据'),
+                ),
+            ],
+          ),
+          if (_error != null) Text(_error!),
         ],
-      ),
-      if (_error != null) Text(_error!),
-    ],
+      );
+    },
   );
 }
 
@@ -152,16 +158,17 @@ class ReceiptPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     try {
       return Image.memory(
         base64Decode(encoded),
         height: 160,
         fit: BoxFit.contain,
         cacheWidth: 700,
-        errorBuilder: (_, _, _) => const Text('票据图片无法读取。'),
+        errorBuilder: (_, _, _) => const UiText('票据图片无法读取。'),
       );
     } on FormatException {
-      return const Text('票据图片无法读取。');
+      return const UiText('票据图片无法读取。');
     }
   }
 }

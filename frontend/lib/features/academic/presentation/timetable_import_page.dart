@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 import '../../../app/data/campus_data.dart';
 import '../../../app/data/campus_store.dart';
@@ -231,189 +232,199 @@ class _TimetableImportPageState extends State<TimetableImportPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('从课表导入')),
-    body: SingleChildScrollView(
-      padding: const EdgeInsets.all(12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SegmentedButton<TimetableImportSource>(
-            key: const Key('import-source'),
-            segments: const [
-              ButtonSegment(
-                value: TimetableImportSource.paste,
-                label: Text('粘贴文本'),
-                icon: Icon(Icons.content_paste),
-              ),
-              ButtonSegment(
-                value: TimetableImportSource.url,
-                label: Text('网址导入'),
-                icon: Icon(Icons.link),
-              ),
-            ],
-            selected: {_source},
-            onSelectionChanged: _busy
-                ? null
-                : (value) => setState(() {
-                    _source = value.first;
-                    _error = null;
-                    _done = null;
-                    _clearPreview();
-                  }),
-          ),
-          const SizedBox(height: 12),
-          if (_source == TimetableImportSource.paste) ...[
-            const Text(
-              '在教务系统的课表页面按 Ctrl+A 全选、Ctrl+C 复制，'
-              '然后粘贴到下面。只做本地解析，不会联网、不会上传。',
-            ),
-            const SizedBox(height: 8),
-            TextField(
-              key: const Key('timetable-input'),
-              controller: _text,
-              enabled: !_busy,
-              onChanged: (_) => setState(_clearPreview),
-              maxLines: 6,
-              decoration: const InputDecoration(
-                labelText: '课表文本',
-                hintText: '个人课表查询\n*学年\t*学期\n……',
-                alignLabelWithHint: true,
-              ),
-            ),
-          ] else ...[
-            const Text('打开华师教务系统，在学校页面登录并进入个人课表，再点「读取当前课表」。'),
-            const SizedBox(height: 8),
-            TextField(
-              key: const Key('timetable-url'),
-              controller: _url,
-              enabled: !_busy,
-              onChanged: (_) => setState(_clearPreview),
-              keyboardType: TextInputType.url,
-              decoration: const InputDecoration(
-                labelText: '课表页网址',
-                hintText: 'https://jwxt.scnu.edu.cn/',
-              ),
-            ),
-          ],
-          const SizedBox(height: 12),
-          DropdownButtonFormField<String>(
-            key: const Key('timetable-semester'),
-            initialValue: _semesterId,
-            isExpanded: true,
-            decoration: const InputDecoration(labelText: '导入到哪个学期'),
-            items: widget.semesters
-                .map(
-                  (semester) => DropdownMenuItem(
-                    value: semester.id,
-                    child: Text(semester.name, overflow: TextOverflow.ellipsis),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return Scaffold(
+        appBar: AppBar(title: const UiText('从课表导入')),
+        body: SingleChildScrollView(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SegmentedButton<TimetableImportSource>(
+                key: const Key('import-source'),
+                segments: const [
+                  ButtonSegment(
+                    value: TimetableImportSource.paste,
+                    label: UiText('粘贴文本'),
+                    icon: Icon(Icons.content_paste),
                   ),
-                )
-                .toList(),
-            onChanged: _busy
-                ? null
-                : (value) => setState(() {
-                    _semesterId = value;
-                    _error = null;
-                    _done = null;
-                    _clearPreview();
-                  }),
-          ),
-          const SizedBox(height: 12),
-          FilledButton.icon(
-            key: const Key('parse-button'),
-            onPressed: _busy
-                ? null
-                : (_source == TimetableImportSource.paste
-                      ? _parse
-                      : _parseFromUrl),
-            icon: const Icon(Icons.search),
-            label: Text(
-              _busy
-                  ? '处理中…'
-                  : (_source == TimetableImportSource.paste
-                        ? '解析并预览'
-                        : '加载并预览'),
-            ),
-          ),
-          if (_error != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: Text(
-                _error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            ),
-          if (_done != null)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: Text(_done!),
-            ),
-          if (_issues.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('解析提示 ${_issues.length} 条：'),
-                  for (final issue in _issues.take(8))
-                    Text('· $issue', style: const TextStyle(fontSize: 12)),
+                  ButtonSegment(
+                    value: TimetableImportSource.url,
+                    label: UiText('网址导入'),
+                    icon: Icon(Icons.link),
+                  ),
                 ],
+                selected: {_source},
+                onSelectionChanged: _busy
+                    ? null
+                    : (value) => setState(() {
+                        _source = value.first;
+                        _error = null;
+                        _done = null;
+                        _clearPreview();
+                      }),
               ),
-            ),
-          if (_plan != null) ...[
-            const Divider(height: 24),
-            Text(
-              _plan!.summary,
-              key: const Key('import-summary'),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 8),
-            for (final item in _plan!.items)
-              _PlanTile(
-                item: item,
-                credits: _creditsEditors[item.id],
-                enabled: !_busy,
-                canSelect: item.isWritable(_creditsOverrides()),
-                onCreditsChanged: () => setState(() {}),
-                onToggle: (value) => setState(() => item.selected = value),
-              ),
-            const SizedBox(height: 12),
-            if (_plan!.pendingWith(_creditsOverrides()).isEmpty)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 8),
-                child: Row(
-                  key: const Key('nothing-to-import'),
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(Icons.info_outline, size: 18),
-                    const SizedBox(width: 6),
-                    Expanded(
-                      child: Text(
-                        _plan!.unchangedCount == _plan!.items.length
-                            ? '没有需要写入的课程：已存在且时段一致。'
-                            : '没有需要写入的课程，请补填合法学分并勾选要导入的课程。',
+              const SizedBox(height: 12),
+              if (_source == TimetableImportSource.paste) ...[
+                const UiText(
+                  '在教务系统的课表页面按 Ctrl+A 全选、Ctrl+C 复制，'
+                  '然后粘贴到下面。只做本地解析，不会联网、不会上传。',
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  key: const Key('timetable-input'),
+                  controller: _text,
+                  enabled: !_busy,
+                  onChanged: (_) => setState(_clearPreview),
+                  maxLines: 6,
+                  decoration: const InputDecoration(
+                    label: UiText('课表文本'),
+                    hint: UiText('个人课表查询\n*学年\t*学期\n……'),
+                    alignLabelWithHint: true,
+                  ),
+                ),
+              ] else ...[
+                const UiText('打开华师教务系统，在学校页面登录并进入个人课表，再点「读取当前课表」。'),
+                const SizedBox(height: 8),
+                TextField(
+                  key: const Key('timetable-url'),
+                  controller: _url,
+                  enabled: !_busy,
+                  onChanged: (_) => setState(_clearPreview),
+                  keyboardType: TextInputType.url,
+                  decoration: const InputDecoration(
+                    label: UiText('课表页网址'),
+                    hintText: 'https://jwxt.scnu.edu.cn/',
+                  ),
+                ),
+              ],
+              const SizedBox(height: 12),
+              DropdownButtonFormField<String>(
+                key: const Key('timetable-semester'),
+                initialValue: _semesterId,
+                isExpanded: true,
+                decoration: const InputDecoration(label: UiText('导入到哪个学期')),
+                items: widget.semesters
+                    .map(
+                      (semester) => DropdownMenuItem(
+                        value: semester.id,
+                        child: Text(
+                          semester.name,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
-                    ),
-                  ],
+                    )
+                    .toList(),
+                onChanged: _busy
+                    ? null
+                    : (value) => setState(() {
+                        _semesterId = value;
+                        _error = null;
+                        _done = null;
+                        _clearPreview();
+                      }),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                key: const Key('parse-button'),
+                onPressed: _busy
+                    ? null
+                    : (_source == TimetableImportSource.paste
+                          ? _parse
+                          : _parseFromUrl),
+                icon: const Icon(Icons.search),
+                label: UiText(
+                  _busy
+                      ? '处理中…'
+                      : (_source == TimetableImportSource.paste
+                            ? '解析并预览'
+                            : '加载并预览'),
                 ),
               ),
-            FilledButton(
-              key: const Key('confirm-import'),
-              onPressed:
-                  _busy || _plan!.pendingWith(_creditsOverrides()).isEmpty
-                  ? null
-                  : _confirm,
-              child: Text(
-                _plan!.pendingWith(_creditsOverrides()).isEmpty
-                    ? '无需导入（未选择可写入的课程）'
-                    : '确认导入 ${_plan!.pendingWith(_creditsOverrides()).length} 门',
-              ),
-            ),
-          ],
-        ],
-      ),
-    ),
+              if (_error != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Text(
+                    _error!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ),
+              if (_done != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Text(_done!),
+                ),
+              if (_issues.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.only(top: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      UiText.template("解析提示 {0} 条：", [_issues.length]),
+                      for (final issue in _issues.take(8))
+                        Text('· $issue', style: const TextStyle(fontSize: 12)),
+                    ],
+                  ),
+                ),
+              if (_plan != null) ...[
+                const Divider(height: 24),
+                Text(
+                  _plan!.summary,
+                  key: const Key('import-summary'),
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                const SizedBox(height: 8),
+                for (final item in _plan!.items)
+                  _PlanTile(
+                    item: item,
+                    credits: _creditsEditors[item.id],
+                    enabled: !_busy,
+                    canSelect: item.isWritable(_creditsOverrides()),
+                    onCreditsChanged: () => setState(() {}),
+                    onToggle: (value) => setState(() => item.selected = value),
+                  ),
+                const SizedBox(height: 12),
+                if (_plan!.pendingWith(_creditsOverrides()).isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Row(
+                      key: const Key('nothing-to-import'),
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Icon(Icons.info_outline, size: 18),
+                        const SizedBox(width: 6),
+                        Expanded(
+                          child: UiText(
+                            _plan!.unchangedCount == _plan!.items.length
+                                ? '没有需要写入的课程：已存在且时段一致。'
+                                : '没有需要写入的课程，请补填合法学分并勾选要导入的课程。',
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                FilledButton(
+                  key: const Key('confirm-import'),
+                  onPressed:
+                      _busy || _plan!.pendingWith(_creditsOverrides()).isEmpty
+                      ? null
+                      : _confirm,
+                  child: UiText(
+                    _plan!.pendingWith(_creditsOverrides()).isEmpty
+                        ? '无需导入（未选择可写入的课程）'
+                        : '确认导入 ${_plan!.pendingWith(_creditsOverrides()).length} 门',
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+      );
+    },
   );
 }
 
@@ -440,6 +451,7 @@ class _PlanTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final label = switch (item.action) {
       ImportAction.create => '新增',
       ImportAction.updateSlots => '更新时段',
@@ -468,26 +480,36 @@ class _PlanTile extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                Chip(label: Text(label)),
+                Chip(label: UiText(label)),
               ],
             ),
             Padding(
               padding: const EdgeInsets.only(left: 8, bottom: 4),
-              child: Text(
-                '${item.parsed.classCode} · ${item.parsed.slots.length} 个时段'
-                '${item.parsed.teacher?.isNotEmpty == true ? ' · ${item.parsed.teacher}' : ''}'
-                '${item.reason == null ? '' : ' · ${item.reason}'}',
+              child: UiText.template(
+                "{0} · {1} 个时段{2}{3}",
+                [
+                  item.parsed.classCode,
+                  item.parsed.slots.length,
+                  item.parsed.teacher?.isNotEmpty == true
+                      ? ' · ${item.parsed.teacher}'
+                      : '',
+                  item.reason == null ? '' : ' · ${item.reason}',
+                ],
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
             for (final slot in item.parsed.slots)
               Padding(
                 padding: const EdgeInsets.only(left: 8, bottom: 4),
-                child: Text(
-                  '周${slot.weekday} · ${_time(slot.startMinute)}–${_time(slot.endMinute)} · '
-                  '${slot.weeks.join('、')} 周'
-                  '${slot.location?.isNotEmpty == true ? ' · ${slot.location}' : ''}',
-                ),
+                child: UiText.template("周{0} · {1}–{2} · {3} 周{4}", [
+                  slot.weekday,
+                  _time(slot.startMinute),
+                  _time(slot.endMinute),
+                  slot.weeks.join('、'),
+                  slot.location?.isNotEmpty == true
+                      ? ' · ${slot.location}'
+                      : '',
+                ]),
               ),
             if (credits != null && item.action != ImportAction.unchanged)
               Padding(
@@ -501,7 +523,7 @@ class _PlanTile extends StatelessWidget {
                     decimal: true,
                   ),
                   decoration: const InputDecoration(
-                    labelText: '学分（可修正）',
+                    label: UiText('学分（可修正）'),
                     isDense: true,
                   ),
                 ),

@@ -21,6 +21,13 @@ import 'package:student_life_rpg/shared/models/time_range.dart';
 import 'package:student_life_rpg/shared/storage/json_document_store.dart';
 
 void main() {
+  // Business assertions wait for a settled frame; plant motion is covered separately.
+  setUp(() {
+    final binding = TestWidgetsFlutterBinding.ensureInitialized();
+    binding.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(binding.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  });
   late Directory directory;
   late String path;
 
@@ -223,7 +230,7 @@ void main() {
       await (await AppData.tasks()).insert(
         Task(id: 'new', title: '返回刷新', estimatedMinutes: 10),
       );
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
       expect(find.text('已完成 0 / 1'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());

@@ -1,0 +1,868 @@
+语言	Language	언어
+中文	中文	中文
+English	English	English
+한국어	한국어	한국어
+课屿 · 校园生活	KeyuLife · Campus Life	KeyuLife · 캠퍼스 라이프
+首页	Home	홈
+学业	Study	학업
+日程	Schedule	일정
+财务	Finance	가계부
+更多	More	더 보기
+今天，也慢慢来。	Take today at your own pace.	오늘도, 천천히.
+把好奇心，慢慢养大。	Give your curiosity room to grow.	호기심을 천천히 키워 가요.
+让日子，有自己的节奏。	Find your own daily rhythm.	나만의 일상 리듬을 찾아요.
+留一点余裕，给生活。	Leave a little room for living.	일상에 작은 여유를 남겨요.
+把生活，过成喜欢的样子。	Make everyday life your own.	좋아하는 모습으로 일상을 채워요.
+今日课程	Classes today	오늘 수업
+未完成待办	Open tasks	미완료 할 일
+今日截止作业	Due today	오늘 마감 과제
+添加第一门课程	Add your first course	첫 과목 추가
+今日摘要暂时无法读取，点击重试	Today's summary is unavailable. Retry	오늘 요약을 불러올 수 없어요. 다시 시도
+正在读取今日安排…	Loading today's schedule…	오늘 일정을 불러오는 중…
+点击 KEYU 展开导航	Click KEYU to open navigation	KEYU를 눌러 메뉴 열기
+也可左右滑动切换栏目	Swipe sideways to switch sections	좌우로 스와이프해 메뉴를 전환할 수도 있어요
+不再显示导航提示	Dismiss navigation tip	메뉴 안내 닫기
+一日一叶	One day, one leaf	하루 한 잎
+搜索功能	Find a feature	기능 검색
+互动设置	Scene settings	장면 설정
+切换浅色	Light theme	밝은 테마
+切换深色	Dark theme	어두운 테마
+我的账号	My account	내 계정
+收起	Close	닫기
+风	Wind	바람
+微风	Breeze	산들바람
+风暴	Storm	폭풍
+风向	Direction	바람 방향
+向左	Left	왼쪽
+向右	Right	오른쪽
+风速	Wind speed	풍속
+阵风	Gusts	돌풍
+骨架显示	Show branches	가지 구조 표시
+风声与枝叶声	Wind & leaves audio	바람과 나뭇잎 소리
+植物场景	Plant scene	식물 장면
+跟随页面	Follow section	메뉴에 맞추기
+三株并置	Three plants	식물 세 그루
+单株试验场	Single plant	식물 한 그루
+上一株	Previous	이전 식물
+下一株	Next	다음 식물
+樱花	Cherry blossom	벚나무
+灌木	Shrub	관목
+枫树	Maple	단풍나무
+银杏	Ginkgo	은행나무
+竹丛	Bamboo	대나무
+重新长叶	Regrow leaves	잎 다시 자라기
+点击落叶，拖动枝叶。横滑一次切一页，首页在最左端，首尾不循环。	Click falling leaves or drag branches. Swipe sideways to move one section; Home is the first section, with no looping.	떨어지는 잎을 누르거나 가지를 드래그해 보세요. 좌우로 스와이프하면 한 메뉴씩 이동해요. 홈이 첫 메뉴이며 순환하지 않아요.
+互动像素植物	Interactive plants	인터랙티브 식물
+植物素材读取失败，点击重试	Plants could not load. Retry	식물을 불러올 수 없어요. 다시 시도
+课程	Courses	과목
+GPA	GPA	GPA
+作业	Assignments	과제
+考试	Exams	시험
+周课表	Weekly timetable	주간 시간표
+待办	Tasks	할 일
+事件	Events	이벤트
+日程手账	Planner	일정 플래너
+账目	Transactions	거래 내역
+统计	Statistics	통계
+分类	Categories	분류
+预算	Budgets	예산
+票据	Receipts	영수증
+专注计时	Focus timer	집중 타이머
+备份与恢复	Backup & restore	백업 및 복원
+今日规划	Today’s plan	오늘의 계획
+数据概览	Overview	데이터 요약
+个人资料与好友	Profile & friends	프로필 및 친구
+学业档案	Academic records	학업 기록
+学期与课程	Terms & courses	학기 및 과목
+财务统计	Finance statistics	가계부 통계
+财务设置	Finance settings	가계부 설정
+票据与报销	Receipts & claims	영수증 및 경비 청구
+事件安排	Event schedule	이벤트 일정
+生活账本	Personal ledger	생활 가계부
+返回	Back	뒤로
+取消	Cancel	취소
+确认替换	Replace data	데이터 교체
+继续	Continue	계속
+恢复	Restore	복원
+重试	Retry	다시 시도
+从备份恢复	Restore backup	백업에서 복원
+重新读取 / 从备份恢复	Reload / restore backup	다시 불러오기 / 백업 복원
+操作失败，请检查文件权限和可用空间。	Operation failed. Check storage permissions and available space.	작업에 실패했어요. 저장 권한과 여유 공간을 확인해 주세요.
+保存 Student Life 备份	Save KeyuLife backup	KeyuLife 백업 저장
+完整备份已导出。	Full backup exported.	전체 백업을 내보냈어요.
+备份超过 64 MB。	Backup exceeds 64 MB.	백업이 64 MB를 초과해요.
+无法读取所选文件。	Could not read the selected file.	선택한 파일을 읽을 수 없어요.
+任务	Tasks	할 일
+学期	Term	학기
+课程（含调停课）	Courses, including rescheduled classes	과목 및 수업 변경 내역
+事件	Events	이벤트
+账目分类	Transaction categories	거래 분류
+收支记录	Income & expenses	수입 및 지출
+分类预算	Category budgets	분류별 예산
+票据图片	Receipt images	영수증 이미지
+用此备份替换本机数据？	Replace local data with this backup?	이 백업으로 기기 데이터를 교체할까요?
+确认后将整体替换本机记录，替换前的数据会另存到应用目录。	This replaces all local records. A copy of the previous data will be kept in the app folder.	기기의 전체 기록을 교체해요. 기존 데이터는 앱 폴더에 별도로 보관돼요.
+这些更改也会在下次同步时发送给同一账号的其他设备。	These changes will sync to your other devices on the next sync.	이 변경 사항은 다음 동기화 시 같은 계정의 다른 기기에도 적용돼요.
+数据已恢复。返回各模块即可查看。	Data restored. Open a section to view it.	데이터를 복원했어요. 각 메뉴에서 확인해 주세요.
+用一个文件在设备间手动搬迁任务、学业、日程和账本。备份包含票据图片，请妥善保存。	Move tasks, study records, schedules and finances between devices in one file. The backup includes receipt images; keep it safe.	파일 하나로 할 일, 학업 기록, 일정, 가계부를 다른 기기로 옮길 수 있어요. 영수증 이미지도 포함되니 안전하게 보관해 주세요.
+导出完整备份	Export full backup	전체 백업 내보내기
+从备份文件恢复	Restore from file	파일에서 복원
+重新读取任务文件	Reload task file	할 일 파일 다시 불러오기
+将重新读取磁盘。文件损坏时尝试恢复上一有效备份，损坏原件会保留；最近一次修改可能不在备份中。恢复后请检查任务，再重试失败的操作。	Reload from storage. If damaged, restore the last valid backup while keeping the damaged file. Recent changes may be missing; review your tasks before retrying.	저장된 파일을 다시 불러와요. 손상 시 마지막 정상 백업을 복원하고 손상 파일도 보관해요. 최근 변경은 없을 수 있으니 복원 후 할 일을 확인해 주세요.
+已重新读取，请核对任务后重试操作。	Reloaded. Review your tasks, then retry.	다시 불러왔어요. 할 일을 확인한 후 다시 시도해 주세요.
+恢复失败，文件已保留，请检查存储权限和备份。	Restore failed. Files are preserved. Check storage permissions and backups.	복원에 실패했어요. 파일은 보관돼 있어요. 저장 권한과 백업을 확인해 주세요.
+先创建一门课程	Create a course first	먼저 과목을 만들어 주세요
+作业需要关联课程。请先新建或导入课程，再回来添加作业。	Assignments need a course. Create or import a course first.	과제에는 과목이 필요해요. 먼저 과목을 만들거나 가져와 주세요.
+去学期与课程	Open terms & courses	학기 및 과목 열기
+无法打开本机数据目录，点击重试	Could not open local storage. Retry	기기 저장소를 열 수 없어요. 다시 시도
+无法打开任务存储，点击重试	Could not open task storage. Retry	할 일 저장소를 열 수 없어요. 다시 시도
+页面不存在	Page not found	페이지를 찾을 수 없어요
+回到卧室	Return home	홈으로 돌아가기
+已重新读取，请核对数据。	Reloaded. Please review your data.	다시 불러왔어요. 데이터를 확인해 주세요.
+恢复失败，文件已保留，请检查备份和权限。	Restore failed. Files are preserved. Check backups and permissions.	복원에 실패했어요. 파일은 보관돼 있어요. 백업과 권한을 확인해 주세요.
+恢复失败，文件已保留。请检查存储权限及备份。	Restore failed. Files are preserved. Check storage permissions and backups.	복원에 실패했어요. 파일은 보관돼 있어요. 저장 권한과 백업을 확인해 주세요.
+无法读取本地数据。请重试或从有效备份恢复。	Could not load local data. Retry or restore a valid backup.	기기 데이터를 읽을 수 없어요. 다시 시도하거나 정상 백업을 복원해 주세요.
+搜索全部记录	Search all records	전체 기록 검색
+打开课表	Open timetable	시간표 열기
+打开生活账本	Open ledger	가계부 열기
+待办清单	Task list	할 일 목록
+开始专注	Start focusing	집중 시작
+账号与云同步	Account & cloud sync	계정 및 클라우드 동기화
+课表、记账、GPA…	Timetable, finances, GPA…	시간표, 가계부, GPA…
+没有匹配的功能，请换个关键词。	No matching feature. Try another keyword.	일치하는 기능이 없어요. 다른 검색어를 입력해 주세요.
+输入筛选 · 回车打开	Type to filter · Enter to open	입력하여 검색 · Enter로 열기
+关闭	Close	닫기
+小猫	Cat	고양이
+狐狸	Fox	여우
+兔子	Rabbit	토끼
+绿叶	Leaf	잎
+星星	Star	별
+像素头像	Avatar	아바타
+登录后查看个人空间	Sign in to view your profile	로그인하여 내 공간 보기
+暂时无法读取资料，请重试。	Could not load your profile. Retry.	프로필을 불러올 수 없어요. 다시 시도해 주세요.
+刷新个人空间	Refresh profile	내 공간 새로고침
+个人资料	Profile	프로필
+正在打开你的空间…	Opening your space…	내 공간을 여는 중…
+重新加载	Reload	다시 불러오기
+个人资料已保存	Profile saved	프로필을 저장했어요
+认识新的课屿居民	Meet someone on KeyuLife	새로운 KeyuLife 친구 만나기
+好友 ID	Friend ID	친구 ID
+输入对方的 10 位 ID	Enter their 10-digit ID	상대방의 10자리 ID 입력
+查找好友	Find friend	친구 찾기
+已申请	Requested	요청 보냄
+添加好友	Add friend	친구 추가
+还没有好友。分享你的 ID，或输入朋友的 ID 发出申请。	No friends yet. Share your ID or send a request using a friend's ID.	아직 친구가 없어요. 내 ID를 공유하거나 친구의 ID로 요청을 보내 보세요.
+私信	Messages	쪽지
+移除好友	Remove friend	친구 삭제
+移除好友？	Remove this friend?	친구를 삭제할까요?
+移除	Remove	삭제
+收到的申请	Incoming requests	받은 요청
+暂时没有新的好友申请。	No new friend requests.	새로운 친구 요청이 없어요.
+接受	Accept	수락
+拒绝	Decline	거절
+发出的申请	Sent requests	보낸 요청
+没有待处理的申请。	No pending requests.	대기 중인 요청이 없어요.
+撤回	Withdraw	철회
+ID 已复制	ID copied	ID를 복사했어요
+复制我的 ID	Copy my ID	내 ID 복사
+这个 ID 用于添加好友，邮箱只用于登录，不会展示给其他用户。	Your ID is for adding friends. Your email is only used to sign in and stays private.	이 ID는 친구 추가에 사용돼요. 이메일은 로그인에만 사용되며 다른 사용자에게 공개되지 않아요.
+昵称	Nickname	닉네임
+请填写昵称	Enter a nickname	닉네임을 입력해 주세요
+个人称号	Title	칭호
+例如：星夜旅人	For example: Starlit traveller	예: 별밤의 여행자
+个人简介	About me	자기소개
+保存个人资料	Save profile	프로필 저장
+当前账号已退出，请重新登录。	You are signed out. Sign in again.	로그아웃되었어요. 다시 로그인해 주세요.
+暂时无法完成操作，请重试。	Could not complete this action. Retry.	작업을 완료할 수 없어요. 다시 시도해 주세요.
+每条私信最多 2000 个字符。	Messages can contain up to 2,000 characters.	쪽지는 최대 2,000자까지 입력할 수 있어요.
+刷新私信	Refresh messages	쪽지 새로고침
+加载更早的消息	Load earlier messages	이전 쪽지 불러오기
+从一句问候开始吧。	Start with a hello.	인사 한마디로 시작해 보세요.
+输入私信	Message	쪽지 입력
+写点什么…	Write a message…	메시지를 입력하세요…
+返回编辑	Back to editing	편집으로 돌아가기
+发送中…	Sending…	보내는 중…
+重试发送	Retry sending	다시 보내기
+发送	Send	보내기
+登录已过期，请重新登录。	Session expired. Sign in again.	로그인이 만료되었어요. 다시 로그인해 주세요.
+没有找到这个 ID，请检查后重试。	ID not found. Check and try again.	ID를 찾을 수 없어요. 확인 후 다시 시도해 주세요.
+这是你自己的 ID。	This is your own ID.	본인의 ID예요.
+好友申请已失效，请刷新。	Request expired. Refresh to continue.	요청이 만료되었어요. 새로고침해 주세요.
+成为好友后才能收发私信，请刷新好友列表。	Messages are available between friends. Refresh your friend list.	친구끼리만 쪽지를 주고받을 수 있어요. 친구 목록을 새로고침해 주세요.
+操作太频繁，请稍后再试。	Too many requests. Try again later.	요청이 너무 많아요. 잠시 후 다시 시도해 주세요.
+请检查内容长度及资料格式。	Check the content length and profile format.	내용 길이와 프로필 형식을 확인해 주세요.
+这条消息的重试内容已改变，请重新发送。	This retry has different content. Send it as a new message.	재시도할 내용이 변경되었어요. 새 메시지로 보내 주세요.
+暂时无法完成操作，请稍后重试。	Could not complete this action. Try again later.	작업을 완료할 수 없어요. 잠시 후 다시 시도해 주세요.
+网络连接失败，内容仍保留，可以重试。	Connection failed. Your draft is saved; retry when ready.	연결에 실패했어요. 내용은 보관되어 있으니 다시 시도해 주세요.
+无法读取服务器回复，请稍后重试。	Could not read the server response. Try again later.	서버 응답을 읽을 수 없어요. 잠시 후 다시 시도해 주세요.
+正在进行	In progress	진행 중
+选择课程	Choose a course	과목 선택
+读取失败，点击重试	Could not load. Retry	불러오지 못했어요. 다시 시도
+添加考试	Add exam	시험 추가
+添加作业	Add assignment	과제 추가
+先创建或导入课程，再安排作业与考试。	Create or import courses to add assignments and exams.	과목을 만들거나 가져온 후 과제와 시험을 추가해 주세요.
+尚无考试安排。	No exams scheduled.	예정된 시험이 없어요.
+尚无作业。	No assignments yet.	아직 과제가 없어요.
+课程不可用	Course unavailable	사용할 수 없는 과목
+无法读取待办，打开任务恢复	Could not load tasks. Open task recovery	할 일을 불러올 수 없어요. 복원 열기
+账本读取失败，点击重试	Could not load finances. Retry	가계부를 불러올 수 없어요. 다시 시도
+管理分类	Manage categories	분류 관리
+支出	Expense	지출
+收入	Income	수입
+本机	Local	기기
+V1.0 旧数据	V1.0 legacy data	V1.0 이전 데이터
+云端	Cloud	클라우드
+保留完整版本？	Keep this complete version?	이 전체 버전을 유지할까요?
+保存同步备份	Save sync backup	동기화 백업 저장
+同步备份已保存。	Sync backup saved.	동기화 백업을 저장했어요.
+无法保存同步备份，请换一个位置重试。	Could not save sync backup. Choose another location.	동기화 백업을 저장할 수 없어요. 다른 위치를 선택해 주세요.
+无法读取同步备份。	Could not read sync backup.	동기화 백업을 읽을 수 없어요.
+账号与同步	Account & sync	계정 및 동기화
+当前环境未启用云同步。	Cloud sync is not enabled here.	현재 환경에서는 클라우드 동기화를 사용할 수 없어요.
+退出当前账号？	Sign out of this account?	현재 계정에서 로그아웃할까요?
+退出前会先保存未同步的修改，然后清除这台设备上的账号数据。重新登录可从云端恢复。	Unsynced changes are saved before account data is cleared from this device. Sign in again to restore from the cloud.	로그아웃 전에 동기화되지 않은 변경을 저장한 후 이 기기의 계정 데이터를 지워요. 다시 로그인하면 클라우드에서 복원할 수 있어요.
+退出账号	Sign out	로그아웃
+在网站和安装包使用同一账号	One account across web and installed apps	웹과 설치 앱에서 같은 계정 사용
+云同步服务	Sync service	동기화 서비스
+请输入服务地址	Enter a service address	서비스 주소를 입력해 주세요
+邮箱	Email	이메일
+请输入邮箱	Enter your email	이메일을 입력해 주세요
+密码	Password	비밀번호
+密码至少需要 8 个字符	Use at least 8 characters	8자 이상 입력해 주세요
+注册邀请码（如有）	Invitation code (optional)	가입 초대 코드 (선택)
+注册并登录	Create account & sign in	가입 후 로그인
+登录	Sign in	로그인
+已有账号，返回登录	Already registered? Sign in	이미 계정이 있나요? 로그인
+注册账号	Create account	계정 만들기
+头像、昵称、个人 ID 与好友私信	Avatar, nickname, personal ID and messages	아바타, 닉네임, 개인 ID 및 친구 쪽지
+立即同步	Sync now	지금 동기화
+导入本机 V1.0 数据？	Import local V1.0 data?	기기의 V1.0 데이터를 가져올까요?
+本机模式的数据将复制到当前账号并参与同步。原来的本机数据会保留。	Local data will be copied to this account and synced. Original local data is preserved.	기기 데이터를 현재 계정으로 복사하고 동기화해요. 원래 기기 데이터는 보관돼요.
+导入到当前账号	Import to this account	현재 계정으로 가져오기
+导入本机 V1.0 数据	Import local V1.0 data	기기 V1.0 데이터 가져오기
+导出上次云端覆盖前的本机备份	Export local backup from before cloud replacement	클라우드 교체 전 기기 백업 내보내기
+导出上次保留的云端冲突备份	Export saved cloud conflict backup	보관된 클라우드 충돌 백업 내보내기
+关联记录无法合并	Linked records cannot be merged	연결된 기록을 병합할 수 없어요
+请选择保留哪一整份数据。	Choose which complete dataset to keep.	유지할 전체 데이터를 선택해 주세요.
+选择冲突记录的版本，其余修改会自动合并。	Choose a version for conflicting records. Other changes merge automatically.	충돌 기록의 버전을 선택해 주세요. 나머지 변경은 자동 병합돼요.
+保留本机版本	Keep local version	기기 버전 유지
+导出本机版	Export local version	기기 버전 내보내기
+取消导入	Cancel import	가져오기 취소
+空	Empty	비어 있음
+有票据	Has receipt	영수증 있음
+标题	Title	제목
+名称	Name	이름
+截止	Due	마감
+绩点	Grade point	평점
+学分	Credits	학점
+金额	Amount	금액
+报销状态	Claim status	경비 청구 상태
+完成状态	Completion	완료 상태
+排程	Scheduling	시간 배정
+时段	Time slot	시간대
+子任务	Subtasks	하위 작업
+课表时段	Class slots	수업 시간대
+调停课	Class changes	수업 변경
+状态	Status	상태
+备注	Notes	메모
+说明	Description	설명
+课程与绩点	Courses & GPA	과목 및 평점
+账目与票据	Transactions & receipts	거래 및 영수증
+餐饮	Food	식비
+交通	Transport	교통
+其他支出	Other expenses	기타 지출
+生活费	Allowance	생활비
+其他收入	Other income	기타 수입
+今天	Today	오늘
+七天内	Next 7 days	7일 이내
+逾期	Overdue	기한 지남
+全部未完成	All open	전체 미완료
+本地搜索	Search records	기기 기록 검색
+添加待办	Add task	할 일 추가
+刷新	Refresh	새로고침
+搜索课程、事项和账目	Search courses, tasks and transactions	과목, 할 일, 거래 검색
+清空	Clear	비우기
+全部类型	All types	전체 유형
+全部课程	All courses	전체 과목
+没有符合条件的记录	No matching records	일치하는 기록이 없어요
+已读取的数据中没有匹配记录	No matches in the loaded records	불러온 기록에 일치하는 항목이 없어요
+即将到来的考试	Upcoming exams	다가오는 시험
+输入名称、备注或分类开始搜索。	Search by name, notes or category.	이름, 메모 또는 분류로 검색해 보세요.
+所属课程	Course	과목
+导出周课表	Export timetable	주간 시간표 내보내기
+已保存日历文件。	Calendar file saved.	캘린더 파일을 저장했어요.
+日历导出失败，请检查保存位置。	Calendar export failed. Check the save location.	캘린더 내보내기에 실패했어요. 저장 위치를 확인해 주세요.
+选择一周中的任意日期	Choose a date in the week	해당 주의 날짜 선택
+跳到指定周	Go to week	특정 주로 이동
+上一周	Previous week	지난주
+下一周	Next week	다음 주
+本周	This week	이번 주
+全部事项	All items	전체 일정
+读取失败，重试	Could not load. Retry	불러오지 못했어요. 다시 시도
+部分数据读取失败 · 重试	Some data could not load · Retry	일부 데이터를 불러오지 못했어요 · 다시 시도
+本周无匹配事项	No matching items this week	이번 주에 일치하는 일정이 없어요
+导出本周日历（ICS）	Export this week (ICS)	이번 주 캘린더 내보내기 (ICS)
+作业详情	Assignment details	과제 상세
+考试详情	Exam details	시험 상세
+事件详情	Event details	이벤트 상세
+重试详情	Reload details	상세 다시 불러오기
+编辑	Edit	편집
+删除	Delete	삭제
+进入学期与课程管理	Manage terms & courses	학기 및 과목 관리
+编辑子步骤	Edit step	하위 단계 편집
+确定	Confirm	확인
+请输入任务标题	Enter a task title	할 일 제목을 입력해 주세요
+预计分钟必须是正整数	Estimated minutes must be a positive integer	예상 시간은 양의 정수로 입력해 주세요
+结束时间必须晚于开始时间	End time must be after start time	종료 시간은 시작 시간 이후여야 해요
+任务保存失败，请重试。	Could not save task. Retry.	할 일을 저장하지 못했어요. 다시 시도해 주세요.
+复制任务	Duplicate task	할 일 복제
+添加任务	Add task	할 일 추가
+编辑任务	Edit task	할 일 편집
+预计分钟	Estimated minutes	예상 시간 (분)
+安排时间	Schedule time	시간 배정
+开始	Start	시작
+结束	End	종료
+截止时间	Due date & time	마감 날짜 및 시간
+保留原截止	Keep original due date	기존 마감 유지
+随目标日期平移	Shift with target date	대상 날짜에 맞춰 이동
+备注（可选）	Notes (optional)	메모 (선택)
+优先级	Priority	우선순위
+删除子步骤	Remove step	하위 단계 삭제
+新子步骤	New step	새 하위 단계
+添加子步骤	Add step	하위 단계 추가
+保存中…	Saving…	저장 중…
+添加	Add	추가
+保存	Save	저장
+删除任务？	Delete this task?	이 할 일을 삭제할까요?
+删除后可在本次会话内短时撤销。	You can briefly undo deletion during this session.	현재 세션에서 잠시 동안 삭제를 취소할 수 있어요.
+刷新日程	Refresh schedule	일정 새로고침
+管理课程、作业与考试	Manage courses, assignments & exams	과목, 과제 및 시험 관리
+管理事件	Manage events	이벤트 관리
+任务自动保存在本机。可分别设置安排时间与截止时间。	Tasks are saved locally. Scheduled time and due date can be set separately.	할 일은 기기에 자동 저장돼요. 배정 시간과 마감 시간을 따로 설정할 수 있어요.
+当天日程	Daily schedule	하루 일정
+今日暂无已排程事项	Nothing scheduled today	오늘 배정된 일정이 없어요
+当日作业截止	Assignments due today	오늘 마감 과제
+新建作业	New assignment	새 과제
+今日暂无作业截止	No assignments due today	오늘 마감인 과제가 없어요
+未安排任务（全部日期）	Unscheduled tasks (all dates)	시간 미배정 할 일 (전체 날짜)
+暂无未安排任务	No unscheduled tasks	시간 미배정 할 일이 없어요
+创建第一项任务	Create your first task	첫 할 일 만들기
+前一天	Previous day	전날
+后一天	Next day	다음 날
+任务详情	Task details	할 일 상세
+截止：未设置	Due date: not set	마감: 미설정
+无截止时间	No due date	마감 없음
+已完成	Completed	완료
+任务操作	Task actions	할 일 작업
+编辑 / 安排时间	Edit / schedule	편집 / 시간 배정
+删除任务	Delete task	할 일 삭제
+加入日程	Add to schedule	일정에 추가
+已加入今日日程。	Added to today's schedule.	오늘 일정에 추가했어요.
+刷新今日规划	Refresh today's plan	오늘 계획 새로고침
+读取日程失败，重试	Could not load schedule. Retry	일정을 불러올 수 없어요. 다시 시도
+接下来的安排	Up next	다음 일정
+今天剩余时段暂无安排	Nothing else scheduled today	오늘 남은 일정이 없어요
+专注此任务	Focus on this task	이 할 일에 집중
+今天截止的作业	Assignments due today	오늘 마감 과제
+今天暂无未提交作业	No unsubmitted assignments today	오늘 미제출 과제가 없어요
+给待办安排时间	Make time for a task	할 일에 시간 배정
+今天没有可确认的空档	No confirmed free time today	오늘 확인된 빈 시간이 없어요
+安排这段时间	Use this time slot	이 시간에 배정
+自定义专注时长	Custom focus duration	집중 시간 직접 설정
+分钟（1–180）	Minutes (1–180)	분 (1–180)
+请输入 1 到 180 的整数。	Enter a whole number from 1 to 180.	1에서 180 사이의 정수를 입력해 주세요.
+应用	Apply	적용
+本轮完成	Session complete	이번 집중 완료
+专注中	Focusing	집중 중
+已暂停	Paused	일시정지
+准备开始	Ready to start	시작 준비
+本轮专注进度	Session progress	집중 진행률
+自定义	Custom	직접 설정
+暂停	Pause	일시정지
+再来一轮	Another session	한 번 더
+重置	Reset	초기화
+返回其他页面时继续计时。本轮进度在本次应用运行期间保留。	The timer continues on other pages. Session progress is kept while the app is running.	다른 페이지에서도 타이머는 계속돼요. 앱 실행 중에는 이번 진행 상태가 유지돼요.
+暂无事件。新增后会出现在对应日期的日程中。	No events yet. New events appear on their scheduled dates.	아직 이벤트가 없어요. 추가하면 해당 날짜의 일정에 표시돼요.
+复制事件	Duplicate event	이벤트 복제
+新增事件	New event	새 이벤트
+请输入事件标题	Enter an event title	이벤트 제목을 입력해 주세요
+编辑事件	Edit event	이벤트 편집
+事件标题	Event title	이벤트 제목
+时间	Time	시간
+暂无时段冲突	No time conflicts	시간 충돌 없음
+课程已经删除。	This course has been deleted.	삭제된 과목이에요.
+所属学期已删除。	The term has been deleted.	해당 학기가 삭제되었어요.
+课程详情	Course details	과목 상세
+读取课程失败，点击重试	Could not load course. Retry	과목을 불러올 수 없어요. 다시 시도
+课程已删除	Course deleted	삭제된 과목
+本次已停课	This class is cancelled	이번 수업 취소됨
+原课次已变更，请从日程重新打开。	This class has changed. Reopen it from the schedule.	수업이 변경되었어요. 일정에서 다시 열어 주세요.
+仅修改这一次	Change this occurrence only	이번 수업만 변경
+修改每周安排及课程资料	Edit weekly schedule & course details	주간 일정 및 과목 정보 편집
+每周安排	Weekly schedule	주간 일정
+暂无上课时间	No class times yet	등록된 수업 시간이 없어요
+单次调课和停课	Individual class changes	개별 수업 변경 및 취소
+停课	Cancelled	수업 취소
+恢复原安排	Restore original schedule	원래 일정으로 복원
+保存后，这一次课将恢复原日期、时间和教室。	Saving restores this class to its original date, time and room.	저장하면 이번 수업의 원래 날짜, 시간, 강의실로 복원돼요.
+新建考试	New exam	새 시험
+暂无关联作业	No linked assignments	연결된 과제 없음
+暂无关联考试	No linked exams	연결된 시험 없음
+结束时间必须晚于开始时间。	End time must be after start time.	종료 시간은 시작 시간 이후여야 해요.
+本次停课	Cancel this class	이번 수업 취소
+教室	Room	강의실
+学期名称不能为空	Enter a term name	학기 이름을 입력해 주세요
+学期结束日期不能早于开始日期	Term end date cannot be before the start date	학기 종료일은 시작일 이전일 수 없어요
+第 1 周起点必须选择周一	Week 1 must begin on a Monday	1주차 시작일은 월요일이어야 해요
+按当前日期该学期没有可用周次	No available weeks in this term for the current dates	현재 날짜 기준으로 이 학기에 배정 가능한 주차가 없어요
+新建学期	New term	새 학기
+编辑学期	Edit term	학기 편집
+学期名称	Term name	학기 이름
+开始日期	Start date	시작일
+结束日期	End date	종료일
+第 1 周周一	Monday of week 1	1주차 월요일
+周次格式应为 1-16、1,3,5 或 1-16单/双	Use 1-16, 1,3,5 or 1-16单/双 (odd/even weeks)	1-16, 1,3,5 또는 1-16单/双 (홀수/짝수 주)를 입력해 주세요
+周次须为 1–1000，范围不能倒序	Weeks must be 1–1000, in ascending order	주차는 1–1000 범위의 오름차순이어야 해요
+所选学期没有可排课的周次，请先检查学期日期	No weeks available. Check the term dates.	배정 가능한 주차가 없어요. 학기 날짜를 확인해 주세요.
+单	Odd	홀수
+双	Even	짝수
+周次不能重复	Weeks cannot repeat	주차가 중복될 수 없어요
+时间格式应为 HH:mm	Use HH:mm format	HH:mm 형식으로 입력해 주세요
+请输入有效的时和分	Enter a valid hour and minute	유효한 시와 분을 입력해 주세요
+课程结束时间必须晚于开始时间	Class end time must be after start time	수업 종료 시간은 시작 시간 이후여야 해요
+课程名称不能为空	Enter a course name	과목명을 입력해 주세요
+学分必须是有限正数	Credits must be a finite positive number	학점은 유한한 양수여야 해요
+绩点填写 0–5，未评分请留空	Use 0–5; leave blank if ungraded	0–5를 입력하고 미평가이면 비워 두세요
+新建课程	New course	새 과목
+编辑课程	Edit course	과목 편집
+所属学期	Term	학기
+课程名称	Course name	과목명
+绩点（0–5，未评分留空）	Grade point (0–5, blank if ungraded)	평점 (0–5, 미평가 시 공란)
+每周上课时间 · 可添加多个时段；无固定课时可全部移除	Weekly class times · Add multiple slots, or remove all for an unscheduled course	주간 수업 시간 · 여러 시간대를 추가하거나 고정 수업이 없으면 모두 삭제할 수 있어요
+教师（可选）	Teacher (optional)	교수명 (선택)
+此课程有单次调课或停课。影响原课次的更改会被拒绝，请先在详情处理。	This course has individual class changes. Resolve affected occurrences in the details before changing the weekly schedule.	개별 수업 변경 내역이 있어요. 주간 일정을 변경하기 전에 상세 화면에서 해당 내역을 처리해 주세요.
+移除此时段	Remove time slot	시간대 삭제
+开始（HH:mm）	Start (HH:mm)	시작 (HH:mm)
+结束（HH:mm，可填 24:00）	End (HH:mm, up to 24:00)	종료 (HH:mm, 24:00 가능)
+教室（可选）	Room (optional)	강의실 (선택)
+周次	Weeks	주차
+1,3 / 1-3 / 1-16单	1,3 / 1-3 / 1-16单 (odd)	1,3 / 1-3 / 1-16单 (홀수)
+示例：1,3 单独两周；1-3 连续三周；1-16单 单周；1-16双 双周	Examples: 1,3 for two weeks; 1-3 for three weeks; 单 for odd and 双 for even weeks	예: 1,3은 두 주, 1-3은 연속 세 주, 单는 홀수 주, 双는 짝수 주
+添加上课时段	Add class time	수업 시간대 추가
+读取失败，请重试或恢复备份。	Could not load. Retry or restore a backup.	불러오지 못했어요. 다시 시도하거나 백업을 복원해 주세요.
+请先新建学期	Create a term first	먼저 학기를 만들어 주세요
+先添加学期，再录入课程。	Add a term before entering courses.	학기를 추가한 후 과목을 입력해 주세요.
+从课表导入	Import timetable	시간표에서 가져오기
+课程按所属学期、周次和星期进入日程。绩点采用自定义 5.0 规则，不代表学校官方换算。	Classes follow their term, weeks and weekdays. GPA uses a custom 5.0 scale, not an official university conversion.	수업은 학기, 주차, 요일에 따라 일정에 표시돼요. 평점은 자체 5.0 기준이며 학교 공식 환산이 아니에요.
+暂无课程	No courses yet	아직 과목이 없어요
+作业与考试	Assignments & exams	과제 및 시험
+请先选择学期；没有学期请先回到上一个页面新建。	Choose a term first, or go back to create one.	먼저 학기를 선택해 주세요. 학기가 없으면 이전 페이지에서 만들어 주세요.
+加载失败，请重试。	Could not load. Retry.	불러오지 못했어요. 다시 시도해 주세요.
+请先粘贴课表文本。	Paste your timetable first.	먼저 시간표 텍스트를 붙여넣어 주세요.
+没有需要写入的课程。	No courses to import.	가져올 과목이 없어요.
+预览已保留，可修正后重试。	Preview preserved. Correct it and retry.	미리보기가 보관되었어요. 수정 후 다시 시도해 주세요.
+粘贴文本	Paste text	텍스트 붙여넣기
+网址导入	Import from URL	URL에서 가져오기
+在教务系统的课表页面按 Ctrl+A 全选、Ctrl+C 复制，	On the university timetable page, press Ctrl+A, then Ctrl+C,	학사 시스템 시간표 페이지에서 Ctrl+A로 전체 선택 후 Ctrl+C로 복사하고,
+然后粘贴到下面。只做本地解析，不会联网、不会上传。	then paste below. Parsing stays local; nothing is uploaded.	아래에 붙여넣어 주세요. 기기에서만 분석하며 업로드하지 않아요.
+课表文本	Timetable text	시간표 텍스트
+打开华师教务系统，在学校页面登录并进入个人课表，再点「读取当前课表」。	Open SCNU's academic system, sign in on the university page, open your timetable, then choose Read current timetable.	화남사범대 학사 시스템에서 로그인 후 개인 시간표를 열고 현재 시간표 읽기를 눌러 주세요.
+课表页网址	Timetable URL	시간표 페이지 URL
+导入到哪个学期	Import into term	가져올 학기
+处理中…	Processing…	처리 중…
+解析并预览	Parse & preview	분석 및 미리보기
+加载并预览	Load & preview	불러오기 및 미리보기
+没有需要写入的课程：已存在且时段一致。	No changes: these courses and time slots already exist.	변경 사항이 없어요. 과목과 시간대가 이미 일치해요.
+没有需要写入的课程，请补填合法学分并勾选要导入的课程。	Enter valid credits and select courses to import.	유효한 학점을 입력하고 가져올 과목을 선택해 주세요.
+无需导入（未选择可写入的课程）	No import needed (no eligible courses selected)	가져올 항목 없음 (과목 미선택)
+新增	New	신규
+更新时段	Update slots	시간대 갱신
+无变化	Unchanged	변경 없음
+需修正	Needs correction	수정 필요
+学分（可修正）	Credits (editable)	학점 (수정 가능)
+读取失败，请重试。	Could not load. Retry.	불러오지 못했어요. 다시 시도해 주세요.
+提交状态	Submission status	제출 상태
+描述	Description	설명
+（未填）	Not provided	미입력
+时长	Duration	시간 길이
+跨日	Overnight	날짜 넘김
+是（跨过午夜）	Yes (crosses midnight)	예 (자정 넘김)
+否	No	아니요
+地点	Location	장소
+全部状态	All statuses	전체 상태
+暂无作业。作业以截止事项呈现，不生成额外持续时间。	No assignments. Assignments appear as deadlines, without extra time blocks.	과제가 없어요. 과제는 별도 시간 구간 없이 마감 일정으로 표시돼요.
+暂无考试。考试按起止时间进入日程。	No exams. Exams appear as scheduled time blocks.	시험이 없어요. 시험은 시작 및 종료 시간에 따라 일정에 표시돼요.
+请选择所属课程	Choose a course	과목을 선택해 주세요
+作业标题不能为空	Enter an assignment title	과제 제목을 입력해 주세요
+截止时间必须是本地时间	Due date must use local time	마감 시간은 현지 시간이어야 해요
+编辑作业	Edit assignment	과제 편집
+作业标题	Assignment title	과제 제목
+描述（可留空）	Description (optional)	설명 (선택)
+考试名称不能为空	Enter an exam name	시험명을 입력해 주세요
+考试时间必须是本地时间	Exam time must use local time	시험 시간은 현지 시간이어야 해요
+考试结束时间必须晚于开始时间	Exam end time must be after start time	시험 종료 시간은 시작 시간 이후여야 해요
+编辑考试	Edit exam	시험 편집
+考试名称	Exam name	시험명
+开始时间	Start time	시작 시간
+结束时间	End time	종료 시간
+地点（可留空）	Location (optional)	장소 (선택)
+（时间倒置）	Invalid time range	잘못된 시간 범위
+导出筛选账目	Export filtered transactions	필터 거래 내보내기
+账目导出失败，请检查保存位置。	Export failed. Check the save location.	내보내기에 실패했어요. 저장 위치를 확인해 주세요.
+筛选账目	Filter transactions	거래 필터
+读取账本失败，点击重试	Could not load ledger. Retry	가계부를 불러올 수 없어요. 다시 시도
+全部收支	All transactions	전체 수입 및 지출
+全部分类	All categories	전체 분류
+全部日期	All dates	전체 날짜
+仅待报销	Pending claims only	청구 대기만
+清除筛选	Clear filters	필터 지우기
+导出 CSV	Export CSV	CSV 내보내기
+暂无符合条件的账目	No matching transactions	일치하는 거래가 없어요
+账目操作	Transaction actions	거래 작업
+复制记账	Duplicate transaction	거래 복제
+删除账目	Delete transaction	거래 삭제
+保存失败，请检查金额、分类和存储后重试。	Could not save. Check the amount, category and storage, then retry.	저장하지 못했어요. 금액, 분류, 저장소를 확인한 후 다시 시도해 주세요.
+编辑收支	Edit transaction	수입 및 지출 편집
+已填入原分类、金额和备注，日期默认为今天。	Category, amount and notes copied. Date defaults to today.	기존 분류, 금액, 메모를 복사했어요. 날짜는 오늘로 설정돼요.
+分类（决定收支类型）	Category (sets income/expense type)	분류 (수입/지출 유형 결정)
+金额（元）	Amount (CNY)	금액 (위안)
+发生时间	Date & time	발생 일시
+新增分类	New category	새 분류
+保存失败，请检查分类名称后重试。	Could not save. Check the category name and retry.	저장하지 못했어요. 분류명을 확인한 후 다시 시도해 주세요.
+编辑分类	Edit category	분류 편집
+保存失败。	Could not save.	저장하지 못했어요.
+删除分类？	Delete this category?	이 분류를 삭제할까요?
+删除失败，请检查引用后重试。	Could not delete. Check linked records and retry.	삭제하지 못했어요. 연결된 기록을 확인한 후 다시 시도해 주세요.
+分类管理	Manage categories	분류 관리
+新分类名称	New category name	새 분류명
+分类名称不能为空。	Enter a category name.	분류명을 입력해 주세요.
+暂无分类	No categories yet	아직 분류가 없어요
+类型	Type	유형
+收支记录与分类预算保存在本机。	Transactions and category budgets are saved locally.	수입·지출 기록과 분류별 예산은 기기에 저장돼요.
+上个月	Previous month	지난달
+下个月	Next month	다음 달
+加载中	Loading	불러오는 중
+每周收支趋势	Weekly trends	주간 수입 및 지출 추이
+新支出的报销与票据	Claims & receipts for new expenses	새 지출의 청구 및 영수증
+本月记录	This month's transactions	이번 달 거래
+暂无记录	No records yet	아직 기록이 없어요
+这笔收支记录	This transaction	이 거래
+汇总未加载	Summary not loaded	요약을 불러오지 않았어요
+月预算 未设置	Monthly budget: not set	월 예산: 미설정
+预算剩余 未设置	Remaining budget: not set	남은 예산: 미설정
+例如 3.50	For example: 3.50	예: 3.50
+日期	Date	날짜
+添加记录	Add transaction	거래 추가
+含票据	Receipt attached	영수증 첨부됨
+请选择不超过 1 MB 的 JPEG 或 PNG 图片。	Choose a JPEG or PNG image up to 1 MB.	1 MB 이하의 JPEG 또는 PNG 이미지를 선택해 주세요.
+票据仅支持 JPEG 或 PNG。	Receipts must be JPEG or PNG.	영수증은 JPEG 또는 PNG만 지원해요.
+票据宽度和高度均不能超过 4096 像素。	Receipt dimensions must not exceed 4096 pixels.	영수증의 가로와 세로는 4096픽셀 이하여야 해요.
+图片不能超过 1 MB。	Image must not exceed 1 MB.	이미지는 1 MB 이하여야 해요.
+读取图片失败，请重新选择。	Could not load image. Choose it again.	이미지를 불러오지 못했어요. 다시 선택해 주세요.
+无法读取所选图片。	Could not read the selected image.	선택한 이미지를 읽을 수 없어요.
+读取中…	Loading…	불러오는 중…
+选择票据（JPEG / PNG，1 MB）	Choose receipt (JPEG / PNG, 1 MB)	영수증 선택 (JPEG / PNG, 1 MB)
+移除票据	Remove receipt	영수증 삭제
+票据图片无法读取。	Receipt image unavailable.	영수증 이미지를 읽을 수 없어요.
+设置分类月度预算	Set category monthly budget	분류별 월 예산 설정
+请选择一个支出分类。	Choose an expense category.	지출 분류를 선택해 주세요.
+支出分类	Expense category	지출 분류
+月预算（元，0 为有效预算）	Monthly budget (CNY, 0 is valid)	월 예산 (위안, 0도 유효)
+例如 500 或 0	For example: 500 or 0	예: 500 또는 0
+设置预算	Set budget	예산 설정
+暂无支出分类	No expense categories	지출 분류가 없어요
+设置	Settings	설정
+清除	Clear	지우기
+每周收支	Weekly finances	주간 수입 및 지출
+上一周收支	Previous week's finances	지난주 수입 및 지출
+下一周收支	Next week's finances	다음 주 수입 및 지출
+收支读取失败，点击重试	Could not load finances. Retry	수입·지출을 불러올 수 없어요. 다시 시도
+与上周整周持平	Same as all of last week	지난주 전체와 같음
+比上周整周多	More than all of last week	지난주 전체보다 많음
+比上周整周少	Less than all of last week	지난주 전체보다 적음
+净额	Net amount	순액
+日均支出（按 7 天）	Average daily expense (7 days)	일평균 지출 (7일 기준)
+每日趋势	Daily trend	일별 추이
+● 支出	● Expense	● 지출
+本周暂无账目	No transactions this week	이번 주 거래가 없어요
+看明细	View details	상세 보기
+支出分类排行	Expenses by category	분류별 지출 순위
+本周暂无支出	No expenses this week	이번 주 지출이 없어요
+进入模块	Open section	메뉴 열기
+生活总览	Life overview	생활 요약
+刷新总览	Refresh overview	요약 새로고침
+任务、学业与账本保存在本机。	Tasks, study records and finances are saved locally.	할 일, 학업 기록, 가계부는 기기에 저장돼요.
+任务进度	Task progress	할 일 진행률
+暂无任务	No tasks yet	아직 할 일이 없어요
+仅统计未完成、且当天有安排或当天截止的任务；同时满足两项时按任务去重。	Counts open tasks scheduled or due today, counting each task only once.	오늘 배정되었거나 마감인 미완료 할 일만 집계하며 중복은 한 번만 세어요.
+作业按截止日期归入当天，考试按当天是否在考试时间段内归入；两者分开显示，不计入任务指标。	Assignments use their due dates; exams use their time ranges. They are displayed separately from task totals.	과제는 마감일, 시험은 시험 시간대 기준으로 표시해요. 할 일 집계와는 별도예요.
+今日暂无作业截止或考试	No assignments due or exams today	오늘 마감 과제나 시험이 없어요
+暂无已评分课程	No graded courses yet	아직 평가된 과목이 없어요
+全部学期 · 自定义 5.0 规则，非学校官方换算	All terms · Custom 5.0 scale, not an official conversion	전체 학기 · 자체 5.0 기준, 학교 공식 환산 아님
+本月收支	This month's finances	이번 달 수입 및 지출
+预算只抵扣对应分类的当月支出；未设置与设置为 0 是两种不同状态。	Budgets deduct only this month's expenses in their category. Unset and zero budgets are different.	예산은 해당 분류의 당월 지출만 차감해요. 미설정과 0원 예산은 달라요.
+本月暂无收支记录（收支为 0）	No transactions this month (income and expenses are 0)	이번 달 거래 없음 (수입 및 지출 0)
+本月未设置分类预算	No category budgets set this month	이번 달 분류별 예산 미설정
+未分类	Uncategorised	미분류
+未接入	Not connected	미연결
+加载失败	Could not load	불러오기 실패
+暂无数据	No data yet	아직 데이터가 없어요
+目标 GPA 试算	GPA target calculator	목표 GPA 계산기
+接下来计入的学分	Upcoming credits	앞으로 반영할 학점
+按这些学分计算，所需平均绩点超过满分。	The required average exceeds the maximum on this scale.	필요한 평균 평점이 만점을 초과해요.
+计算	Calculate	계산
+管理学期与课程	Manage terms & courses	학기 및 과목 관리
+初始化失败，重试	Could not initialise. Retry	초기화하지 못했어요. 다시 시도
+课程成绩	Course grades	과목 성적
+全部学期	All terms	전체 학기
+按已评分课程学分加权；未评分不计入，0绩点计入。	Weighted by graded credits. Ungraded courses are excluded; a grade point of 0 is included.	평가된 과목의 학점으로 가중 평균해요. 미평가 과목은 제외하고 평점 0은 포함해요.
+GPA 读取或保存失败，请重试。	Could not load or save GPA. Retry.	GPA를 불러오거나 저장하지 못했어요. 다시 시도해 주세요.
+GPA：暂无已评分课程	GPA: no graded courses	GPA: 평가된 과목 없음
+成绩录入进度（按学分）	Grade entry progress (by credits)	성적 입력 진행률 (학점 기준)
+只看未评分	Ungraded only	미평가만 보기
+所选学期的课程已全部评分。	All courses in this term have been graded.	선택한 학기의 모든 과목이 평가되었어요.
+绩点：未评分	Grade point: ungraded	평점: 미평가
+编辑成绩	Edit grade	성적 편집
+编辑课程绩点	Edit course grade point	과목 평점 편집
+绩点（留空为未评分）	Grade point (blank if ungraded)	평점 (미평가 시 공란)
+请输入范围内的有限数字	Enter a finite number within the range	범위 내의 유한한 숫자를 입력해 주세요
+已撤销删除	Deletion undone	삭제를 취소했어요
+撤销	Undo	실행 취소
+确认删除？	Confirm deletion?	삭제할까요?
+保存失败，请检查数据引用及存储后重试。输入已保留。	Could not save. Check linked data and storage. Your input is preserved.	저장하지 못했어요. 연결 데이터와 저장소를 확인해 주세요. 입력 내용은 보관되어 있어요.
+未开始	Not started	시작 전
+进行中	In progress	진행 중
+已提交	Submitted	제출 완료
+未完成	Open	미완료
+未报销	Not claimed	미청구
+待报销	Pending claim	청구 대기
+已报销	Reimbursed	정산 완료
+高	High	높음
+中	Medium	보통
+低	Low	낮음
+语言已切换，但无法保存偏好。下次打开可能恢复中文。	Language changed, but the preference could not be saved. It may reset to Chinese next time.	언어를 변경했지만 설정을 저장하지 못했어요. 다음 실행 시 중국어로 돌아갈 수 있어요.
+轻摇 {0} 次	Shaken {0} times	흔든 횟수 {0}회
+今日作业 · {0}	Due today · {0}	오늘 마감 · {0}
+接下来 {0}	Up next {0}	다음 일정 {0}
+好友 · {0}	Friends · {0}	친구 · {0}
+申请 · {0}	Requests · {0}	요청 · {0}
+移除 {0} 后将停止收发彼此的私信。	Removing {0} stops messages between you.	{0} 님을 삭제하면 서로 쪽지를 주고받을 수 없어요.
+ID {0} · 仅好友可收发私信	ID {0} · Messages are for friends only	ID {0} · 친구끼리만 쪽지를 주고받을 수 있어요
+本月支出 ¥ {0}	This month's expenses ¥ {0}	이번 달 지출 ¥ {0}
+重新登录 {0}	Sign in again as {0}	{0} 계정으로 다시 로그인
+上次同步 {0}	Last synced {0}	최근 동기화 {0}
+尚未完成本轮同步	Not synced yet	아직 동기화하지 않았어요
+应用在前台，返回房间或停留在此页时会自动同步。离线编辑会先保存在本机。	Sync runs automatically while you use the app. Offline edits are saved on this device first.	앱을 사용하는 동안 자동으로 동기화해요. 오프라인 변경은 먼저 기기에 저장돼요.
+两边的课程、分类或关联记录无法直接合并。选择后会以「{0}」为准，另一版会留有可导出的备份。	Linked courses or categories cannot be merged. Keep “{0}”; the other version remains as an exportable backup.	연결된 과목이나 분류를 병합할 수 없어요. “{0}” 버전을 유지하고 다른 버전은 내보낼 수 있는 백업으로 보관해요.
+使用{0}	Use {0}	{0} 사용
+{0} 条记录需要选择	Choose versions for {0} records	기록 {0}개의 버전을 선택해 주세요
+另有 {0} 条冲突记录	{0} more conflicting records	충돌 기록 {0}개 더 있음
+保留{0}版本	Keep {0} version	{0} 버전 유지
+导出{0}版	Export {0} version	{0} 버전 내보내기
+{0} 项	{0} items	{0}개
+{0} · 第 {1} 周	{0} · Week {1}	{0} · {1}주차
+{0} 项安排	{0} scheduled items	일정 {0}개
+地点：{0}	Location: {0}	장소: {0}
+开始 {0}	Starts {0}	시작 {0}
+结束 {0}	Ends {0}	종료 {0}
+截止 {0}	Due {0}	마감 {0}
+截止 {0}{1}	Due {0}{1}	마감 {0}{1}
+ · 已逾期	 · Overdue	 · 기한 지남
+ · 跨日	 · Overnight	 · 날짜 넘김
+{0}优先级	Priority: {0}	우선순위: {0}
+{0}优先级 · 预计 {1} 分钟	Priority: {0} · Estimated {1} min	우선순위: {0} · 예상 {1}분
+{0}/{1} 子步骤	{0}/{1} steps	하위 단계 {0}/{1}
+子步骤 {0}/{1}（任务完成状态单独设置）	Steps {0}/{1} (task completion is set separately)	하위 단계 {0}/{1} (할 일 완료는 별도 설정)
+时间冲突 · {0} 对冲突	Time conflicts · {0} pairs	시간 충돌 · {0}쌍
+可以保留安排，也可编辑任务调整时间。	Keep the schedule or edit tasks to adjust times.	일정을 유지하거나 할 일의 시간을 변경할 수 있어요.
+作业截止 · {0}	Assignment due · {0}	과제 마감 · {0}
+作业截止  {0}	Assignment due  {0}	과제 마감  {0}
+考试  {0}	Exam  {0}	시험  {0}
+已完成任务（全部）· {0}	Completed tasks (all) · {0}	완료한 할 일 (전체) · {0}
+估时 {0} 分钟	Estimated {0} min	예상 {0}분
+计划 {0} → {1}	Scheduled {0} → {1}	예정 {0} → {1}
+{0} 分钟 · {1}	{0} min · {1}	{0}분 · {1}
+安排在 {0} 至 {1}？	Schedule from {0} to {1}?	{0}부터 {1}까지 배정할까요?
+建议 {0}–{1}	Suggested {0}–{1}	추천 {0}–{1}
+{0} 截止{1}	Due {0}{1}	{0} 마감{1}
+{0} 月 {1} 日	{0}/{1}	{0}월 {1}일
+剩余 {0} 分 {1} 秒	{0} min {1} sec remaining	남은 시간 {0}분 {1}초
+{0} 分钟	{0} minutes	{0}분
+{0} 小时	{0} hours	{0}시간
+{0} 小时 {1} 分钟	{0} hours {1} minutes	{0}시간 {1}분
+{0}对冲突	{0} conflicts	충돌 {0}쌍
+{0} 学分 · {1}	{0} credits · {1}	{0}학점 · {1}
+绩点 {0}	Grade point {0}	평점 {0}
+教师 · {0}	Teacher · {0}	교수 · {0}
+教室 · {0}	Room · {0}	강의실 · {0}
+本次 {0} — {1}	This class {0} — {1}	이번 수업 {0} — {1}
+周{0} · {1}–{2}	Day {0} · {1}–{2}	요일 {0} · {1}–{2}
+原安排 · {0}	Original · {0}	원래 일정 · {0}
+时段 {0}	Slot {0}	시간대 {0}
+时段 {0}：{1}	Slot {0}: {1}	시간대 {0}: {1}
+新学期最多只有 1–{0} 周	The new term supports weeks 1–{0} only	새 학기는 1–{0}주차만 가능해요
+本学期只有 1–{0} 周，周次不能超过 {1}	This term supports weeks 1–{0}; the maximum week is {1}	이 학기는 1–{0}주차만 있으며 최대 주차는 {1}이에요
+第 {0}–{1} 周里没有{2}周，请检查周次写法	No {2} weeks in weeks {0}–{1}. Check the week range.	{0}–{1}주차에 {2} 주가 없어요. 입력을 확인해 주세요.
+{0}，但有 {1} 门课程的上课时段超出该范围：{2}。请先调整这些课程的周次后重试，未做任何修改。	{0}, but {1} courses fall outside the range: {2}. Adjust their weeks first. Nothing was changed.	{0}. 하지만 범위를 벗어난 과목이 {1}개 있어요: {2}. 먼저 해당 주차를 수정해 주세요. 변경된 내용은 없어요.
+{0} — {1}\n第 1 周周一：{2}	{0} — {1}\nWeek 1 Monday: {2}	{0} — {1}\n1주차 월요일: {2}
+{0} · {1} 学分\n{2} 个上课时段	{0} · {1} credits\n{2} class slots	{0} · {1}학점\n수업 시간대 {2}개
+第 {0} 周\n教室 · {1}	Weeks {0}\nRoom · {1}	{0}주차\n강의실 · {1}
+{0} — {1}\n地点 · {2}	{0} — {1}\nLocation · {2}	{0} — {1}\n장소 · {2}
+\n地点：{0}	\nLocation: {0}	\n장소: {0}
+\n教室 · {0}	\nRoom · {0}	\n강의실 · {0}
+{0} · 截止 {1}	{0} · Due {1}	{0} · 마감 {1}
+{0} · 截止 {1}{2}	{0} · Due {1}{2}	{0} · 마감 {1}{2}
+作业与考试 · {0}	Assignments & exams · {0}	과제 및 시험 · {0}
+备份时间 · {0}	Backup created · {0}	백업 시간 · {0}
+已导入：新增 {0} 门、更新 {1} 门。	Imported: {0} added, {1} updated.	가져왔어요: {0}개 추가, {1}개 갱신.
+导入失败，未写入任何课程：{0}。预览已保留，可修正后重试。	Import failed; no courses were written: {0}. Preview preserved for correction.	가져오기에 실패했으며 저장된 과목은 없어요: {0}. 미리보기에서 수정 후 다시 시도해 주세요.
+导入失败：{0}	Import failed: {0}	가져오기 실패: {0}
+解析失败：{0}	Parsing failed: {0}	분석 실패: {0}
+解析提示 {0} 条：	Parsing notes ({0}):	분석 안내 {0}개:
+确认导入 {0} 门	Import {0} courses	과목 {0}개 가져오기
+新增 {0} 门、更新 {1} 门、无变化 {2} 门、需修正 {3} 门	{0} new, {1} updated, {2} unchanged, {3} need correction	신규 {0}개, 갱신 {1}개, 변경 없음 {2}개, 수정 필요 {3}개
+{0} · {1} 个时段	{0} · {1} time slots	{0} · 시간대 {1}개
+{0} · {1} 个时段{2}{3}	{0} · {1} time slots{2}{3}	{0} · 시간대 {1}개{2}{3}
+示例：1,3 / 1-3 / 1-16单；本学期可用 {0}	Example: 1,3 / 1-3 / 1-16单 (odd); available weeks: {0}	예: 1,3 / 1-3 / 1-16单 (홀수); 배정 가능 주차: {0}
+周{0}	Day {0}	요일 {0}
+周{0} · {1}/{2}	Day {0} · {1}/{2}	요일 {0} · {1}/{2}
+周{0} · {1}–{2} · {3} 周{4}	Day {0} · {1}–{2} · Weeks {3}{4}	요일 {0} · {1}–{2} · {3}주차{4}
+已导出 {0} 笔账目。	Exported {0} transactions.	거래 {0}건을 내보냈어요.
+{0} — {1}（含首尾）	{0} — {1} (inclusive)	{0} — {1} (양 끝 포함)
+筛选结果 · {0} 笔	Results · {0} transactions	검색 결과 · {0}건
+收入 ¥{0} · 支出 ¥{1} · 结余 ¥{2}	Income ¥{0} · Expenses ¥{1} · Balance ¥{2}	수입 ¥{0} · 지출 ¥{1} · 잔액 ¥{2}
+其中待报销支出 ¥{0}	Pending claims ¥{0}	청구 대기 지출 ¥{0}
+新建{0}分类	New {0} category	새 {0} 분류
+删除“{0}”后无法撤销。被记录或预算引用时不能删除。	Deleting “{0}” cannot be undone. Linked records or budgets prevent deletion.	“{0}” 삭제는 취소할 수 없어요. 기록이나 예산에 연결된 분류는 삭제할 수 없어요.
+删除“{0}”后可在本次会话内短时撤销。	Deleting “{0}” can briefly be undone during this session.	“{0}” 삭제는 현재 세션에서 잠시 동안 취소할 수 있어요.
+删除“{0}”后无法撤销。有关联记录时不能删除。	Deleting “{0}” cannot be undone. Linked records prevent deletion.	“{0}” 삭제는 취소할 수 없어요. 연결된 기록이 있으면 삭제할 수 없어요.
+已删除「{0}」，本次会话可撤销	Deleted “{0}”. You can undo it during this session.	“{0}” 삭제됨. 현재 세션에서 취소할 수 있어요.
+月份 {0}-{1}	Month {0}-{1}	{0}년 {1}월
+收入 {0} 元	Income CNY {0}	수입 {0}위안
+支出 {0} 元	Expenses CNY {0}	지출 {0}위안
+余额 {0} 元	Balance CNY {0}	잔액 {0}위안
+月预算 {0} 元	Monthly budget CNY {0}	월 예산 {0}위안
+预算剩余 {0} 元（超支）	Remaining budget CNY {0} (over budget)	남은 예산 {0}위안 (예산 초과)
+预算剩余 {0} 元	Remaining budget CNY {0}	남은 예산 {0}위안
+{0} {1} 元	{0} CNY {1}	{0} {1}위안
+{0} 元	CNY {0}	{0}위안
+保存后将切换到 {0}-{1}	After saving, go to {0}-{1}	저장 후 {0}-{1}로 이동해요
+分类月度预算 · {0}	Category monthly budgets · {0}	분류별 월 예산 · {0}
+未设置预算 · 已用 {0} 元	No budget set · Spent CNY {0}	예산 미설정 · 사용 {0}위안
+已用 {0} 元 · 超支 {1} 元	Spent CNY {0} · Over budget CNY {1}	사용 {0}위안 · 초과 {1}위안
+已用 {0} 元 · 剩余 {1} 元	Spent CNY {0} · Remaining CNY {1}	사용 {0}위안 · 남음 {1}위안
+上周整周支出 {0} · {1}	All of last week's expenses {0} · {1}	지난주 전체 지출 {0} · {1}
+{0} · {1} 笔	{0} · {1} transactions	{0} · {1}건
+支出 {0} · 收入 {1}	Expenses {0} · Income {1}	지출 {0} · 수입 {1}
+占本周支出 {0}%	{0}% of this week's expenses	이번 주 지출의 {0}%
+{0}  预算 {1} · 已用 {2} · {3}	{0}  Budget {1} · Spent {2} · {3}	{0}  예산 {1} · 사용 {2} · {3}
+超支 {0}	Over budget {0}	초과 {0}
+剩余 {0}	Remaining {0}	남음 {0}
+已完成 {0} / {1}	Completed {0} / {1}	완료 {0} / {1}
+今日待办 {0} 项	{0} tasks today	오늘 할 일 {0}개
+今日截止作业 {0} 项 · 今日考试 {1} 场	{0} assignments due · {1} exams today	오늘 마감 과제 {0}개 · 시험 {1}개
+已评分 {0} 门 · 待评分 {1} 门	{0} graded · {1} ungraded	평가 {0}개 · 미평가 {1}개
+收入  {0}	Income  {0}	수입  {0}
+支出  {0}	Expenses  {0}	지출  {0}
+结余  {0}	Balance  {0}	잔액  {0}
+{0} · 已评分 {1} 学分	{0} · {1} graded credits	{0} · 평가 학점 {1}
+目标 GPA（满分 {0}）	Target GPA (maximum {0})	목표 GPA (만점 {0})
+这些学分平均需要 {0} 绩点。	These credits need an average grade point of {0}.	이 학점에서 평균 평점 {0}이 필요해요.
+全部拿满绩点时可达到 {0}。	The highest possible GPA is {0}.	모두 만점을 받으면 {0}까지 가능해요.
+课程与成绩保存在本机。采用自定义 {0} 绩点规则，不代表学校官方换算。	Courses and grades are stored locally. This uses a custom {0} scale, not the university's official conversion.	과목과 성적은 기기에 저장돼요. 자체 {0} 기준이며 학교 공식 환산이 아니에요.
+合成演示课程 · {0} 评分规则，非学校官方制度。仅存内存，重启不保留。	Demo courses · Custom {0} scale, not an official system. Data is cleared on restart.	데모 과목 · 자체 {0} 기준으로 학교 공식 제도가 아니에요. 재시작 시 초기화돼요.
+满分 {0}	Maximum {0}	만점 {0}
+已评分学分：{0} · 已评分课程：{1} · 未评分：{2}	Graded credits: {0} · Graded courses: {1} · Ungraded: {2}	평가 학점: {0} · 평가 과목: {1} · 미평가: {2}
+学期：{0} · 学分：{1}	Term: {0} · Credits: {1}	학기: {0} · 학점: {1}
+绩点：{0}	Grade point: {0}	평점: {0}
+0 至 {0}；0 是有效成绩	0 to {0}; 0 is a valid grade	0에서 {0}까지; 0도 유효한 성적이에요
+未知路由：{0}	Unknown route: {0}	알 수 없는 경로: {0}
+未能读取{0} · 重试	Could not load {0} · Retry	{0}을(를) 불러오지 못했어요 · 다시 시도
+{0}读取失败。健康来源仍可使用；如有旧记录，为上次成功读取的数据。	Could not load {0}. Other sources remain available; old records are from the last successful load.	{0}을(를) 불러오지 못했어요. 다른 데이터는 계속 사용할 수 있고 이전 기록은 마지막 정상 불러오기 기준이에요.
+恢复{0}	Restore {0}	{0} 복원
+事件管理打开失败，请重试。	Could not open event manager. Retry.	이벤트 관리를 열 수 없어요. 다시 시도해 주세요.
+事件读取失败，请重试或恢复备份。	Could not load events. Retry or restore a backup.	이벤트를 불러오지 못했어요. 다시 시도하거나 백업을 복원해 주세요.
+今天有安排或到期的未完成事项	Open items scheduled or due today	오늘 배정되었거나 마감인 미완료 일정
+从今天起七个日历日内的未完成事项	Open items in the next seven calendar days	오늘부터 7일 이내의 미완료 일정
+截止时间已过的未完成事项	Open items past their due date	마감이 지난 미완료 일정
+全部未完成事项，含未安排事项	All open items, including unscheduled ones	시간 미배정 항목을 포함한 전체 미완료 일정
+详情打开失败，请重试。	Could not open details. Retry.	상세를 열 수 없어요. 다시 시도해 주세요.
+详情读取失败，请重试。	Could not load details. Retry.	상세를 불러오지 못했어요. 다시 시도해 주세요.
+更新完成状态失败，请重试。	Could not update completion. Retry.	완료 상태를 갱신하지 못했어요. 다시 시도해 주세요.
+任务读取失败，请重试。	Could not load tasks. Retry.	할 일을 불러오지 못했어요. 다시 시도해 주세요.
+删除失败，任务已保留，请重试。	Could not delete. Your task is preserved; retry.	삭제하지 못했어요. 할 일은 보관되어 있으니 다시 시도해 주세요.
+删除失败，记录已保留，请重试。	Could not delete. Your record is preserved; retry.	삭제하지 못했어요. 기록은 보관되어 있으니 다시 시도해 주세요.
+删除失败，请检查存储后重试。	Could not delete. Check storage and retry.	삭제하지 못했어요. 저장소를 확인한 후 다시 시도해 주세요.
+删除失败，请重试。	Could not delete. Retry.	삭제하지 못했어요. 다시 시도해 주세요.
+删除失败：学期可能仍有课程引用，请先处理课程并检查存储。	Could not delete. Check linked courses and storage first.	삭제하지 못했어요. 연결된 과목과 저장소를 먼저 확인해 주세요.
+恢复失败，当前列表已保留，请检查备份后重试。	Restore failed. The current list is preserved. Check the backup and retry.	복원에 실패했어요. 현재 목록은 보관되어 있어요. 백업을 확인한 후 다시 시도해 주세요.
+部分日程未能读取，请先重试或恢复。	Some schedules could not load. Retry or restore first.	일부 일정을 불러오지 못했어요. 다시 시도하거나 복원해 주세요.
+作业截止未能读取。	Could not load assignment deadlines.	과제 마감을 불러오지 못했어요.
+任务未能读取。	Could not load tasks.	할 일을 불러오지 못했어요.
+任务详情读取失败，请重试。	Could not load task details. Retry.	할 일 상세를 불러오지 못했어요. 다시 시도해 주세요.
+安排任务失败，请刷新后重试。	Could not schedule task. Refresh and retry.	시간을 배정하지 못했어요. 새로고침 후 다시 시도해 주세요.
+部分日程读取失败。刷新后可安排任务。	Some schedules could not load. Refresh before scheduling tasks.	일부 일정을 불러오지 못했어요. 새로고침 후 시간을 배정해 주세요.
+作业截止时间读取失败。	Could not load assignment due times.	과제 마감 시간을 불러오지 못했어요.
+读取任务失败，请刷新。	Could not load tasks. Refresh to continue.	할 일을 불러오지 못했어요. 새로고침해 주세요.
+日程或任务已变化，请查看最新建议。	Schedule or tasks changed. Check the latest suggestions.	일정이나 할 일이 변경되었어요. 최신 추천을 확인해 주세요.
+无法打开待办编辑器，请检查存储后重试。	Could not open task editor. Check storage and retry.	할 일 편집기를 열 수 없어요. 저장소를 확인한 후 다시 시도해 주세요.
+无法打开该事项，请刷新。	Could not open this item. Refresh to continue.	항목을 열 수 없어요. 새로고침해 주세요.
+无法打开该记录，已重新读取。	Could not open this record. Data has been reloaded.	기록을 열 수 없어 다시 불러왔어요.
+打开账目失败，请刷新。	Could not open transaction. Refresh to continue.	거래를 열 수 없어요. 새로고침해 주세요.
+恢复失败。请检查原关联记录、ID 或存储后重试。	Restore failed. Check linked records, IDs and storage, then retry.	복원에 실패했어요. 연결 기록, ID, 저장소를 확인한 후 다시 시도해 주세요.
+网络不可用，请检查连接后重试。	Network unavailable. Check your connection and retry.	네트워크를 사용할 수 없어요. 연결을 확인한 후 다시 시도해 주세요.
+未填写	Not provided	미입력
+未评分	Ungraded	미평가
+未指定	Not specified	미지정
+教师	Teacher	교수
+是	Yes	예
+普通	Normal	보통
+无需报销	No claim needed	청구 불필요
+全部学期GPA	GPA across all terms	전체 학기 GPA
+学业／事件	Study / events	학업 / 이벤트
+演示数据：仅存内存，退出后不保留	Demo data: cleared when the app closes	데모 데이터: 앱 종료 시 초기화
+演示数据：账本记录仅存内存，关闭应用后重置。分类为示例，演示预算为 1000 元。	Demo finances: cleared on close. Sample categories and a CNY 1,000 budget.	데모 가계부: 앱 종료 시 초기화. 예시 분류와 1,000위안 예산.
+在教务系统的课表页面按 Ctrl+A 全选、Ctrl+C 复制，然后粘贴到下面。只做本地解析，不会联网、不会上传。	On the university timetable page, press Ctrl+A, then Ctrl+C and paste below. Parsing is local; nothing is uploaded.	학사 시스템 시간표 페이지에서 Ctrl+A와 Ctrl+C로 복사해 아래에 붙여넣어 주세요. 기기에서만 분석하며 업로드하지 않아요.
+读取当前课表	Read current timetable	현재 시간표 읽기
+重新打开课表网址	Reopen timetable URL	시간표 URL 다시 열기
+所选学期没有可导入的上课周次。	No importable weeks in the selected term.	선택한 학기에 가져올 수 있는 주차가 없어요.
+请先修正已勾选课程的学分	Correct credits for the selected courses first	선택한 과목의 학점을 먼저 수정해 주세요
+已取消加载。	Loading cancelled.	불러오기를 취소했어요.
+正在读取…	Loading…	불러오는 중…
+请输入有效的 HTTPS 课表页网址。	Enter a valid HTTPS timetable URL.	유효한 HTTPS 시간표 URL을 입력해 주세요.
+请输入 jwxt.scnu.edu.cn 的 HTTPS 课表网址。	Enter an HTTPS timetable URL on jwxt.scnu.edu.cn.	jwxt.scnu.edu.cn의 HTTPS 시간표 URL을 입력해 주세요.
+当前仍是登录页，请登录后打开个人课表。	Sign in on this page, then open your personal timetable.	이 페이지에서 로그인 후 개인 시간표를 열어 주세요.
+请在学校页面登录，并打开个人课表后再读取。	Sign in on the university page and open your timetable before reading it.	학교 페이지에서 로그인 후 개인 시간표를 열고 읽어 주세요.
+未找到支持的课表。请打开个人课表，等待内容加载后重试。	No supported timetable found. Open your personal timetable and wait for it to load.	지원되는 시간표를 찾지 못했어요. 개인 시간표를 열고 불러오기가 끝나면 다시 시도해 주세요.
+无法读取当前页面，请重试。	Could not read this page. Retry.	현재 페이지를 읽을 수 없어요. 다시 시도해 주세요.
+无法重新打开网址，请返回后重试。	Could not reopen the URL. Go back and retry.	URL을 다시 열 수 없어요. 돌아가서 다시 시도해 주세요.
+读取课表超时，请重试。	Reading timetable timed out. Retry.	시간표 읽기 시간이 초과되었어요. 다시 시도해 주세요.
+读取页面失败，请重试。	Could not read the page. Retry.	페이지를 읽지 못했어요. 다시 시도해 주세요.
+加载超时，请检查网络后重试。	Loading timed out. Check your connection and retry.	불러오기 시간이 초과되었어요. 연결을 확인한 후 다시 시도해 주세요.
+页面加载失败，请检查网络并重新打开课表网址。	Page could not load. Check the connection and reopen the timetable URL.	페이지를 불러오지 못했어요. 연결을 확인하고 시간표 URL을 다시 열어 주세요.
+已阻止打开非学校网址。	Non-university URL blocked.	학교 외 URL을 차단했어요.
+已阻止跳转到非学校网址。请核对链接后重试。	Redirect to a non-university URL blocked. Check the link.	학교 외 URL로의 이동을 차단했어요. 링크를 확인해 주세요.
+登录已失效，请在学校页面重新登录后再试。	University session expired. Sign in on the university page and retry.	학교 로그인이 만료되었어요. 학교 페이지에서 다시 로그인해 주세요.
+这不是受支持的课表页面，请确认打开的页面。	This timetable page is not supported. Check the page.	지원되지 않는 시간표 페이지예요. 페이지를 확인해 주세요.
+需要 Microsoft Edge WebView2 Runtime。安装后重试，或返回粘贴课表文本。	Microsoft Edge WebView2 Runtime is required. Install it or use pasted timetable text.	Microsoft Edge WebView2 Runtime이 필요해요. 설치하거나 시간표 텍스트 붙여넣기를 사용해 주세요.
+{0}进入{1}	{0}Enter {1}	{0}{1} 입장
+华师个人课表	SCNU personal timetable	화남사범대 개인 시간표
+卧室素材加载失败，请重新启动应用	Could not load room assets. Restart the app.	방을 불러올 수 없어요. 앱을 다시 시작해 주세요.
+将重新读取学业、事件和账本数据。主文件损坏时恢复上一有效备份，损坏原件会保留。最近一次修改可能不在备份中，请恢复后核对数据。	Reload study records, events and finances. If the main file is damaged, restore the last valid backup and keep the damaged original. Check for recent changes after restoring.	학업 기록, 이벤트, 가계부를 다시 불러와요. 파일이 손상되면 마지막 정상 백업을 복원하고 원본을 보관해요. 복원 후 최근 변경을 확인해 주세요.
+重新读取学业、事件和账本。损坏时恢复上一有效备份并保留损坏原件。最近一次修改可能不在备份中，恢复后请核对数据。	Reload study records, events and finances. If damaged, restore the last valid backup and keep the damaged original. Review your data after restoring.	학업 기록, 이벤트, 가계부를 다시 불러와요. 손상된 경우 마지막 정상 백업을 복원하고 원본을 보관해요. 복원 후 데이터를 확인해 주세요.
+本机：{0}\n{1}：{2}	Local: {0}\n{1}: {2}	기기: {0}\n{1}: {2}
+错误：{0}	Error: {0}	오류: {0}
+邮箱或密码不正确。	Incorrect email or password.	이메일 또는 비밀번호가 올바르지 않아요.
+注册邀请码不正确。	Invalid invitation code.	가입 초대 코드가 올바르지 않아요.
+该邮箱已注册，请登录。	This email is registered. Sign in.	이미 가입된 이메일이에요. 로그인해 주세요.
+请检查邮箱和密码格式，密码至少需要 8 个字符。	Check your email and use a password with at least 8 characters.	이메일 형식을 확인하고 비밀번호를 8자 이상 입력해 주세요.
+暂时连不上云端。本机修改已保留。	Cannot reach the cloud. Changes are saved on this device.	클라우드에 연결할 수 없어요. 변경 사항은 기기에 저장되었어요.
+已重新登录。	Signed in again.	다시 로그인했어요.
+已登录，正在检查云端数据。	Signed in. Checking cloud data…	로그인했어요. 클라우드 데이터를 확인하는 중…
+已退出并清除本机账号数据。重新登录后可从云端恢复。	Signed out and cleared account data from this device. Sign in again to restore it from the cloud.	로그아웃하고 이 기기의 계정 데이터를 지웠어요. 다시 로그인하면 클라우드에서 복원할 수 있어요.
+尝试次数过多，请稍后再试。	Too many attempts. Try again later.	시도 횟수가 너무 많아요. 잠시 후 다시 시도해 주세요.
+有同步冲突，请在账号页选择保留的版本。	Sync conflict. Choose a version on the account page.	동기화가 충돌했어요. 계정 페이지에서 유지할 버전을 선택해 주세요.
+同步超时。本机修改已保留，联网后可重试。	Sync timed out. Changes are saved on this device. Try again when online.	동기화 시간이 초과되었어요. 변경 사항은 기기에 저장되었으니 연결 후 다시 시도해 주세요.
+登录已过期，请重新登录同一账号。本机修改仍已保存。	Session expired. Sign in to the same account again. Local changes are saved.	로그인이 만료되었어요. 같은 계정으로 다시 로그인해 주세요. 기기 변경 사항은 저장되어 있어요.
+接下来 {0} · {1}	Up next {0} · {1}	다음 일정 {0} · {1}
+正在进行 · {0}	In progress · {0}	진행 중 · {0}

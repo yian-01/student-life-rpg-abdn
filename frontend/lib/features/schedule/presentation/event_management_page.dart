@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/presentation/undo_removal.dart';
 import '../services/copy_schedule_item.dart';
@@ -107,70 +108,76 @@ class _EventManagementPageState extends State<EventManagementPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: const Text('事件安排'),
-      actions: [
-        IconButton(
-          tooltip: '刷新',
-          onPressed: _busy || _confirming || _editing ? null : _load,
-          icon: const Icon(Icons.refresh),
-        ),
-        IconButton(
-          tooltip: '重新读取 / 从备份恢复',
-          onPressed: _busy || _confirming || _editing
-              ? null
-              : () async {
-                  if (await recoverCampusData(context, widget.data) &&
-                      mounted) {
-                    await _load();
-                  }
-                },
-          icon: const Icon(Icons.restore),
-        ),
-      ],
-    ),
-    body: ListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
-      children: [
-        if (_busy) const LinearProgressIndicator(),
-        if (_error != null) Text(_error!),
-        if (_events.isEmpty && !_busy) const Text('暂无事件。新增后会出现在对应日期的日程中。'),
-        for (final event in _events)
-          Card(
-            child: ListTile(
-              title: Text(event.title),
-              subtitle: Text(
-                '${_format(event.range.start)} — ${_format(event.range.end)}${event.description == null ? '' : '\n${event.description}'}',
-              ),
-              trailing: PopupMenuButton<String>(
-                key: Key('event-actions-${event.id}'),
-                enabled: !_busy && !_editing && !_confirming,
-                onSelected: (v) {
-                  if (v == 'edit') {
-                    _edit(event);
-                  } else if (v == 'copy') {
-                    _edit(event, true);
-                  } else {
-                    _remove(event);
-                  }
-                },
-                itemBuilder: (_) => const [
-                  PopupMenuItem(value: 'edit', child: Text('编辑')),
-                  PopupMenuItem(value: 'copy', child: Text('复制事件')),
-                  PopupMenuItem(value: 'delete', child: Text('删除')),
-                ],
-              ),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return Scaffold(
+        appBar: AppBar(
+          title: const UiText('事件安排'),
+          actions: [
+            IconButton(
+              tooltip: AppLanguage.text('刷新'),
+              onPressed: _busy || _confirming || _editing ? null : _load,
+              icon: const Icon(Icons.refresh),
             ),
-          ),
-      ],
-    ),
-    floatingActionButton: FloatingActionButton.extended(
-      key: const Key('new-event'),
-      onPressed: _busy || _editing || _confirming ? null : () => _edit(),
-      icon: const Icon(Icons.add),
-      label: const Text('新增事件'),
-    ),
+            IconButton(
+              tooltip: AppLanguage.text('重新读取 / 从备份恢复'),
+              onPressed: _busy || _confirming || _editing
+                  ? null
+                  : () async {
+                      if (await recoverCampusData(context, widget.data) &&
+                          mounted) {
+                        await _load();
+                      }
+                    },
+              icon: const Icon(Icons.restore),
+            ),
+          ],
+        ),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 16, 16, 100),
+          children: [
+            if (_busy) const LinearProgressIndicator(),
+            if (_error != null) Text(_error!),
+            if (_events.isEmpty && !_busy)
+              const UiText('暂无事件。新增后会出现在对应日期的日程中。'),
+            for (final event in _events)
+              Card(
+                child: ListTile(
+                  title: Text(event.title),
+                  subtitle: Text(
+                    '${_format(event.range.start)} — ${_format(event.range.end)}${event.description == null ? '' : '\n${event.description}'}',
+                  ),
+                  trailing: PopupMenuButton<String>(
+                    key: Key('event-actions-${event.id}'),
+                    enabled: !_busy && !_editing && !_confirming,
+                    onSelected: (v) {
+                      if (v == 'edit') {
+                        _edit(event);
+                      } else if (v == 'copy') {
+                        _edit(event, true);
+                      } else {
+                        _remove(event);
+                      }
+                    },
+                    itemBuilder: (_) => const [
+                      PopupMenuItem(value: 'edit', child: UiText('编辑')),
+                      PopupMenuItem(value: 'copy', child: UiText('复制事件')),
+                      PopupMenuItem(value: 'delete', child: UiText('删除')),
+                    ],
+                  ),
+                ),
+              ),
+          ],
+        ),
+        floatingActionButton: FloatingActionButton.extended(
+          key: const Key('new-event'),
+          onPressed: _busy || _editing || _confirming ? null : () => _edit(),
+          icon: const Icon(Icons.add),
+          label: const UiText('新增事件'),
+        ),
+      );
+    },
   );
 }
 
@@ -236,41 +243,46 @@ class _EventEditorState extends State<EventEditor> {
   }
 
   @override
-  Widget build(BuildContext context) => RecordEditorDialog(
-    title: widget.copying
-        ? '复制事件'
-        : widget.event == null
-        ? '新增事件'
-        : '编辑事件',
-    onSave: _save,
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        TextField(
-          key: const Key('event-title'),
-          controller: _title,
-          decoration: const InputDecoration(labelText: '事件标题'),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return RecordEditorDialog(
+        title: widget.copying
+            ? '复制事件'
+            : widget.event == null
+            ? '新增事件'
+            : '编辑事件',
+        onSave: _save,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              key: const Key('event-title'),
+              controller: _title,
+              decoration: const InputDecoration(label: UiText('事件标题')),
+            ),
+            TextField(
+              key: const Key('event-description'),
+              controller: _description,
+              decoration: const InputDecoration(label: UiText('备注（可选）')),
+            ),
+            const SizedBox(height: 12),
+            CivilDateTimeField(
+              label: '开始',
+              value: _start,
+              enabled: true,
+              onChanged: (v) => setState(() => _start = v),
+            ),
+            CivilDateTimeField(
+              label: '结束',
+              value: _end,
+              enabled: true,
+              onChanged: (v) => setState(() => _end = v),
+            ),
+          ],
         ),
-        TextField(
-          key: const Key('event-description'),
-          controller: _description,
-          decoration: const InputDecoration(labelText: '备注（可选）'),
-        ),
-        const SizedBox(height: 12),
-        CivilDateTimeField(
-          label: '开始',
-          value: _start,
-          enabled: true,
-          onChanged: (v) => setState(() => _start = v),
-        ),
-        CivilDateTimeField(
-          label: '结束',
-          value: _end,
-          enabled: true,
-          onChanged: (v) => setState(() => _end = v),
-        ),
-      ],
-    ),
+      );
+    },
   );
 }
 

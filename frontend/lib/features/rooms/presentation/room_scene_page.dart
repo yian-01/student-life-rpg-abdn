@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'dart:async';
 import 'dart:ui' show ViewFocusEvent, ViewFocusState;
 import 'package:flutter/foundation.dart';
@@ -240,6 +241,7 @@ class RoomScenePageState extends State<RoomScenePage>
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final room = widget.room;
     final touch =
         defaultTargetPlatform == TargetPlatform.android ||
@@ -347,7 +349,7 @@ class RoomScenePageState extends State<RoomScenePage>
                           child: ListenableBuilder(
                             listenable: cloud,
                             builder: (context, _) => IconButton.filledTonal(
-                              tooltip: '账号与同步',
+                              tooltip: AppLanguage.text('账号与同步'),
                               style: IconButton.styleFrom(
                                 backgroundColor: const Color(0xFF34291E),
                                 foregroundColor: const Color(0xFFFFE6A6),
@@ -407,10 +409,10 @@ class RoomScenePageState extends State<RoomScenePage>
                                     : Icons.keyboard,
                                 size: 18,
                               ),
-                              label: Text(
-                                '${touch ? '' : 'E · '}进入${active.target.label}',
-                                textAlign: TextAlign.center,
-                              ),
+                              label: UiText.template("{0}进入{1}", [
+                                touch ? '' : 'E · ',
+                                active.target.label,
+                              ], textAlign: TextAlign.center),
                             ),
                           ),
                         ),
@@ -470,7 +472,7 @@ class RoomScenePageState extends State<RoomScenePage>
               ),
               borderRadius: BorderRadius.circular(4),
             ),
-            child: Text(
+            child: UiText(
               door.label,
               textAlign: TextAlign.center,
               style: TextStyle(
@@ -492,38 +494,43 @@ class _RoomBadge extends StatelessWidget {
   final bool canGoBack;
   final VoidCallback? onBack;
   @override
-  Widget build(BuildContext context) => Container(
-    constraints: BoxConstraints(
-      maxWidth: MediaQuery.sizeOf(context).width - 24,
-    ),
-    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-    decoration: BoxDecoration(
-      color: const Color(0xFF241F19).withValues(alpha: .85),
-      border: Border.all(color: const Color(0xFFB18A50)),
-      borderRadius: BorderRadius.circular(8),
-    ),
-    child: Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        if (canGoBack)
-          Padding(
-            padding: const EdgeInsets.only(right: 4),
-            child: BackButton(
-              color: const Color(0xFFFFE5AC),
-              onPressed: onBack,
-            ),
-          ),
-        Flexible(
-          child: Text(
-            name,
-            style: const TextStyle(
-              color: Color(0xFFFFE5AC),
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-            ),
-          ),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return Container(
+        constraints: BoxConstraints(
+          maxWidth: MediaQuery.sizeOf(context).width - 24,
         ),
-      ],
-    ),
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+        decoration: BoxDecoration(
+          color: const Color(0xFF241F19).withValues(alpha: .85),
+          border: Border.all(color: const Color(0xFFB18A50)),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (canGoBack)
+              Padding(
+                padding: const EdgeInsets.only(right: 4),
+                child: BackButton(
+                  color: const Color(0xFFFFE5AC),
+                  onPressed: onBack,
+                ),
+              ),
+            Flexible(
+              child: Text(
+                name,
+                style: const TextStyle(
+                  color: Color(0xFFFFE5AC),
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    },
   );
 }

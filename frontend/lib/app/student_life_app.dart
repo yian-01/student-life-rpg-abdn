@@ -1,11 +1,10 @@
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'l10n/app_language.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 
 import 'app_routes.dart';
-import 'atmosphere.dart';
-import 'app_theme.dart';
-import 'app_viewport.dart';
 import 'cloud/cloud_page.dart';
 import 'cloud/cloud_scope.dart';
 import 'cloud/cloud_sync_controller.dart';
@@ -20,11 +19,13 @@ class StudentLifeApp extends StatefulWidget {
     this.initialRoute = AppRoutes.home,
     this.cloud,
     this.openAccountPage = false,
+    this.language,
   });
 
   final String initialRoute;
   final CloudSyncController? cloud;
   final bool openAccountPage;
+  final AppLanguage? language;
 
   @override
   State<StudentLifeApp> createState() => _StudentLifeAppState();
@@ -126,41 +127,39 @@ class _StudentLifeAppState extends State<StudentLifeApp> {
   Widget build(BuildContext context) {
     final cloud = widget.cloud;
     final observer = _observer;
+    final language = widget.language ?? AppLanguage.instance;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final desktop = constraints.maxWidth >= 1000;
+        const desktop = true;
         return ListenableBuilder(
-          listenable: _garden,
+          listenable: Listenable.merge([_garden, language]),
           builder: (context, _) {
             final app = MaterialApp(
               key: ValueKey(_scope),
-              title: '课屿 · 校园生活',
+              title: AppLanguage.text('课屿 · 校园生活', language: language.value),
+              locale: language.value.locale,
+              supportedLocales: const [
+                Locale('zh'),
+                Locale('en'),
+                Locale('ko'),
+              ],
+              localizationsDelegates: GlobalMaterialLocalizations.delegates,
               debugShowCheckedModeBanner: false,
               navigatorKey: _navigator,
-              theme: desktop
-                  ? GardenTheme.forBrightness(Brightness.light)
-                  : AppTheme.light,
-              darkTheme: desktop
-                  ? GardenTheme.forBrightness(Brightness.dark)
-                  : null,
-              themeMode: desktop ? _garden.theme : ThemeMode.light,
+              theme: GardenTheme.forBrightness(Brightness.light),
+              darkTheme: GardenTheme.forBrightness(Brightness.dark),
+              themeMode: _garden.theme,
               navigatorObservers: [_gardenObserver, ?observer],
               builder: (context, child) {
-                final content = desktop
-                    ? Overlay.wrap(
-                        child: GardenFrame(
-                          settings: _garden,
-                          route: _gardenRoute,
-                          popup: _popup,
-                          navigator: _navigator,
-                          child: child ?? const SizedBox.shrink(),
-                        ),
-                      )
-                    : AppViewport(
-                        child: AtmosphereBackdrop(
-                          child: child ?? const SizedBox.shrink(),
-                        ),
-                      );
+                final content = Overlay.wrap(
+                  child: GardenFrame(
+                    settings: _garden,
+                    route: _gardenRoute,
+                    popup: _popup,
+                    navigator: _navigator,
+                    child: child ?? const SizedBox.shrink(),
+                  ),
+                );
                 return cloud == null
                     ? content
                     : ListenableBuilder(
@@ -190,12 +189,15 @@ class _StudentLifeAppState extends State<StudentLifeApp> {
               ],
               onGenerateRoute: AppRoutes.generateRoute,
             );
-            return GardenScope(
-              settings: _garden,
-              desktop: desktop,
-              child: cloud == null
-                  ? app
-                  : CloudScope(controller: cloud, child: app),
+            return AppLanguageScope(
+              language: language,
+              child: GardenScope(
+                settings: _garden,
+                desktop: desktop,
+                child: cloud == null
+                    ? app
+                    : CloudScope(controller: cloud, child: app),
+              ),
             );
           },
         );

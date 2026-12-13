@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import '../../../app/module_body.dart';
 import 'package:flutter/material.dart';
 
@@ -49,15 +50,16 @@ class _GpaPageState extends State<GpaPage> {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final controller = _controller;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('学业档案'),
+        title: const UiText('学业档案'),
         actions: [
           if (widget.onManage != null)
             IconButton(
               key: const Key('manage-academic'),
-              tooltip: '管理学期与课程',
+              tooltip: AppLanguage.text('管理学期与课程'),
               onPressed: () async {
                 await widget.onManage!();
                 if (mounted) await _controller?.retry();
@@ -74,7 +76,7 @@ class _GpaPageState extends State<GpaPage> {
                     : Center(
                         child: TextButton(
                           onPressed: _initialize,
-                          child: const Text('初始化失败，重试'),
+                          child: const UiText('初始化失败，重试'),
                         ),
                       ))
               : AnimatedBuilder(
@@ -82,7 +84,7 @@ class _GpaPageState extends State<GpaPage> {
                   builder: (context, _) => ListView(
                     padding: const EdgeInsets.all(16),
                     children: [
-                      Text(
+                      UiText(
                         '课程成绩',
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
@@ -102,18 +104,18 @@ class _GpaPageState extends State<GpaPage> {
                             if (mounted) await _controller?.retry();
                           },
                           icon: const Icon(Icons.edit_calendar),
-                          label: const Text('管理学期与课程'),
+                          label: const UiText('管理学期与课程'),
                         ),
                       const SizedBox(height: 12),
                       DropdownButtonFormField<String>(
                         key: ValueKey(controller.semesterId),
                         initialValue: controller.semesterId ?? '',
                         isExpanded: true,
-                        decoration: const InputDecoration(labelText: '学期'),
+                        decoration: const InputDecoration(label: UiText('学期')),
                         items: [
                           const DropdownMenuItem(
                             value: '',
-                            child: Text('全部学期'),
+                            child: UiText('全部学期'),
                           ),
                           for (final id in {
                             ...controller.semesterIds,
@@ -139,16 +141,16 @@ class _GpaPageState extends State<GpaPage> {
                         controller.scopeTitle,
                         style: Theme.of(context).textTheme.titleLarge,
                       ),
-                      const Text('按已评分课程学分加权；未评分不计入，0绩点计入。'),
+                      const UiText('按已评分课程学分加权；未评分不计入，0绩点计入。'),
                       if (controller.isLoading) const LinearProgressIndicator(),
                       if (controller.error != null) ...[
-                        const Text(
+                        const UiText(
                           'GPA 读取或保存失败，请重试。',
                           style: TextStyle(color: Colors.red),
                         ),
                         TextButton(
                           onPressed: controller.retry,
-                          child: const Text('重试'),
+                          child: const UiText('重试'),
                         ),
                       ],
                       if (controller.result case final result?) ...[
@@ -156,20 +158,22 @@ class _GpaPageState extends State<GpaPage> {
                           spacing: 8,
                           crossAxisAlignment: WrapCrossAlignment.center,
                           children: [
-                            Text(
+                            UiText(
                               result.value == null
                                   ? 'GPA：暂无已评分课程'
                                   : 'GPA：${result.value!.toStringAsFixed(2)}',
                               style: Theme.of(context).textTheme.headlineSmall,
                             ),
-                            Text(
-                              '满分 ${controller.scoreScaleMax.toStringAsFixed(1)}',
-                            ),
+                            UiText.template("满分 {0}", [
+                              controller.scoreScaleMax.toStringAsFixed(1),
+                            ]),
                           ],
                         ),
-                        Text(
-                          '已评分学分：${result.gradedCredits} · 已评分课程：${result.gradedCourseCount} · 未评分：${result.missingCount}',
-                        ),
+                        UiText.template("已评分学分：{0} · 已评分课程：{1} · 未评分：{2}", [
+                          result.gradedCredits,
+                          result.gradedCourseCount,
+                          result.missingCount,
+                        ]),
                         if (controller.courses.isNotEmpty) ...[
                           const SizedBox(height: 8),
                           LinearProgressIndicator(
@@ -179,7 +183,7 @@ class _GpaPageState extends State<GpaPage> {
                                   0,
                                   (sum, course) => sum + course.credits,
                                 ),
-                            semanticsLabel: '成绩录入进度（按学分）',
+                            semanticsLabel: AppLanguage.text('成绩录入进度（按学分）'),
                           ),
                           Wrap(
                             spacing: 8,
@@ -187,7 +191,7 @@ class _GpaPageState extends State<GpaPage> {
                             children: [
                               OutlinedButton.icon(
                                 icon: const Icon(Icons.calculate_outlined),
-                                label: const Text('目标 GPA 试算'),
+                                label: const UiText('目标 GPA 试算'),
                                 onPressed: () => showDialog<void>(
                                   context: context,
                                   builder: (_) => GpaForecastDialog(
@@ -206,7 +210,7 @@ class _GpaPageState extends State<GpaPage> {
                                 ),
                               ),
                               FilterChip(
-                                label: const Text('只看未评分'),
+                                label: const UiText('只看未评分'),
                                 selected: _ungradedOnly,
                                 onSelected: (value) =>
                                     setState(() => _ungradedOnly = value),
@@ -214,9 +218,9 @@ class _GpaPageState extends State<GpaPage> {
                             ],
                           ),
                           if (_ungradedOnly && result.missingCount == 0)
-                            const Text('所选学期的课程已全部评分。'),
+                            const UiText('所选学期的课程已全部评分。'),
                         ],
-                        if (controller.courses.isEmpty) const Text('暂无课程'),
+                        if (controller.courses.isEmpty) const UiText('暂无课程'),
                       ],
                       const SizedBox(height: 12),
                       for (final course in controller.courses)
@@ -234,10 +238,13 @@ class _GpaPageState extends State<GpaPage> {
                                       context,
                                     ).textTheme.titleMedium,
                                   ),
-                                  Text(
-                                    '学期：${controller.semesterNames[course.semesterId] ?? course.semesterId} · 学分：${course.credits}',
-                                  ),
-                                  Text(
+                                  UiText.template("学期：{0} · 学分：{1}", [
+                                    controller.semesterNames[course
+                                            .semesterId] ??
+                                        course.semesterId,
+                                    course.credits,
+                                  ]),
+                                  UiText(
                                     course.gradePoint == null
                                         ? '绩点：未评分'
                                         : '绩点：${course.gradePoint}',
@@ -247,7 +254,7 @@ class _GpaPageState extends State<GpaPage> {
                                     onPressed: controller.isLoading
                                         ? null
                                         : () => _edit(course, controller),
-                                    child: const Text('编辑成绩'),
+                                    child: const UiText('编辑成绩'),
                                   ),
                                 ],
                               ),
@@ -257,7 +264,7 @@ class _GpaPageState extends State<GpaPage> {
                         onPressed: controller.isLoading
                             ? null
                             : controller.retry,
-                        child: const Text('刷新'),
+                        child: const UiText('刷新'),
                       ),
                     ],
                   ),
@@ -299,51 +306,60 @@ class _GradeDialogState extends State<_GradeDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    scrollable: true,
-    insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-    title: const Text('编辑课程绩点'),
-    content: SingleChildScrollView(
-      child: Form(
-        key: _form,
-        child: TextFormField(
-          controller: _input,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: InputDecoration(
-            labelText: '绩点（留空为未评分）',
-            helperText: '0 至 ${widget.scoreScaleMax}；0 是有效成绩',
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return AlertDialog(
+        scrollable: true,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        title: const UiText('编辑课程绩点'),
+        content: SingleChildScrollView(
+          child: Form(
+            key: _form,
+            child: TextFormField(
+              controller: _input,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: InputDecoration(
+                labelText: '绩点（留空为未评分）',
+                helperText: AppLanguage.text(
+                  '0 至 ${widget.scoreScaleMax}；0 是有效成绩',
+                ),
+              ),
+              validator: (value) {
+                if (value == null || value.trim().isEmpty) return null;
+                final number = double.tryParse(value.trim());
+                if (number == null ||
+                    !number.isFinite ||
+                    number < 0 ||
+                    number > widget.scoreScaleMax) {
+                  return '请输入范围内的有限数字';
+                }
+                return AppLanguage.validation(null);
+              },
+            ),
           ),
-          validator: (value) {
-            if (value == null || value.trim().isEmpty) return null;
-            final number = double.tryParse(value.trim());
-            if (number == null ||
-                !number.isFinite ||
-                number < 0 ||
-                number > widget.scoreScaleMax) {
-              return '请输入范围内的有限数字';
-            }
-            return null;
-          },
         ),
-      ),
-    ),
-    actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context),
-        child: const Text('取消'),
-      ),
-      TextButton(
-        onPressed: () {
-          if (_form.currentState!.validate()) {
-            Navigator.pop(context, (
-              point: _input.text.trim().isEmpty
-                  ? null
-                  : double.parse(_input.text.trim()),
-            ));
-          }
-        },
-        child: const Text('保存'),
-      ),
-    ],
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const UiText('取消'),
+          ),
+          TextButton(
+            onPressed: () {
+              if (_form.currentState!.validate()) {
+                Navigator.pop(context, (
+                  point: _input.text.trim().isEmpty
+                      ? null
+                      : double.parse(_input.text.trim()),
+                ));
+              }
+            },
+            child: const UiText('保存'),
+          ),
+        ],
+      );
+    },
   );
 }

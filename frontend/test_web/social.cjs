@@ -27,7 +27,7 @@ async function visibleMessage(page, text) {
   throw Error('Expected private message did not render');
 }
 async function space(page) {
-  await page.getByRole('button', {name:/个人空间与好友/}).click();
+  await page.getByRole('button', {name:/个人资料与好友/}).click();
   await page.getByRole('button', {name:'保存个人资料', exact:true}).waitFor();
   for (let i=0; !page.profile && i<50; i++) await page.waitForTimeout(100);
   assert.ok(page.profile?.id);

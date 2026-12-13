@@ -1,6 +1,5 @@
 import '../support/campus_fixture.dart';
 import 'dart:io';
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -14,7 +13,6 @@ import 'package:student_life_rpg/features/academic/models/course_slot.dart';
 import 'package:student_life_rpg/features/schedule/models/event.dart';
 import 'package:student_life_rpg/features/menu/presentation/menu_page.dart';
 import 'package:student_life_rpg/app/app_routes.dart';
-import 'package:student_life_rpg/app/app_viewport.dart';
 import 'package:student_life_rpg/app/student_life_app.dart';
 import 'package:student_life_rpg/features/finance/finance_memory_scope.dart';
 import 'package:student_life_rpg/features/schedule/models/task.dart';
@@ -157,12 +155,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         final navigator = find.byType(Navigator).first;
-        expect(
-          tester.getSize(navigator).width,
-          size.width >= 1000
-              ? size.width
-              : math.min(AppViewport.maxWidth, size.width),
-        );
+        expect(tester.getSize(navigator).width, size.width);
         if (route == AppRoutes.menu || route == AppRoutes.bedroom) {
           expect(find.byType(AppBar), findsNothing);
           final viewport = tester.getRect(

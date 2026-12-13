@@ -1,3 +1,4 @@
+import '../l10n/ui_text.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../cloud/cloud_scope.dart';
@@ -17,13 +18,14 @@ class ChatPage extends StatelessWidget {
   final SocialApi api;
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final cloud = CloudScope.maybeOf(context);
     if (cloud?.session?.id != session.id ||
         cloud?.session?.origin != session.origin ||
         cloud!.expired) {
       return Scaffold(
-        appBar: AppBar(title: const Text('私信')),
-        body: const Center(child: Text('当前账号已退出，请重新登录。')),
+        appBar: AppBar(title: const UiText('私信')),
+        body: const Center(child: UiText('当前账号已退出，请重新登录。')),
       );
     }
     return _Conversation(
@@ -169,6 +171,7 @@ class _ConversationState extends State<_Conversation>
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final ordered = _messages.keys.toList()..sort();
     return Scaffold(
       appBar: AppBar(
@@ -182,7 +185,7 @@ class _ConversationState extends State<_Conversation>
         actions: [
           IconButton(
             onPressed: _loading ? null : _load,
-            tooltip: '刷新私信',
+            tooltip: AppLanguage.text('刷新私信'),
             icon: const Icon(Icons.refresh),
           ),
         ],
@@ -195,8 +198,9 @@ class _ConversationState extends State<_Conversation>
             children: [
               Padding(
                 padding: const EdgeInsets.all(12),
-                child: Text(
-                  'ID ${widget.person.id} · 仅好友可收发私信',
+                child: UiText.template(
+                  "ID {0} · 仅好友可收发私信",
+                  [widget.person.id],
                   style: Theme.of(context).textTheme.bodySmall,
                 ),
               ),
@@ -215,11 +219,11 @@ class _ConversationState extends State<_Conversation>
                       Center(
                         child: TextButton(
                           onPressed: _loading ? null : () => _load(older: true),
-                          child: const Text('加载更早的消息'),
+                          child: const UiText('加载更早的消息'),
                         ),
                       ),
                     if (ordered.isEmpty && !_loading)
-                      const Center(child: Text('从一句问候开始吧。')),
+                      const Center(child: UiText('从一句问候开始吧。')),
                     for (final id in ordered) _message(_messages[id]!),
                   ],
                 ),
@@ -239,8 +243,8 @@ class _ConversationState extends State<_Conversation>
                         maxLines: 4,
                         maxLength: 2000,
                         decoration: const InputDecoration(
-                          labelText: '输入私信',
-                          hintText: '写点什么…',
+                          label: UiText('输入私信'),
+                          hint: UiText('写点什么…'),
                         ),
                       ),
                       Row(
@@ -251,11 +255,11 @@ class _ConversationState extends State<_Conversation>
                               onPressed: () => setState(() {
                                 _pendingId = _pendingText = null;
                               }),
-                              child: const Text('返回编辑'),
+                              child: const UiText('返回编辑'),
                             ),
                           FilledButton(
                             onPressed: _sending ? null : _send,
-                            child: Text(
+                            child: UiText(
                               _sending
                                   ? '发送中…'
                                   : _pendingId != null

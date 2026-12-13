@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 import '../../../app/data/campus_data.dart';
 import '../../../app/data/campus_store.dart';
@@ -78,41 +79,46 @@ class _SemesterEditorState extends State<SemesterEditor> {
   }
 
   @override
-  Widget build(BuildContext context) => RecordEditorDialog(
-    title: widget.semester == null ? '新建学期' : '编辑学期',
-    onSave: _save,
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        TextField(
-          key: const Key('semester-name'),
-          controller: _name,
-          decoration: const InputDecoration(labelText: '学期名称'),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return RecordEditorDialog(
+        title: widget.semester == null ? '新建学期' : '编辑学期',
+        onSave: _save,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              key: const Key('semester-name'),
+              controller: _name,
+              decoration: const InputDecoration(label: UiText('学期名称')),
+            ),
+            const SizedBox(height: 12),
+            CivilDateTimeField(
+              label: '开始日期',
+              value: _start,
+              enabled: true,
+              showTime: false,
+              onChanged: (v) => setState(() => _start = v),
+            ),
+            CivilDateTimeField(
+              label: '结束日期',
+              value: _end,
+              enabled: true,
+              showTime: false,
+              onChanged: (v) => setState(() => _end = v),
+            ),
+            CivilDateTimeField(
+              label: '第 1 周周一',
+              value: _monday,
+              enabled: true,
+              showTime: false,
+              onChanged: (v) => setState(() => _monday = v),
+            ),
+          ],
         ),
-        const SizedBox(height: 12),
-        CivilDateTimeField(
-          label: '开始日期',
-          value: _start,
-          enabled: true,
-          showTime: false,
-          onChanged: (v) => setState(() => _start = v),
-        ),
-        CivilDateTimeField(
-          label: '结束日期',
-          value: _end,
-          enabled: true,
-          showTime: false,
-          onChanged: (v) => setState(() => _end = v),
-        ),
-        CivilDateTimeField(
-          label: '第 1 周周一',
-          value: _monday,
-          enabled: true,
-          showTime: false,
-          onChanged: (v) => setState(() => _monday = v),
-        ),
-      ],
-    ),
+      );
+    },
   );
 }
 
@@ -313,132 +319,148 @@ class _CourseEditorState extends State<CourseEditor> {
   }
 
   @override
-  Widget build(BuildContext context) => RecordEditorDialog(
-    title: widget.course == null ? '新建课程' : '编辑课程',
-    onSave: _save,
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        DropdownButtonFormField<String>(
-          initialValue: _semesterId,
-          isExpanded: true,
-          decoration: const InputDecoration(labelText: '所属学期'),
-          items: widget.semesters
-              .map(
-                (v) => DropdownMenuItem(
-                  value: v.id,
-                  child: Text(v.name, overflow: TextOverflow.ellipsis),
-                ),
-              )
-              .toList(),
-          onChanged: (v) {
-            if (v != null) setState(() => _semesterId = v);
-          },
-        ),
-        TextField(
-          key: const Key('course-name'),
-          controller: _name,
-          decoration: const InputDecoration(labelText: '课程名称'),
-        ),
-        TextField(
-          key: const Key('course-credits'),
-          controller: _credits,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: const InputDecoration(labelText: '学分'),
-        ),
-        TextField(
-          key: const Key('course-point'),
-          controller: _point,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          decoration: const InputDecoration(labelText: '绩点（0–5，未评分留空）'),
-        ),
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 12),
-          child: Text('每周上课时间 · 可添加多个时段；无固定课时可全部移除'),
-        ),
-        TextField(
-          controller: _teacher,
-          decoration: const InputDecoration(labelText: '教师（可选）'),
-        ),
-        if (widget.course?.adjustments.isNotEmpty == true)
-          const Text('此课程有单次调课或停课。影响原课次的更改会被拒绝，请先在详情处理。'),
-        for (var i = 0; i < _slots.length; i++)
-          Card(
-            key: ObjectKey(_slots[i]),
-            child: Padding(
-              padding: const EdgeInsets.all(8),
-              child: Column(
-                children: [
-                  Row(
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return RecordEditorDialog(
+        title: widget.course == null ? '新建课程' : '编辑课程',
+        onSave: _save,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            DropdownButtonFormField<String>(
+              initialValue: _semesterId,
+              isExpanded: true,
+              decoration: const InputDecoration(label: UiText('所属学期')),
+              items: widget.semesters
+                  .map(
+                    (v) => DropdownMenuItem(
+                      value: v.id,
+                      child: Text(v.name, overflow: TextOverflow.ellipsis),
+                    ),
+                  )
+                  .toList(),
+              onChanged: (v) {
+                if (v != null) setState(() => _semesterId = v);
+              },
+            ),
+            TextField(
+              key: const Key('course-name'),
+              controller: _name,
+              decoration: const InputDecoration(label: UiText('课程名称')),
+            ),
+            TextField(
+              key: const Key('course-credits'),
+              controller: _credits,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: const InputDecoration(label: UiText('学分')),
+            ),
+            TextField(
+              key: const Key('course-point'),
+              controller: _point,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: const InputDecoration(label: UiText('绩点（0–5，未评分留空）')),
+            ),
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 12),
+              child: UiText('每周上课时间 · 可添加多个时段；无固定课时可全部移除'),
+            ),
+            TextField(
+              controller: _teacher,
+              decoration: const InputDecoration(label: UiText('教师（可选）')),
+            ),
+            if (widget.course?.adjustments.isNotEmpty == true)
+              const UiText('此课程有单次调课或停课。影响原课次的更改会被拒绝，请先在详情处理。'),
+            for (var i = 0; i < _slots.length; i++)
+              Card(
+                key: ObjectKey(_slots[i]),
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Column(
                     children: [
-                      Expanded(child: Text('时段 ${i + 1}')),
-                      IconButton(
-                        tooltip: '移除此时段',
-                        onPressed: () {
-                          final removed = _slots[i];
-                          setState(() => _slots.removeAt(i));
-                          removed.dispose();
+                      Row(
+                        children: [
+                          Expanded(child: UiText.template("时段 {0}", [i + 1])),
+                          IconButton(
+                            tooltip: AppLanguage.text('移除此时段'),
+                            onPressed: () {
+                              final removed = _slots[i];
+                              setState(() => _slots.removeAt(i));
+                              removed.dispose();
+                            },
+                            icon: const Icon(Icons.close),
+                          ),
+                        ],
+                      ),
+                      DropdownButtonFormField<int>(
+                        initialValue: _slots[i].weekday,
+                        isExpanded: true,
+                        items: List.generate(
+                          7,
+                          (n) => DropdownMenuItem(
+                            value: n + 1,
+                            child: UiText.template("周{0}", [
+                              const ['一', '二', '三', '四', '五', '六', '日'][n],
+                            ]),
+                          ),
+                        ),
+                        onChanged: (v) {
+                          if (v != null) setState(() => _slots[i].weekday = v);
                         },
-                        icon: const Icon(Icons.close),
+                      ),
+                      TextField(
+                        key: Key('course-start-$i'),
+                        controller: _slots[i].start,
+                        decoration: const InputDecoration(
+                          label: UiText('开始（HH:mm）'),
+                        ),
+                      ),
+                      TextField(
+                        key: Key('course-end-$i'),
+                        controller: _slots[i].end,
+                        decoration: const InputDecoration(
+                          label: UiText('结束（HH:mm，可填 24:00）'),
+                        ),
+                      ),
+                      TextField(
+                        controller: _slots[i].location,
+                        decoration: const InputDecoration(
+                          label: UiText('教室（可选）'),
+                        ),
+                      ),
+                      TextField(
+                        key: Key('course-weeks-$i'),
+                        controller: _slots[i].weeks,
+                        decoration: InputDecoration(
+                          labelText: '周次',
+                          hintText: '1,3 / 1-3 / 1-16单',
+                          helperText: AppLanguage.text(
+                            _selectedSemester == null
+                                ? '示例：1,3 单独两周；1-3 连续三周；1-16单 单周；1-16双 双周'
+                                : '示例：1,3 / 1-3 / 1-16单；本学期可用 '
+                                      '${_selectedSemester!.weekRangeLabel}',
+                          ),
+                        ),
                       ),
                     ],
                   ),
-                  DropdownButtonFormField<int>(
-                    initialValue: _slots[i].weekday,
-                    isExpanded: true,
-                    items: List.generate(
-                      7,
-                      (n) => DropdownMenuItem(
-                        value: n + 1,
-                        child: Text(
-                          '周${const ['一', '二', '三', '四', '五', '六', '日'][n]}',
-                        ),
-                      ),
-                    ),
-                    onChanged: (v) {
-                      if (v != null) setState(() => _slots[i].weekday = v);
-                    },
-                  ),
-                  TextField(
-                    key: Key('course-start-$i'),
-                    controller: _slots[i].start,
-                    decoration: const InputDecoration(labelText: '开始（HH:mm）'),
-                  ),
-                  TextField(
-                    key: Key('course-end-$i'),
-                    controller: _slots[i].end,
-                    decoration: const InputDecoration(
-                      labelText: '结束（HH:mm，可填 24:00）',
-                    ),
-                  ),
-                  TextField(
-                    controller: _slots[i].location,
-                    decoration: const InputDecoration(labelText: '教室（可选）'),
-                  ),
-                  TextField(
-                    key: Key('course-weeks-$i'),
-                    controller: _slots[i].weeks,
-                    decoration: InputDecoration(
-                      labelText: '周次',
-                      hintText: '1,3 / 1-3 / 1-16单',
-                      helperText: _selectedSemester == null
-                          ? '示例：1,3 单独两周；1-3 连续三周；1-16单 单周；1-16双 双周'
-                          : '示例：1,3 / 1-3 / 1-16单；本学期可用 '
-                                '${_selectedSemester!.weekRangeLabel}',
-                    ),
-                  ),
-                ],
+                ),
               ),
+            TextButton.icon(
+              onPressed: () => setState(
+                () => _slots.add(_SlotDraft(null, _defaultWeeksText)),
+              ),
+              icon: const Icon(Icons.add),
+              label: const UiText('添加上课时段'),
             ),
-          ),
-        TextButton.icon(
-          onPressed: () =>
-              setState(() => _slots.add(_SlotDraft(null, _defaultWeeksText))),
-          icon: const Icon(Icons.add),
-          label: const Text('添加上课时段'),
+          ],
         ),
-      ],
-    ),
+      );
+    },
   );
 }

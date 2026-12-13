@@ -1,4 +1,6 @@
+import '../l10n/ui_text.dart';
 import 'package:flutter/material.dart';
+import 'garden_home_summary.dart';
 
 abstract final class GardenRoutes {
   static const study = '/garden/study';
@@ -37,11 +39,9 @@ abstract final class GardenRoutes {
     [
       ('专注计时', '/focus'),
       ('备份与恢复', '/backup'),
-      ('我的空间', '/bedroom'),
       ('今日规划', '/today'),
       ('数据概览', '/dashboard'),
-      ('校园大厅', '/menu'),
-      ('个人空间与好友', '/people'),
+      ('个人资料与好友', '/people'),
     ],
   ];
   static int section(String route) {
@@ -65,7 +65,9 @@ class GardenRouteObserver extends NavigatorObserver {
     _top = topRoute;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (navigator?.mounted != true || _top != topRoute) return;
-      popup.value = topRoute is PopupRoute;
+      // Unnamed detail routes own their full-screen app bar, just like dialogs
+      // own their overlay; outer chrome must not intercept their back buttons.
+      popup.value = topRoute is PopupRoute || topRoute.settings.name == null;
       if (topRoute is! PopupRoute && topRoute.settings.name != null) {
         route.value = topRoute.settings.name!;
       }
@@ -77,111 +79,136 @@ class GardenLandingPage extends StatelessWidget {
   const GardenLandingPage({super.key, this.section = 0});
   final int section;
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: LayoutBuilder(
-      builder: (context, box) {
-        final theme = Theme.of(context);
-        if (section == 0) {
-          final date = DateTime.now();
-          const weekdays = ['一', '二', '三', '四', '五', '六', '日'];
-          return Align(
-            alignment: const Alignment(0, -.61),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  '今天，也慢慢来。',
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w300,
-                    letterSpacing: 3,
-                  ),
-                ),
-                const SizedBox(height: 9),
-                Text(
-                  '${date.month} 月 ${date.day} 日 · 星期${weekdays[date.weekday - 1]}',
-                  style: theme.textTheme.bodySmall,
-                ),
-              ],
-            ),
-          );
-        }
-        final entries = GardenRoutes.tools[section];
-        return Stack(
-          children: [
-            Positioned(
-              left: box.maxWidth * .21,
-              top: box.maxHeight * .24,
-              width: box.maxWidth * .34,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '0${section + 1} / ${GardenRoutes.english[section]}',
-                    style: theme.textTheme.bodySmall?.copyWith(
-                      letterSpacing: 2,
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return Scaffold(
+        body: LayoutBuilder(
+          builder: (context, box) {
+            final theme = Theme.of(context);
+            if (section == 0) {
+              final date = DateTime.now();
+              return Align(
+                alignment: const Alignment(0, -.65),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    UiText(
+                      '今天，也慢慢来。',
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w300,
+                        letterSpacing: 3,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    GardenRoutes.names[section],
-                    style: theme.textTheme.headlineMedium,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    GardenRoutes.intros[section],
-                    style: theme.textTheme.bodySmall?.copyWith(fontSize: 12),
-                  ),
-                  const SizedBox(height: 42),
-                  Wrap(
-                    spacing: 18,
-                    runSpacing: 18,
-                    children: [
-                      for (var i = 0; i < entries.length; i++)
-                        SizedBox(
-                          width: (box.maxWidth * .34 - 18) / 2,
-                          child: TextButton(
-                            key: ValueKey('garden-tool-${entries[i].$2}'),
-                            style: TextButton.styleFrom(
-                              alignment: Alignment.centerLeft,
-                              padding: const EdgeInsets.symmetric(vertical: 8),
-                              foregroundColor: theme.colorScheme.onSurface,
-                            ),
-                            onPressed: () =>
-                                Navigator.of(context).pushNamed(entries[i].$2),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  '0${i + 1}',
-                                  style: theme.textTheme.bodySmall?.copyWith(
-                                    color: theme.colorScheme.onSurfaceVariant
-                                        .withValues(alpha: .55),
-                                  ),
-                                ),
-                                const SizedBox(width: 11),
-                                Flexible(
-                                  child: Text(
-                                    entries[i].$1,
-                                    style: const TextStyle(
-                                      fontSize: 14,
-                                      letterSpacing: 2,
-                                      fontWeight: FontWeight.w300,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
+                    const SizedBox(height: 9),
+                    Text(
+                      AppLanguage.date(date, AppLanguage.of(context)),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: 20),
+                    const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 32),
+                      child: GardenHomeSummary(),
+                    ),
+                  ],
+                ),
+              );
+            }
+            final entries = GardenRoutes.tools[section];
+            final compact = box.maxWidth < 760;
+            final contentWidth = compact
+                ? box.maxWidth - 56
+                : box.maxWidth * .34;
+            return Stack(
+              children: [
+                Positioned(
+                  left: compact ? 28 : box.maxWidth * .21,
+                  top: compact ? 100 : box.maxHeight * .24,
+                  bottom: compact ? box.maxHeight * .36 : 24,
+                  width: contentWidth,
+                  child: SingleChildScrollView(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          '0${section + 1} / ${GardenRoutes.english[section]}',
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            letterSpacing: 2,
                           ),
                         ),
-                    ],
+                        const SizedBox(height: 14),
+                        UiText(
+                          GardenRoutes.names[section],
+                          style: theme.textTheme.headlineMedium,
+                        ),
+                        const SizedBox(height: 16),
+                        UiText(
+                          GardenRoutes.intros[section],
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            fontSize: 14,
+                          ),
+                        ),
+                        SizedBox(height: compact ? 24 : 42),
+                        Wrap(
+                          spacing: 18,
+                          runSpacing: 18,
+                          children: [
+                            for (var i = 0; i < entries.length; i++)
+                              SizedBox(
+                                width: (contentWidth - 18) / 2,
+                                child: TextButton(
+                                  key: ValueKey('garden-tool-${entries[i].$2}'),
+                                  style: TextButton.styleFrom(
+                                    alignment: Alignment.centerLeft,
+                                    padding: const EdgeInsets.symmetric(
+                                      vertical: 8,
+                                    ),
+                                    foregroundColor:
+                                        theme.colorScheme.onSurface,
+                                  ),
+                                  onPressed: () => Navigator.of(
+                                    context,
+                                  ).pushNamed(entries[i].$2),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        '0${i + 1}',
+                                        style: theme.textTheme.bodySmall
+                                            ?.copyWith(
+                                              color: theme
+                                                  .colorScheme
+                                                  .onSurfaceVariant
+                                                  .withValues(alpha: .55),
+                                            ),
+                                      ),
+                                      const SizedBox(width: 11),
+                                      Flexible(
+                                        child: UiText(
+                                          entries[i].$1,
+                                          style: const TextStyle(
+                                            fontSize: 14,
+                                            letterSpacing: 2,
+                                            fontWeight: FontWeight.w300,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
-                ],
-              ),
-            ),
-          ],
-        );
-      },
-    ),
+                ),
+              ],
+            );
+          },
+        ),
+      );
+    },
   );
 }

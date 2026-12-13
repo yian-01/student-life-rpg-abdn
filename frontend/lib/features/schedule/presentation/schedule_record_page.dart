@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 import '../../../app/data/campus_data.dart';
 import '../../../app/module_body.dart';
@@ -33,6 +34,7 @@ class ScheduleRecordPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final deadline = assignment;
     if (deadline != null) {
       return _RecordBody<Assignment>(
@@ -175,80 +177,87 @@ class _RecordBodyState<T> extends State<_RecordBody<T>> {
   }
 
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: _controller,
-    builder: (context, _) {
-      final record = _controller.record;
-      return PopScope(
-        canPop: !_controller.isDeleting,
-        child: Scaffold(
-          appBar: AppBar(title: Text(widget.label)),
-          body: ModuleBody(
-            child: ListView(
-              padding: const EdgeInsets.all(20),
-              children: [
-                if (_controller.isLoading) const LinearProgressIndicator(),
-                if (_controller.error != null) ...[
-                  Text(
-                    _controller.error!,
-                    style: TextStyle(
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: _acting || _controller.isLoading
-                        ? null
-                        : _controller.load,
-                    child: const Text('重试详情'),
-                  ),
-                ],
-                if (record != null) ...[
-                  for (final text in widget.describe(record))
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 12),
-                      child: SelectableText(text),
-                    ),
-                  if (widget.edit != null)
-                    Wrap(
-                      spacing: 12,
-                      runSpacing: 8,
-                      children: [
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return ListenableBuilder(
+        listenable: _controller,
+        builder: (context, _) {
+          final record = _controller.record;
+          return PopScope(
+            canPop: !_controller.isDeleting,
+            child: Scaffold(
+              appBar: AppBar(title: UiText(widget.label)),
+              body: ModuleBody(
+                child: ListView(
+                  padding: const EdgeInsets.all(20),
+                  children: [
+                    if (_controller.isLoading) const LinearProgressIndicator(),
+                    if (_controller.error != null) ...[
+                      UiText(
+                        _controller.error!,
+                        style: TextStyle(
+                          color: Theme.of(context).colorScheme.error,
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: _acting || _controller.isLoading
+                            ? null
+                            : _controller.load,
+                        child: const UiText('重试详情'),
+                      ),
+                    ],
+                    if (record != null) ...[
+                      for (final text in widget.describe(record))
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: SelectableText(text),
+                        ),
+                      if (widget.edit != null)
+                        Wrap(
+                          spacing: 12,
+                          runSpacing: 8,
+                          children: [
+                            FilledButton(
+                              key: const Key('schedule-record-edit'),
+                              onPressed: _acting || _controller.error != null
+                                  ? null
+                                  : () => _edit(record),
+                              child: const UiText('编辑'),
+                            ),
+                            TextButton(
+                              key: const Key('schedule-record-delete'),
+                              onPressed: _acting || _controller.error != null
+                                  ? null
+                                  : _delete,
+                              child: const UiText('删除'),
+                            ),
+                          ],
+                        ),
+                      if (widget.manage != null)
                         FilledButton(
-                          key: const Key('schedule-record-edit'),
-                          onPressed: _acting || _controller.error != null
+                          onPressed: _acting
                               ? null
-                              : () => _edit(record),
-                          child: const Text('编辑'),
+                              : () async {
+                                  setState(() => _acting = true);
+                                  try {
+                                    await widget.manage!();
+                                    if (mounted) await _controller.load();
+                                  } finally {
+                                    if (mounted) {
+                                      setState(() => _acting = false);
+                                    }
+                                  }
+                                },
+                          child: const UiText('进入学期与课程管理'),
                         ),
-                        TextButton(
-                          key: const Key('schedule-record-delete'),
-                          onPressed: _acting || _controller.error != null
-                              ? null
-                              : _delete,
-                          child: const Text('删除'),
-                        ),
-                      ],
-                    ),
-                  if (widget.manage != null)
-                    FilledButton(
-                      onPressed: _acting
-                          ? null
-                          : () async {
-                              setState(() => _acting = true);
-                              try {
-                                await widget.manage!();
-                                if (mounted) await _controller.load();
-                              } finally {
-                                if (mounted) setState(() => _acting = false);
-                              }
-                            },
-                      child: const Text('进入学期与课程管理'),
-                    ),
-                ],
-              ],
+                    ],
+                  ],
+                ),
+              ),
             ),
-          ),
-        ),
+          );
+        },
       );
     },
   );

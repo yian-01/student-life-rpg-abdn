@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 
 import '../models/gpa_result.dart';
@@ -67,53 +68,67 @@ class _GpaForecastDialogState extends State<GpaForecastDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    title: const Text('目标 GPA 试算'),
-    scrollable: true,
-    content: SizedBox(
-      width: 360,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text('${widget.scope} · 已评分 ${widget.current.gradedCredits} 学分'),
-          TextField(
-            controller: _target,
-            onChanged: _clear,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(
-              labelText: '目标 GPA（满分 ${widget.scaleMax.toStringAsFixed(1)}）',
-            ),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return AlertDialog(
+        title: const UiText('目标 GPA 试算'),
+        scrollable: true,
+        content: SizedBox(
+          width: 360,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              UiText.template("{0} · 已评分 {1} 学分", [
+                widget.scope,
+                widget.current.gradedCredits,
+              ]),
+              TextField(
+                controller: _target,
+                onChanged: _clear,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                decoration: InputDecoration(
+                  labelText: '目标 GPA（满分 ${widget.scaleMax.toStringAsFixed(1)}）',
+                ),
+              ),
+              TextField(
+                controller: _credits,
+                onChanged: _clear,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                decoration: const InputDecoration(label: UiText('接下来计入的学分')),
+              ),
+              if (_error != null)
+                Text(
+                  _error!,
+                  style: TextStyle(color: Theme.of(context).colorScheme.error),
+                ),
+              if (_forecast case final forecast?) ...[
+                const SizedBox(height: 12),
+                UiText(
+                  forecast.reachable
+                      ? '这些学分平均需要 ${forecast.requiredAverage.toStringAsFixed(2)} 绩点。'
+                      : '按这些学分计算，所需平均绩点超过满分。',
+                ),
+                UiText.template("全部拿满绩点时可达到 {0}。", [
+                  forecast.maximumReachable.toStringAsFixed(2),
+                ]),
+              ],
+            ],
           ),
-          TextField(
-            controller: _credits,
-            onChanged: _clear,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: const InputDecoration(labelText: '接下来计入的学分'),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const UiText('关闭'),
           ),
-          if (_error != null)
-            Text(
-              _error!,
-              style: TextStyle(color: Theme.of(context).colorScheme.error),
-            ),
-          if (_forecast case final forecast?) ...[
-            const SizedBox(height: 12),
-            Text(
-              forecast.reachable
-                  ? '这些学分平均需要 ${forecast.requiredAverage.toStringAsFixed(2)} 绩点。'
-                  : '按这些学分计算，所需平均绩点超过满分。',
-            ),
-            Text('全部拿满绩点时可达到 ${forecast.maximumReachable.toStringAsFixed(2)}。'),
-          ],
+          FilledButton(onPressed: _calculate, child: const UiText('计算')),
         ],
-      ),
-    ),
-    actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context),
-        child: const Text('关闭'),
-      ),
-      FilledButton(onPressed: _calculate, child: const Text('计算')),
-    ],
+      );
+    },
   );
 }
