@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import '../../../app/module_body.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/presentation/undo_removal.dart';
@@ -147,12 +148,13 @@ class _FinancePageState extends State<FinancePage> {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     return Scaffold(
       appBar: AppBar(
-        title: const Text('生活账本'),
+        title: const UiText('生活账本'),
         actions: [
           IconButton(
-            tooltip: '筛选账目',
+            tooltip: AppLanguage.text('筛选账目'),
             icon: const Icon(Icons.filter_list),
             onPressed: () => Navigator.of(context).push<void>(
               MaterialPageRoute(
@@ -161,14 +163,14 @@ class _FinancePageState extends State<FinancePage> {
             ),
           ),
           IconButton(
-            tooltip: '分类管理',
+            tooltip: AppLanguage.text('分类管理'),
             onPressed: () =>
                 showCategoryManager(context, controller: _controller),
             icon: const Icon(Icons.category),
           ),
           if (widget.onRecover != null)
             IconButton(
-              tooltip: '重新读取 / 从备份恢复',
+              tooltip: AppLanguage.text('重新读取 / 从备份恢复'),
               onPressed: widget.onRecover,
               icon: const Icon(Icons.restore),
             ),
@@ -191,7 +193,7 @@ class _FinancePageState extends State<FinancePage> {
                     Row(
                       children: [
                         IconButton(
-                          tooltip: '上个月',
+                          tooltip: AppLanguage.text('上个月'),
                           onPressed: _controller.isLoading
                               ? null
                               : () => _changeMonth(-1),
@@ -204,7 +206,7 @@ class _FinancePageState extends State<FinancePage> {
                           ),
                         ),
                         IconButton(
-                          tooltip: '下个月',
+                          tooltip: AppLanguage.text('下个月'),
                           onPressed: _controller.isLoading
                               ? null
                               : () => _changeMonth(1),
@@ -213,10 +215,11 @@ class _FinancePageState extends State<FinancePage> {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    if (_controller.isLoading) const Text('加载中'),
+                    if (_controller.isLoading) const UiText('加载中'),
                     if (_controller.error != null) ...[
-                      Text(
-                        '错误：${_controller.error}',
+                      UiText.template(
+                        "错误：{0}",
+                        [_controller.error],
                         style: TextStyle(
                           color: Theme.of(context).colorScheme.error,
                         ),
@@ -225,7 +228,7 @@ class _FinancePageState extends State<FinancePage> {
                         alignment: Alignment.centerLeft,
                         child: TextButton(
                           onPressed: _controller.retry,
-                          child: const Text('重试'),
+                          child: const UiText('重试'),
                         ),
                       ),
                     ],
@@ -234,7 +237,7 @@ class _FinancePageState extends State<FinancePage> {
                       alignment: Alignment.centerLeft,
                       child: OutlinedButton.icon(
                         icon: const Icon(Icons.show_chart),
-                        label: const Text('每周收支趋势'),
+                        label: const UiText('每周收支趋势'),
                         onPressed: () => Navigator.of(context).push<void>(
                           MaterialPageRoute(
                             builder: (_) =>
@@ -255,7 +258,7 @@ class _FinancePageState extends State<FinancePage> {
                     if (_selectedType == FinanceType.expense)
                       ExpansionTile(
                         key: ValueKey(_recordFormRevision),
-                        title: const Text('新支出的报销与票据'),
+                        title: const UiText('新支出的报销与票据'),
                         children: [
                           ReceiptFields(
                             status: _reimbursement,
@@ -329,13 +332,13 @@ class _FinancePageState extends State<FinancePage> {
                       alignment: Alignment.centerLeft,
                       child: TextButton(
                         onPressed: _controller.refresh,
-                        child: const Text('刷新'),
+                        child: const UiText('刷新'),
                       ),
                     ),
-                    const Text('本月记录'),
+                    const UiText('本月记录'),
                     const SizedBox(height: 8),
                     if (_controller.monthRecords.isEmpty)
-                      const Text('暂无记录')
+                      const UiText('暂无记录')
                     else
                       ..._controller.monthRecords.map(
                         (record) => _RecordTile(
@@ -398,10 +401,11 @@ class _SummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final data = summary;
     if (data == null) {
       return const Card(
-        child: Padding(padding: EdgeInsets.all(16), child: Text('汇总未加载')),
+        child: Padding(padding: EdgeInsets.all(16), child: UiText('汇总未加载')),
       );
     }
     final remaining = data.remainingBudgetMinor;
@@ -411,24 +415,24 @@ class _SummaryCard extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              '月份 ${data.month.year}-${data.month.month.toString().padLeft(2, '0')}',
-            ),
-            Text('收入 ${formatAmountMinor(data.incomeMinor)} 元'),
-            Text('支出 ${formatAmountMinor(data.expenseMinor)} 元'),
+            UiText.template("月份 {0}-{1}", [
+              data.month.year,
+              data.month.month.toString().padLeft(2, '0'),
+            ]),
+            UiText.template("收入 {0} 元", [formatAmountMinor(data.incomeMinor)]),
+            UiText.template("支出 {0} 元", [formatAmountMinor(data.expenseMinor)]),
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 12),
-              child: Text(
-                '余额 ${formatAmountMinor(data.balanceMinor)} 元',
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
+              child: UiText.template("余额 {0} 元", [
+                formatAmountMinor(data.balanceMinor),
+              ], style: Theme.of(context).textTheme.headlineSmall),
             ),
-            Text(
+            UiText(
               data.budgetMinor == null
                   ? '月预算 未设置'
                   : '月预算 ${formatAmountMinor(data.budgetMinor!)} 元',
             ),
-            Text(
+            UiText(
               remaining == null
                   ? '预算剩余 未设置'
                   : remaining < 0
@@ -476,6 +480,7 @@ class _AddRecordForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final crossesMonth =
         date.year != viewedMonth.year || date.month != viewedMonth.month;
     return Column(
@@ -485,12 +490,12 @@ class _AddRecordForm extends StatelessWidget {
           spacing: 8,
           children: [
             ChoiceChip(
-              label: const Text('支出'),
+              label: const UiText('支出'),
               selected: selectedType == FinanceType.expense,
               onSelected: (_) => onTypeChanged(FinanceType.expense),
             ),
             ChoiceChip(
-              label: const Text('收入'),
+              label: const UiText('收入'),
               selected: selectedType == FinanceType.income,
               onSelected: (_) => onTypeChanged(FinanceType.income),
             ),
@@ -501,7 +506,7 @@ class _AddRecordForm extends StatelessWidget {
           // ignore: deprecated_member_use
           value: selectedCategoryId,
           isExpanded: true,
-          decoration: const InputDecoration(labelText: '分类'),
+          decoration: const InputDecoration(label: UiText('分类')),
           items: categories
               .map(
                 (category) => DropdownMenuItem(
@@ -516,16 +521,16 @@ class _AddRecordForm extends StatelessWidget {
           key: const Key('finance-add-category-inline'),
           onPressed: onAddCategory,
           icon: const Icon(Icons.add),
-          label: Text(
-            '新建${selectedType == FinanceType.expense ? '支出' : '收入'}分类',
-          ),
+          label: UiText.template("新建{0}分类", [
+            selectedType == FinanceType.expense ? '支出' : '收入',
+          ]),
         ),
         const SizedBox(height: 12),
         TextField(
           controller: amountController,
           decoration: const InputDecoration(
-            labelText: '金额（元）',
-            hintText: '例如 3.50',
+            label: UiText('金额（元）'),
+            hint: UiText('例如 3.50'),
           ),
           keyboardType: const TextInputType.numberWithOptions(decimal: true),
         ),
@@ -540,18 +545,19 @@ class _AddRecordForm extends StatelessWidget {
         if (crossesMonth)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: Text(
-              '保存后将切换到 ${date.year}-${date.month.toString().padLeft(2, '0')}',
+            child: UiText.template(
+              "保存后将切换到 {0}-{1}",
+              [date.year, date.month.toString().padLeft(2, '0')],
               key: const Key('finance-date-month-hint'),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
         TextField(
           controller: noteController,
-          decoration: const InputDecoration(labelText: '备注（可选）'),
+          decoration: const InputDecoration(label: UiText('备注（可选）')),
         ),
         const SizedBox(height: 8),
-        FilledButton(onPressed: onSubmit, child: const Text('添加记录')),
+        FilledButton(onPressed: onSubmit, child: const UiText('添加记录')),
       ],
     );
   }
@@ -566,26 +572,27 @@ class _RecordTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final kind = record.type == FinanceType.income ? '收入' : '支出';
     final note = record.note;
     return Card(
       child: ListTile(
-        title: Text(
-          '$kind ${formatAmountMinor(record.amountMinor)} 元',
-          overflow: TextOverflow.ellipsis,
-        ),
+        title: UiText.template("{0} {1} 元", [
+          kind,
+          formatAmountMinor(record.amountMinor),
+        ], overflow: TextOverflow.ellipsis),
         trailing: onAction == null
             ? null
             : PopupMenuButton<String>(
                 key: Key('finance-actions-${record.id}'),
                 onSelected: onAction,
                 itemBuilder: (_) => const [
-                  PopupMenuItem(value: 'edit', child: Text('编辑')),
-                  PopupMenuItem(value: 'copy', child: Text('复制记账')),
-                  PopupMenuItem(value: 'delete', child: Text('删除')),
+                  PopupMenuItem(value: 'edit', child: UiText('编辑')),
+                  PopupMenuItem(value: 'copy', child: UiText('复制记账')),
+                  PopupMenuItem(value: 'delete', child: UiText('删除')),
                 ],
               ),
-        subtitle: Text(
+        subtitle: UiText(
           [
             categoryName,
             record.occurredAt.toIso8601String(),

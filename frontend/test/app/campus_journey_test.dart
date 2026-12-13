@@ -57,7 +57,7 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, '保存'));
       await tester.pumpAndSettle();
       expect((await data.courses.list()).single.name, '算法课程');
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
       expect(find.text('GPA：3.50'), findsOneWidget);
       expect(find.textContaining('学期：我的学期'), findsOneWidget);
@@ -89,7 +89,7 @@ void main() {
         (await data.events.list()).single.range.start,
         DateTime(selected.year, selected.month, selected.day, 9),
       );
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
       final controller = tester
           .widget<DaySchedulePage>(find.byType(DaySchedulePage))

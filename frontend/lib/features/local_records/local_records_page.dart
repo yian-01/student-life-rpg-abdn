@@ -1,3 +1,4 @@
+import '../../app/l10n/ui_text.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -181,7 +182,7 @@ class _LocalRecordsPageState extends State<LocalRecordsPage>
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('无法打开待办编辑器，请检查存储后重试。')));
+        ).showSnackBar(const SnackBar(content: UiText('无法打开待办编辑器，请检查存储后重试。')));
       }
     } finally {
       _opening = false;
@@ -360,7 +361,7 @@ class _LocalRecordsPageState extends State<LocalRecordsPage>
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('无法打开该记录，已重新读取。')));
+        ).showSnackBar(const SnackBar(content: UiText('无法打开该记录，已重新读取。')));
       }
     } finally {
       _opening = false;
@@ -398,177 +399,189 @@ class _LocalRecordsPageState extends State<LocalRecordsPage>
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(widget.search ? '本地搜索' : '待办'),
-      actions: [
-        if (!widget.search)
-          IconButton(
-            tooltip: '添加待办',
-            onPressed: _addTask,
-            icon: const Icon(Icons.add),
-          ),
-        IconButton(
-          tooltip: '刷新',
-          onPressed: _refresh,
-          icon: const Icon(Icons.refresh),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return Scaffold(
+        appBar: AppBar(
+          title: UiText(widget.search ? '本地搜索' : '待办'),
+          actions: [
+            if (!widget.search)
+              IconButton(
+                tooltip: AppLanguage.text('添加待办'),
+                onPressed: _addTask,
+                icon: const Icon(Icons.add),
+              ),
+            IconButton(
+              tooltip: AppLanguage.text('刷新'),
+              onPressed: _refresh,
+              icon: const Icon(Icons.refresh),
+            ),
+          ],
         ),
-      ],
-    ),
-    body: ModuleBody(
-      child: ListView(
-        controller: _scroll,
-        padding: const EdgeInsets.all(16),
-        children: [
-          if (widget.search)
-            TextField(
-              controller: _query,
-              textInputAction: TextInputAction.search,
-              onSubmitted: (_) {
-                _debounce?.cancel();
-                _refresh();
-              },
-              onChanged: (_) {
-                _debounce?.cancel();
-                setState(() {});
-                _debounce = Timer(const Duration(milliseconds: 200), _refresh);
-              },
-              decoration: InputDecoration(
-                labelText: '搜索课程、事项和账目',
-                prefixIcon: const Icon(Icons.search),
-                suffixIcon: IconButton(
-                  tooltip: '清空',
-                  onPressed: () {
-                    _query.clear();
+        body: ModuleBody(
+          child: ListView(
+            controller: _scroll,
+            padding: const EdgeInsets.all(16),
+            children: [
+              if (widget.search)
+                TextField(
+                  controller: _query,
+                  textInputAction: TextInputAction.search,
+                  onSubmitted: (_) {
                     _debounce?.cancel();
                     _refresh();
                   },
-                  icon: const Icon(Icons.clear),
-                ),
-              ),
-            )
-          else ...[
-            Wrap(
-              spacing: 8,
-              children: [
-                for (final period in TodoPeriod.values)
-                  ChoiceChip(
-                    label: Text(period.label),
-                    selected: _period == period,
-                    onSelected: (_) => setState(() => _period = period),
-                  ),
-              ],
-            ),
-            Text(switch (_period) {
-              TodoPeriod.today => '今天有安排或到期的未完成事项',
-              TodoPeriod.week => '从今天起七个日历日内的未完成事项',
-              TodoPeriod.overdue => '截止时间已过的未完成事项',
-              TodoPeriod.all => '全部未完成事项，含未安排事项',
-            }),
-          ],
-          if (!widget.search || _query.text.trim().isNotEmpty)
-            FutureBuilder<_Results>(
-              future: _future,
-              builder: (context, snapshot) {
-                final data = snapshot.data;
-                if (data == null) {
-                  return snapshot.hasError
-                      ? TextButton(
-                          onPressed: _refresh,
-                          child: const Text('读取失败，点击重试'),
-                        )
-                      : const LinearProgressIndicator();
-                }
-                final course = data.courses.containsKey(_course)
-                    ? _course
-                    : null;
-                final now = widget.clock();
-                final keyword = _query.text.trim().toLowerCase();
-                final results = data.entries.where((row) {
-                  if (_kind != null && row.kind != _kind) return false;
-                  if (!widget.search) {
-                    return (course == null || row.courseId == course) &&
-                        matchesTodoPeriod(row.record, _period, now);
-                  }
-                  return '${row.title} ${row.extra} ${data.courses[row.courseId] ?? ''}'
-                      .toLowerCase()
-                      .contains(keyword);
-                }).toList()..sort(_compare);
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (snapshot.connectionState != ConnectionState.done)
-                      const LinearProgressIndicator(),
-                    DropdownButton<_Kind?>(
-                      value: _kind,
-                      isExpanded: true,
-                      items: [
-                        const DropdownMenuItem(
-                          value: null,
-                          child: Text('全部类型'),
-                        ),
-                        for (final kind in _Kind.values)
-                          if (widget.search || kind.index <= _Kind.exam.index)
-                            DropdownMenuItem(
-                              value: kind,
-                              child: Text(kind.label),
-                            ),
-                      ],
-                      onChanged: (kind) => setState(() => _kind = kind),
+                  onChanged: (_) {
+                    _debounce?.cancel();
+                    setState(() {});
+                    _debounce = Timer(
+                      const Duration(milliseconds: 200),
+                      _refresh,
+                    );
+                  },
+                  decoration: InputDecoration(
+                    labelText: '搜索课程、事项和账目',
+                    prefixIcon: const Icon(Icons.search),
+                    suffixIcon: IconButton(
+                      tooltip: AppLanguage.text('清空'),
+                      onPressed: () {
+                        _query.clear();
+                        _debounce?.cancel();
+                        _refresh();
+                      },
+                      icon: const Icon(Icons.clear),
                     ),
-                    if (!widget.search)
-                      DropdownButton<String?>(
-                        value: course,
-                        isExpanded: true,
-                        items: [
-                          const DropdownMenuItem(
-                            value: null,
-                            child: Text('全部课程'),
-                          ),
-                          for (final entry in data.courses.entries)
-                            DropdownMenuItem(
-                              value: entry.key,
-                              child: Text(
-                                entry.value,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ),
-                        ],
-                        onChanged: (value) => setState(() => _course = value),
+                  ),
+                )
+              else ...[
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final period in TodoPeriod.values)
+                      ChoiceChip(
+                        label: UiText(period.label),
+                        selected: _period == period,
+                        onSelected: (_) => setState(() => _period = period),
                       ),
-                    if (data.failed.isNotEmpty)
-                      TextButton(
-                        onPressed: _refresh,
-                        child: Text(
-                          '未能读取${data.failed.map((kind) => kind.label).join('、')} · 重试',
-                        ),
-                      ),
-                    if (results.isEmpty)
-                      Text(data.failed.isEmpty ? '没有符合条件的记录' : '已读取的数据中没有匹配记录'),
-                    for (final row in results.where(
-                      (row) => widget.search || row.kind != _Kind.exam,
-                    ))
-                      _tile(row, data),
-                    if (!widget.search &&
-                        results.any((row) => row.kind == _Kind.exam)) ...[
-                      const Text('即将到来的考试'),
-                      for (final row in results.where(
-                        (row) => row.kind == _Kind.exam,
-                      ))
-                        _tile(row, data),
-                    ],
                   ],
-                );
-              },
-            )
-          else
-            const Padding(
-              padding: EdgeInsets.only(top: 16),
-              child: Text('输入名称、备注或分类开始搜索。'),
-            ),
-        ],
-      ),
-    ),
+                ),
+                UiText(switch (_period) {
+                  TodoPeriod.today => '今天有安排或到期的未完成事项',
+                  TodoPeriod.week => '从今天起七个日历日内的未完成事项',
+                  TodoPeriod.overdue => '截止时间已过的未完成事项',
+                  TodoPeriod.all => '全部未完成事项，含未安排事项',
+                }),
+              ],
+              if (!widget.search || _query.text.trim().isNotEmpty)
+                FutureBuilder<_Results>(
+                  future: _future,
+                  builder: (context, snapshot) {
+                    final data = snapshot.data;
+                    if (data == null) {
+                      return snapshot.hasError
+                          ? TextButton(
+                              onPressed: _refresh,
+                              child: const UiText('读取失败，点击重试'),
+                            )
+                          : const LinearProgressIndicator();
+                    }
+                    final course = data.courses.containsKey(_course)
+                        ? _course
+                        : null;
+                    final now = widget.clock();
+                    final keyword = _query.text.trim().toLowerCase();
+                    final results = data.entries.where((row) {
+                      if (_kind != null && row.kind != _kind) return false;
+                      if (!widget.search) {
+                        return (course == null || row.courseId == course) &&
+                            matchesTodoPeriod(row.record, _period, now);
+                      }
+                      return '${row.title} ${row.extra} ${data.courses[row.courseId] ?? ''}'
+                          .toLowerCase()
+                          .contains(keyword);
+                    }).toList()..sort(_compare);
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (snapshot.connectionState != ConnectionState.done)
+                          const LinearProgressIndicator(),
+                        DropdownButton<_Kind?>(
+                          value: _kind,
+                          isExpanded: true,
+                          items: [
+                            const DropdownMenuItem(
+                              value: null,
+                              child: UiText('全部类型'),
+                            ),
+                            for (final kind in _Kind.values)
+                              if (widget.search ||
+                                  kind.index <= _Kind.exam.index)
+                                DropdownMenuItem(
+                                  value: kind,
+                                  child: UiText(kind.label),
+                                ),
+                          ],
+                          onChanged: (kind) => setState(() => _kind = kind),
+                        ),
+                        if (!widget.search)
+                          DropdownButton<String?>(
+                            value: course,
+                            isExpanded: true,
+                            items: [
+                              const DropdownMenuItem(
+                                value: null,
+                                child: UiText('全部课程'),
+                              ),
+                              for (final entry in data.courses.entries)
+                                DropdownMenuItem(
+                                  value: entry.key,
+                                  child: Text(
+                                    entry.value,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ),
+                            ],
+                            onChanged: (value) =>
+                                setState(() => _course = value),
+                          ),
+                        if (data.failed.isNotEmpty)
+                          TextButton(
+                            onPressed: _refresh,
+                            child: UiText.template("未能读取{0} · 重试", [
+                              data.failed.map((kind) => kind.label).join('、'),
+                            ]),
+                          ),
+                        if (results.isEmpty)
+                          UiText(
+                            data.failed.isEmpty ? '没有符合条件的记录' : '已读取的数据中没有匹配记录',
+                          ),
+                        for (final row in results.where(
+                          (row) => widget.search || row.kind != _Kind.exam,
+                        ))
+                          _tile(row, data),
+                        if (!widget.search &&
+                            results.any((row) => row.kind == _Kind.exam)) ...[
+                          const UiText('即将到来的考试'),
+                          for (final row in results.where(
+                            (row) => row.kind == _Kind.exam,
+                          ))
+                            _tile(row, data),
+                        ],
+                      ],
+                    );
+                  },
+                )
+              else
+                const Padding(
+                  padding: EdgeInsets.only(top: 16),
+                  child: UiText('输入名称、备注或分类开始搜索。'),
+                ),
+            ],
+          ),
+        ),
+      );
+    },
   );
 
   Widget _tile(_Entry row, _Results data) {
@@ -577,7 +590,7 @@ class _LocalRecordsPageState extends State<LocalRecordsPage>
       child: ListTile(
         key: ValueKey((row.kind, row.id)),
         title: Text(row.title),
-        subtitle: Text(
+        subtitle: UiText(
           [
             row.kind.label,
             if (record is Task) '${record.priority.label}优先级',

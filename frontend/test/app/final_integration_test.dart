@@ -230,7 +230,7 @@ void main() {
       await (await AppData.tasks()).insert(
         Task(id: 'new', title: '返回刷新', estimatedMinutes: 10),
       );
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
       expect(find.text('已完成 0 / 1'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());

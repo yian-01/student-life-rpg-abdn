@@ -1,3 +1,4 @@
+import 'l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 import 'app_data.dart';
 import 'data/campus_data.dart';
@@ -25,18 +26,18 @@ class _CampusDataHostState extends State<CampusDataHost> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('重新读取 / 从备份恢复'),
-        content: const Text(
+        title: const UiText('重新读取 / 从备份恢复'),
+        content: const UiText(
           '将重新读取学业、事件和账本数据。主文件损坏时恢复上一有效备份，损坏原件会保留。最近一次修改可能不在备份中，请恢复后核对数据。',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('取消'),
+            child: const UiText('取消'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('恢复'),
+            child: const UiText('恢复'),
           ),
         ],
       ),
@@ -57,40 +58,45 @@ class _CampusDataHostState extends State<CampusDataHost> {
   }
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<CampusData>(
-    future: _future,
-    builder: (context, snapshot) {
-      if (snapshot.hasData && !snapshot.hasError) {
-        return widget.builder(context, snapshot.data!);
-      }
-      return Scaffold(
-        appBar: AppBar(title: Text(widget.title)),
-        body: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: snapshot.hasError
-                ? Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        _error ?? '无法读取本地数据。请重试或从有效备份恢复。',
-                        textAlign: TextAlign.center,
-                      ),
-                      TextButton(
-                        onPressed: _recovering
-                            ? null
-                            : () => setState(() => _future = _open()),
-                        child: const Text('重试'),
-                      ),
-                      TextButton(
-                        onPressed: _recovering ? null : _recover,
-                        child: const Text('从备份恢复'),
-                      ),
-                    ],
-                  )
-                : const CircularProgressIndicator(),
-          ),
-        ),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return FutureBuilder<CampusData>(
+        future: _future,
+        builder: (context, snapshot) {
+          if (snapshot.hasData && !snapshot.hasError) {
+            return widget.builder(context, snapshot.data!);
+          }
+          return Scaffold(
+            appBar: AppBar(title: Text(widget.title)),
+            body: Center(
+              child: Padding(
+                padding: const EdgeInsets.all(20),
+                child: snapshot.hasError
+                    ? Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            _error ?? '无法读取本地数据。请重试或从有效备份恢复。',
+                            textAlign: TextAlign.center,
+                          ),
+                          TextButton(
+                            onPressed: _recovering
+                                ? null
+                                : () => setState(() => _future = _open()),
+                            child: const UiText('重试'),
+                          ),
+                          TextButton(
+                            onPressed: _recovering ? null : _recover,
+                            child: const UiText('从备份恢复'),
+                          ),
+                        ],
+                      )
+                    : const CircularProgressIndicator(),
+              ),
+            ),
+          );
+        },
       );
     },
   );

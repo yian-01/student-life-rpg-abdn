@@ -1,3 +1,4 @@
+import 'l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 import '../features/schedule/models/task.dart';
 import '../features/schedule/presentation/focus_timer_page.dart';
@@ -143,7 +144,7 @@ abstract final class AppRoutes {
                         child: FilledButton.tonalIcon(
                           onPressed: () => Navigator.of(context).pop(),
                           icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                          label: const Text('返回'),
+                          label: const UiText('返回'),
                         ),
                       ),
                     ),
@@ -163,17 +164,22 @@ class _GardenBusinessViewport extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, box) => Padding(
-      padding: box.maxWidth < 1000
-          ? EdgeInsets.fromLTRB(12, box.maxHeight < 500 ? 0 : 64, 12, 12)
-          : EdgeInsets.fromLTRB(
-              box.maxWidth >= 1300 ? 168 : 125,
-              78,
-              box.maxWidth >= 1300 ? 270 : 205,
-              36,
-            ),
-      child: child,
-    ),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return LayoutBuilder(
+        builder: (context, box) => Padding(
+          padding: box.maxWidth < 1000
+              ? EdgeInsets.fromLTRB(12, box.maxHeight < 500 ? 0 : 64, 12, 12)
+              : EdgeInsets.fromLTRB(
+                  box.maxWidth >= 1300 ? 168 : 125,
+                  78,
+                  box.maxWidth >= 1300 ? 270 : 205,
+                  36,
+                ),
+          child: child,
+        ),
+      );
+    },
   );
 }

@@ -1,3 +1,4 @@
+import '../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 
 /// Reusable save boundary: retain fields after failure; prevent double submits.
@@ -41,40 +42,47 @@ class _RecordEditorDialogState extends State<RecordEditorDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: !_saving,
-    child: AlertDialog(
-      scrollable: true,
-      title: Text(widget.title),
-      content: SizedBox(
-        width: 360,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            AbsorbPointer(absorbing: _saving, child: widget.child),
-            if (_error != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Text(
-                  _error!,
-                  style: TextStyle(color: Theme.of(context).colorScheme.error),
-                ),
-              ),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return PopScope(
+        canPop: !_saving,
+        child: AlertDialog(
+          scrollable: true,
+          title: Text(widget.title),
+          content: SizedBox(
+            width: 360,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AbsorbPointer(absorbing: _saving, child: widget.child),
+                if (_error != null)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: Text(
+                      _error!,
+                      style: TextStyle(
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: _saving ? null : () => Navigator.pop(context),
+              child: const UiText('取消'),
+            ),
+            FilledButton(
+              onPressed: _saving ? null : _save,
+              child: UiText(_saving ? '保存中…' : '保存'),
+            ),
           ],
         ),
-      ),
-      actions: [
-        TextButton(
-          onPressed: _saving ? null : () => Navigator.pop(context),
-          child: const Text('取消'),
-        ),
-        FilledButton(
-          onPressed: _saving ? null : _save,
-          child: Text(_saving ? '保存中…' : '保存'),
-        ),
-      ],
-    ),
+      );
+    },
   );
 }
 
@@ -86,18 +94,18 @@ Future<bool> confirmRemoval(
     await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('确认删除？'),
-        content: Text(
+        title: const UiText('确认删除？'),
+        content: UiText(
           undoable ? '删除“$name”后可在本次会话内短时撤销。' : '删除“$name”后无法撤销。有关联记录时不能删除。',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('取消'),
+            child: const UiText('取消'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('删除'),
+            child: const UiText('删除'),
           ),
         ],
       ),

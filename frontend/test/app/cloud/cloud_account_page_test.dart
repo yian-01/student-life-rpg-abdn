@@ -116,7 +116,10 @@ void main() {
     );
     expect(find.text('登录'), findsOneWidget);
     expect(find.text(origin), findsOneWidget);
-    await tester.pageBack();
+    final locale = MaterialLocalizations.of(
+      tester.element(find.byType(CloudPage)),
+    );
+    await tester.tap(find.byTooltip(locale.backButtonTooltip));
     await tester.pumpAndSettle();
     expect(find.byType(CloudPage), findsNothing);
     expect(cloud.session, isNull);

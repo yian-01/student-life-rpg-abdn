@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -63,60 +64,69 @@ class _WeeklyFinancePageState extends State<WeeklyFinancePage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('每周收支')),
-    body: Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 900),
-        child: ListView(
-          padding: const EdgeInsets.all(16),
-          children: [
-            Wrap(
-              crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 4,
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return Scaffold(
+        appBar: AppBar(title: const UiText('每周收支')),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 900),
+            child: ListView(
+              padding: const EdgeInsets.all(16),
               children: [
-                IconButton(
-                  tooltip: '上一周收支',
-                  onPressed: () =>
-                      _load(financeDayOffset(_start, -7), resetSelection: true),
-                  icon: const Icon(Icons.chevron_left),
+                Wrap(
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 4,
+                  children: [
+                    IconButton(
+                      tooltip: AppLanguage.text('上一周收支'),
+                      onPressed: () => _load(
+                        financeDayOffset(_start, -7),
+                        resetSelection: true,
+                      ),
+                      icon: const Icon(Icons.chevron_left),
+                    ),
+                    Text(
+                      '${_date(_start)} — ${_date(financeDayOffset(_start, 6))}',
+                    ),
+                    IconButton(
+                      tooltip: AppLanguage.text('下一周收支'),
+                      onPressed: () => _load(
+                        financeDayOffset(_start, 7),
+                        resetSelection: true,
+                      ),
+                      icon: const Icon(Icons.chevron_right),
+                    ),
+                    TextButton(
+                      onPressed: () =>
+                          _load(widget.controller.now, resetSelection: true),
+                      child: const UiText('本周'),
+                    ),
+                  ],
                 ),
-                Text(
-                  '${_date(_start)} — ${_date(financeDayOffset(_start, 6))}',
-                ),
-                IconButton(
-                  tooltip: '下一周收支',
-                  onPressed: () =>
-                      _load(financeDayOffset(_start, 7), resetSelection: true),
-                  icon: const Icon(Icons.chevron_right),
-                ),
-                TextButton(
-                  onPressed: () =>
-                      _load(widget.controller.now, resetSelection: true),
-                  child: const Text('本周'),
+                FutureBuilder<_WeekReport>(
+                  future: _future,
+                  builder: (context, snapshot) {
+                    if (snapshot.connectionState != ConnectionState.done) {
+                      return const LinearProgressIndicator();
+                    }
+                    final report = snapshot.data;
+                    if (report == null) {
+                      return TextButton(
+                        onPressed: () => _load(_start),
+                        child: const UiText('收支读取失败，点击重试'),
+                      );
+                    }
+                    return _report(context, report);
+                  },
                 ),
               ],
             ),
-            FutureBuilder<_WeekReport>(
-              future: _future,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState != ConnectionState.done) {
-                  return const LinearProgressIndicator();
-                }
-                final report = snapshot.data;
-                if (report == null) {
-                  return TextButton(
-                    onPressed: () => _load(_start),
-                    child: const Text('收支读取失败，点击重试'),
-                  );
-                }
-                return _report(context, report);
-              },
-            ),
-          ],
+          ),
         ),
-      ),
-    ),
+      );
+    },
   );
 
   Widget _report(BuildContext context, _WeekReport report) {
@@ -143,17 +153,20 @@ class _WeeklyFinancePageState extends State<WeeklyFinancePage> {
           ],
         ),
         const SizedBox(height: 6),
-        Text('上周整周支出 ${_yuan(week.previousExpense)} · $compare'),
+        UiText.template("上周整周支出 {0} · {1}", [
+          _yuan(week.previousExpense),
+          compare,
+        ]),
         const SizedBox(height: 16),
         Wrap(
           spacing: 12,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
-            Text('每日趋势', style: theme.textTheme.titleLarge),
-            Text('● 支出', style: TextStyle(color: expenses)),
+            UiText('每日趋势', style: theme.textTheme.titleLarge),
+            UiText('● 支出', style: TextStyle(color: expenses)),
             FilterChip(
               selected: _showIncome,
-              label: Text('收入', style: TextStyle(color: income)),
+              label: UiText('收入', style: TextStyle(color: income)),
               onSelected: (value) => setState(() => _showIncome = value),
             ),
           ],
@@ -166,19 +179,22 @@ class _WeeklyFinancePageState extends State<WeeklyFinancePage> {
           income: income,
           onSelect: (value) => setState(() => _selected = value),
         ),
-        if (week.days.every((day) => day.count == 0)) const Text('本周暂无账目'),
+        if (week.days.every((day) => day.count == 0)) const UiText('本周暂无账目'),
         ListTile(
           contentPadding: EdgeInsets.zero,
-          title: Text('${_date(day.date)} · ${day.count} 笔'),
-          subtitle: Text('支出 ${_yuan(day.expense)} · 收入 ${_yuan(day.income)}'),
+          title: UiText.template("{0} · {1} 笔", [_date(day.date), day.count]),
+          subtitle: UiText.template("支出 {0} · 收入 {1}", [
+            _yuan(day.expense),
+            _yuan(day.income),
+          ]),
           trailing: TextButton(
             onPressed: () => _openDetails(day.date, day.date),
-            child: const Text('看明细'),
+            child: const UiText('看明细'),
           ),
         ),
         const Divider(),
-        Text('支出分类排行', style: theme.textTheme.titleLarge),
-        if (week.categories.isEmpty) const Text('本周暂无支出'),
+        UiText('支出分类排行', style: theme.textTheme.titleLarge),
+        if (week.categories.isEmpty) const UiText('本周暂无支出'),
         for (final category in week.categories)
           ListTile(
             contentPadding: EdgeInsets.zero,
@@ -188,8 +204,9 @@ class _WeeklyFinancePageState extends State<WeeklyFinancePage> {
               padding: const EdgeInsets.only(top: 5),
               child: LinearProgressIndicator(
                 value: category.amount / week.expense,
-                semanticsLabel:
-                    '占本周支出 ${(category.amount / week.expense * 100).toStringAsFixed(1)}%',
+                semanticsLabel: AppLanguage.text(
+                  '占本周支出 ${(category.amount / week.expense * 100).toStringAsFixed(1)}%',
+                ),
               ),
             ),
             onTap: () => _openDetails(
@@ -207,7 +224,7 @@ class _WeeklyFinancePageState extends State<WeeklyFinancePage> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label),
+        UiText(label),
         Text(value, style: Theme.of(context).textTheme.titleLarge),
       ],
     ),
@@ -236,6 +253,7 @@ class _WeekChart extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final theme = Theme.of(context);
     final maximum = days.fold(
       1,
@@ -308,7 +326,13 @@ class _WeekChart extends StatelessWidget {
                         minimumSize: const Size(0, 44),
                       ),
                       onPressed: () => onSelect(i),
-                      child: Text('一二三四五六日'[i]),
+                      child: UiText(
+                        AppLanguage.weekday(
+                          i + 1,
+                          AppLanguage.of(context),
+                          short: true,
+                        ),
+                      ),
                     ),
                   ),
                 ),

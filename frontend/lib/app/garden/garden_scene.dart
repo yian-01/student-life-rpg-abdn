@@ -1,3 +1,4 @@
+import '../l10n/ui_text.dart';
 import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
@@ -327,6 +328,7 @@ class _GardenSceneState extends State<GardenScene>
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     if (_error != null) {
       return Center(
         child: TextButton(
@@ -335,7 +337,7 @@ class _GardenSceneState extends State<GardenScene>
             setState(() => _error = null);
             _load();
           },
-          child: const Text('植物素材读取失败，点击重试'),
+          child: const UiText('植物素材读取失败，点击重试'),
         ),
       );
     }

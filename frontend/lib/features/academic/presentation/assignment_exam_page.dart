@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 import '../../../app/data/campus_data.dart';
 import '../../../shared/models/time_range.dart';
@@ -176,60 +177,69 @@ class _AssignmentExamPageState extends State<AssignmentExamPage> {
   }
 
   @override
-  Widget build(BuildContext context) => DefaultTabController(
-    length: 2,
-    child: Scaffold(
-      appBar: AppBar(title: Text('作业与考试 · ${widget.course.name}')),
-      body: Column(
-        children: [
-          const TabBar(
-            tabs: [
-              Tab(text: '作业'),
-              Tab(text: '考试'),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return DefaultTabController(
+        length: 2,
+        child: Scaffold(
+          appBar: AppBar(
+            title: UiText.template("作业与考试 · {0}", [widget.course.name]),
+          ),
+          body: Column(
+            children: [
+              const TabBar(
+                tabs: [
+                  Tab(text: '作业'),
+                  Tab(text: '考试'),
+                ],
+              ),
+              if (_error != null)
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Text(
+                    _error!,
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
+                    ),
+                  ),
+                ),
+              Expanded(
+                child: _busy
+                    ? const Center(child: CircularProgressIndicator())
+                    : TabBarView(
+                        children: [
+                          _AssignmentList(
+                            rows: _assignments
+                                .where(
+                                  (row) =>
+                                      _statusFilter == null ||
+                                      row.status == _statusFilter,
+                                )
+                                .toList(),
+                            filter: _statusFilter,
+                            onFilter: (status) =>
+                                setState(() => _statusFilter = status),
+                            onCreate: () => _editAssignment(),
+                            onEdit: (row) => _editAssignment(assignment: row),
+                            onDelete: _removeAssignment,
+                            onOpen: _openAssignmentDetail,
+                          ),
+                          _ExamList(
+                            rows: _exams,
+                            onCreate: () => _editExam(),
+                            onEdit: (row) => _editExam(exam: row),
+                            onDelete: _removeExam,
+                            onOpen: _openExamDetail,
+                          ),
+                        ],
+                      ),
+              ),
             ],
           ),
-          if (_error != null)
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Text(
-                _error!,
-                style: TextStyle(color: Theme.of(context).colorScheme.error),
-              ),
-            ),
-          Expanded(
-            child: _busy
-                ? const Center(child: CircularProgressIndicator())
-                : TabBarView(
-                    children: [
-                      _AssignmentList(
-                        rows: _assignments
-                            .where(
-                              (row) =>
-                                  _statusFilter == null ||
-                                  row.status == _statusFilter,
-                            )
-                            .toList(),
-                        filter: _statusFilter,
-                        onFilter: (status) =>
-                            setState(() => _statusFilter = status),
-                        onCreate: () => _editAssignment(),
-                        onEdit: (row) => _editAssignment(assignment: row),
-                        onDelete: _removeAssignment,
-                        onOpen: _openAssignmentDetail,
-                      ),
-                      _ExamList(
-                        rows: _exams,
-                        onCreate: () => _editExam(),
-                        onEdit: (row) => _editExam(exam: row),
-                        onDelete: _removeExam,
-                        onOpen: _openExamDetail,
-                      ),
-                    ],
-                  ),
-          ),
-        ],
-      ),
-    ),
+        ),
+      );
+    },
   );
 }
 
@@ -252,62 +262,74 @@ class _AssignmentList extends StatelessWidget {
   final ValueChanged<Assignment> onOpen;
 
   @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(12),
-    children: [
-      FilledButton.icon(
-        key: const Key('new-assignment'),
-        onPressed: onCreate,
-        icon: const Icon(Icons.add),
-        label: const Text('新建作业'),
-      ),
-      const SizedBox(height: 12),
-      DropdownButton<AssignmentStatus?>(
-        value: filter,
-        isExpanded: true,
-        items: [
-          const DropdownMenuItem(value: null, child: Text('全部状态')),
-          for (final status in AssignmentStatus.values)
-            DropdownMenuItem(value: status, child: Text(status.label)),
-        ],
-        onChanged: onFilter,
-      ),
-      if (rows.isEmpty)
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 24),
-          child: Text('暂无作业。作业以截止事项呈现，不生成额外持续时间。'),
-        ),
-      for (final row in rows)
-        Card(
-          child: ListTile(
-            key: Key('assignment-tile-${row.id}'),
-            onTap: () => onOpen(row),
-            title: Text(
-              row.title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-            ),
-            subtitle: Text(
-              '${row.status.label} · 截止 ${formatLocalDateTime(row.dueAt)}'
-              '${row.description == null || row.description!.isEmpty ? '' : '\n${row.description}'}',
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-            ),
-            isThreeLine: row.description != null && row.description!.isNotEmpty,
-            trailing: PopupMenuButton<String>(
-              key: Key('assignment-actions-${row.id}'),
-              onSelected: (value) {
-                if (value == 'edit') onEdit(row);
-                if (value == 'delete') onDelete(row);
-              },
-              itemBuilder: (_) => const [
-                PopupMenuItem(value: 'edit', child: Text('编辑')),
-                PopupMenuItem(value: 'delete', child: Text('删除')),
-              ],
-            ),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return ListView(
+        padding: const EdgeInsets.all(12),
+        children: [
+          FilledButton.icon(
+            key: const Key('new-assignment'),
+            onPressed: onCreate,
+            icon: const Icon(Icons.add),
+            label: const UiText('新建作业'),
           ),
-        ),
-    ],
+          const SizedBox(height: 12),
+          DropdownButton<AssignmentStatus?>(
+            value: filter,
+            isExpanded: true,
+            items: [
+              const DropdownMenuItem(value: null, child: UiText('全部状态')),
+              for (final status in AssignmentStatus.values)
+                DropdownMenuItem(value: status, child: UiText(status.label)),
+            ],
+            onChanged: onFilter,
+          ),
+          if (rows.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: UiText('暂无作业。作业以截止事项呈现，不生成额外持续时间。'),
+            ),
+          for (final row in rows)
+            Card(
+              child: ListTile(
+                key: Key('assignment-tile-${row.id}'),
+                onTap: () => onOpen(row),
+                title: Text(
+                  row.title,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                subtitle: UiText.template(
+                  "{0} · 截止 {1}{2}",
+                  [
+                    row.status.label,
+                    formatLocalDateTime(row.dueAt),
+                    row.description == null || row.description!.isEmpty
+                        ? ''
+                        : '\n${row.description}',
+                  ],
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                isThreeLine:
+                    row.description != null && row.description!.isNotEmpty,
+                trailing: PopupMenuButton<String>(
+                  key: Key('assignment-actions-${row.id}'),
+                  onSelected: (value) {
+                    if (value == 'edit') onEdit(row);
+                    if (value == 'delete') onDelete(row);
+                  },
+                  itemBuilder: (_) => const [
+                    PopupMenuItem(value: 'edit', child: UiText('编辑')),
+                    PopupMenuItem(value: 'delete', child: UiText('删除')),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      );
+    },
   );
 }
 
@@ -326,68 +348,74 @@ class _ExamList extends StatelessWidget {
   final ValueChanged<Exam> onOpen;
 
   @override
-  Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(12),
-    children: [
-      FilledButton.icon(
-        key: const Key('new-exam'),
-        onPressed: onCreate,
-        icon: const Icon(Icons.add),
-        label: const Text('新建考试'),
-      ),
-      const SizedBox(height: 12),
-      if (rows.isEmpty)
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 24),
-          child: Text('暂无考试。考试按起止时间进入日程。'),
-        ),
-      for (final row in rows)
-        Card(
-          child: ListTile(
-            key: Key('exam-tile-${row.id}'),
-            onTap: () => onOpen(row),
-            title: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    row.title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-                if (isCrossDay(row.range.start, row.range.end))
-                  const Padding(
-                    padding: EdgeInsets.only(left: 6),
-                    child: Chip(
-                      label: Text('跨日', style: TextStyle(fontSize: 11)),
-                      visualDensity: VisualDensity.compact,
-                      materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                    ),
-                  ),
-              ],
-            ),
-            subtitle: Text(
-              '${formatLocalDateTime(row.range.start)} – '
-              '${formatLocalDateTime(row.range.end)}'
-              '${row.location == null || row.location!.isEmpty ? '' : '\n地点：${row.location}'}',
-              maxLines: 3,
-              overflow: TextOverflow.ellipsis,
-            ),
-            isThreeLine: row.location != null && row.location!.isNotEmpty,
-            trailing: PopupMenuButton<String>(
-              key: Key('exam-actions-${row.id}'),
-              onSelected: (value) {
-                if (value == 'edit') onEdit(row);
-                if (value == 'delete') onDelete(row);
-              },
-              itemBuilder: (_) => const [
-                PopupMenuItem(value: 'edit', child: Text('编辑')),
-                PopupMenuItem(value: 'delete', child: Text('删除')),
-              ],
-            ),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return ListView(
+        padding: const EdgeInsets.all(12),
+        children: [
+          FilledButton.icon(
+            key: const Key('new-exam'),
+            onPressed: onCreate,
+            icon: const Icon(Icons.add),
+            label: const UiText('新建考试'),
           ),
-        ),
-    ],
+          const SizedBox(height: 12),
+          if (rows.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: UiText('暂无考试。考试按起止时间进入日程。'),
+            ),
+          for (final row in rows)
+            Card(
+              child: ListTile(
+                key: Key('exam-tile-${row.id}'),
+                onTap: () => onOpen(row),
+                title: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        row.title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    if (isCrossDay(row.range.start, row.range.end))
+                      const Padding(
+                        padding: EdgeInsets.only(left: 6),
+                        child: Chip(
+                          label: UiText('跨日', style: TextStyle(fontSize: 11)),
+                          visualDensity: VisualDensity.compact,
+                          materialTapTargetSize:
+                              MaterialTapTargetSize.shrinkWrap,
+                        ),
+                      ),
+                  ],
+                ),
+                subtitle: Text(
+                  '${formatLocalDateTime(row.range.start)} – '
+                  '${formatLocalDateTime(row.range.end)}'
+                  '${row.location == null || row.location!.isEmpty ? '' : AppLanguage.text('\n地点：{0}', args: [row.location])}',
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                isThreeLine: row.location != null && row.location!.isNotEmpty,
+                trailing: PopupMenuButton<String>(
+                  key: Key('exam-actions-${row.id}'),
+                  onSelected: (value) {
+                    if (value == 'edit') onEdit(row);
+                    if (value == 'delete') onDelete(row);
+                  },
+                  itemBuilder: (_) => const [
+                    PopupMenuItem(value: 'edit', child: UiText('编辑')),
+                    PopupMenuItem(value: 'delete', child: UiText('删除')),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      );
+    },
   );
 }
 
@@ -469,63 +497,71 @@ class _AssignmentEditorState extends State<AssignmentEditor> {
   }
 
   @override
-  Widget build(BuildContext context) => RecordEditorDialog(
-    title: widget.assignment == null ? '新建作业' : '编辑作业',
-    onSave: _save,
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        if (widget.courseOptions.isNotEmpty)
-          DropdownButtonFormField<String>(
-            key: const Key('assignment-course'),
-            initialValue: _courseId,
-            isExpanded: true,
-            decoration: const InputDecoration(labelText: '所属课程'),
-            items: [
-              for (final option in widget.courseOptions.entries)
-                DropdownMenuItem(
-                  value: option.key,
-                  child: Text(option.value, overflow: TextOverflow.ellipsis),
-                ),
-            ],
-            onChanged: (value) => setState(() => _courseId = value),
-          ),
-        TextField(
-          key: const Key('assignment-title'),
-          controller: _title,
-          decoration: const InputDecoration(labelText: '作业标题'),
-        ),
-        const SizedBox(height: 8),
-        CivilDateTimeField(
-          key: const Key('assignment-due'),
-          label: '截止时间',
-          value: _dueAt,
-          enabled: true,
-          onChanged: (value) => setState(() => _dueAt = value),
-        ),
-        DropdownButtonFormField<AssignmentStatus>(
-          initialValue: _status,
-          decoration: const InputDecoration(labelText: '提交状态'),
-          items: [
-            for (final status in AssignmentStatus.values)
-              DropdownMenuItem(value: status, child: Text(status.label)),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return RecordEditorDialog(
+        title: widget.assignment == null ? '新建作业' : '编辑作业',
+        onSave: _save,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (widget.courseOptions.isNotEmpty)
+              DropdownButtonFormField<String>(
+                key: const Key('assignment-course'),
+                initialValue: _courseId,
+                isExpanded: true,
+                decoration: const InputDecoration(label: UiText('所属课程')),
+                items: [
+                  for (final option in widget.courseOptions.entries)
+                    DropdownMenuItem(
+                      value: option.key,
+                      child: UiText(
+                        option.value,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                ],
+                onChanged: (value) => setState(() => _courseId = value),
+              ),
+            TextField(
+              key: const Key('assignment-title'),
+              controller: _title,
+              decoration: const InputDecoration(label: UiText('作业标题')),
+            ),
+            const SizedBox(height: 8),
+            CivilDateTimeField(
+              key: const Key('assignment-due'),
+              label: '截止时间',
+              value: _dueAt,
+              enabled: true,
+              onChanged: (value) => setState(() => _dueAt = value),
+            ),
+            DropdownButtonFormField<AssignmentStatus>(
+              initialValue: _status,
+              decoration: const InputDecoration(label: UiText('提交状态')),
+              items: [
+                for (final status in AssignmentStatus.values)
+                  DropdownMenuItem(value: status, child: UiText(status.label)),
+              ],
+              onChanged: (value) {
+                if (value != null) setState(() => _status = value);
+              },
+            ),
+            TextField(
+              key: const Key('assignment-description'),
+              controller: _description,
+              maxLines: 3,
+              decoration: const InputDecoration(
+                label: UiText('描述（可留空）'),
+                alignLabelWithHint: true,
+              ),
+            ),
           ],
-          onChanged: (value) {
-            if (value != null) setState(() => _status = value);
-          },
         ),
-        TextField(
-          key: const Key('assignment-description'),
-          controller: _description,
-          maxLines: 3,
-          decoration: const InputDecoration(
-            labelText: '描述（可留空）',
-            alignLabelWithHint: true,
-          ),
-        ),
-      ],
-    ),
+      );
+    },
   );
 }
 
@@ -589,40 +625,45 @@ class _ExamEditorState extends State<ExamEditor> {
   }
 
   @override
-  Widget build(BuildContext context) => RecordEditorDialog(
-    title: widget.exam == null ? '新建考试' : '编辑考试',
-    onSave: _save,
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        TextField(
-          key: const Key('exam-title'),
-          controller: _title,
-          decoration: const InputDecoration(labelText: '考试名称'),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return RecordEditorDialog(
+        title: widget.exam == null ? '新建考试' : '编辑考试',
+        onSave: _save,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            TextField(
+              key: const Key('exam-title'),
+              controller: _title,
+              decoration: const InputDecoration(label: UiText('考试名称')),
+            ),
+            const SizedBox(height: 8),
+            CivilDateTimeField(
+              key: const Key('exam-start'),
+              label: '开始时间',
+              value: _start,
+              enabled: true,
+              onChanged: (value) => setState(() => _start = value),
+            ),
+            CivilDateTimeField(
+              key: const Key('exam-end'),
+              label: '结束时间',
+              value: _end,
+              enabled: true,
+              onChanged: (value) => setState(() => _end = value),
+            ),
+            TextField(
+              key: const Key('exam-location'),
+              controller: _location,
+              decoration: const InputDecoration(label: UiText('地点（可留空）')),
+            ),
+          ],
         ),
-        const SizedBox(height: 8),
-        CivilDateTimeField(
-          key: const Key('exam-start'),
-          label: '开始时间',
-          value: _start,
-          enabled: true,
-          onChanged: (value) => setState(() => _start = value),
-        ),
-        CivilDateTimeField(
-          key: const Key('exam-end'),
-          label: '结束时间',
-          value: _end,
-          enabled: true,
-          onChanged: (value) => setState(() => _end = value),
-        ),
-        TextField(
-          key: const Key('exam-location'),
-          controller: _location,
-          decoration: const InputDecoration(labelText: '地点（可留空）'),
-        ),
-      ],
-    ),
+      );
+    },
   );
 }
 
@@ -671,40 +712,45 @@ class _RecordDetail extends StatelessWidget {
   final List<(String, String)> rows;
 
   @override
-  Widget build(BuildContext context) => AlertDialog(
-    scrollable: true,
-    title: Text(title, maxLines: 3, overflow: TextOverflow.ellipsis),
-    content: SizedBox(
-      width: 360,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          for (final row in rows)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(
-                    width: 72,
-                    child: Text(
-                      row.$1,
-                      style: Theme.of(context).textTheme.bodySmall,
-                    ),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return AlertDialog(
+        scrollable: true,
+        title: Text(title, maxLines: 3, overflow: TextOverflow.ellipsis),
+        content: SizedBox(
+          width: 360,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final row in rows)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 8),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      SizedBox(
+                        width: 72,
+                        child: UiText(
+                          row.$1,
+                          style: Theme.of(context).textTheme.bodySmall,
+                        ),
+                      ),
+                      Expanded(child: Text(row.$2)),
+                    ],
                   ),
-                  Expanded(child: Text(row.$2)),
-                ],
-              ),
-            ),
+                ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const UiText('关闭'),
+          ),
         ],
-      ),
-    ),
-    actions: [
-      TextButton(
-        onPressed: () => Navigator.pop(context),
-        child: const Text('关闭'),
-      ),
-    ],
+      );
+    },
   );
 }

@@ -1,3 +1,4 @@
+import '../l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 
 import '../../shared/storage/json_document_store.dart';
@@ -64,6 +65,7 @@ class _GardenNavigationHintState extends State<GardenNavigationHint> {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     if (!_visible) return const SizedBox.shrink();
     final theme = Theme.of(context);
     return Material(
@@ -84,14 +86,14 @@ class _GardenNavigationHintState extends State<GardenNavigationHint> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Text('点击 KEYU 展开导航'),
-                    Text('也可左右滑动切换栏目', style: theme.textTheme.bodySmall),
+                    const UiText('点击 KEYU 展开导航'),
+                    UiText('也可左右滑动切换栏目', style: theme.textTheme.bodySmall),
                   ],
                 ),
               ),
             ),
             IconButton(
-              tooltip: '不再显示导航提示',
+              tooltip: AppLanguage.text('不再显示导航提示'),
               icon: const Icon(Icons.close, size: 16),
               onPressed: _dismiss,
             ),

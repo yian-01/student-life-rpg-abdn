@@ -1,3 +1,4 @@
+import 'app/l10n/app_language.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -29,6 +30,7 @@ Future<void> main() async {
     await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
     await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   }
+  await AppLanguage.instance.load();
   final cloud = CloudSyncController();
   await cloud.initialize();
   runApp(StudentLifeApp(cloud: cloud));

@@ -1,3 +1,4 @@
+import 'l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 
 import 'app_routes.dart';
@@ -36,11 +37,13 @@ class _CampusCommandsState extends State<_CampusCommands> {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final matches = _commands
         .where(
-          (command) => '${command.$2} ${command.$3}'.toLowerCase().contains(
-            _query.trim().toLowerCase(),
-          ),
+          (command) =>
+              '${command.$2} ${command.$3} ${AppLanguage.text(command.$2, language: AppLanguage.of(context))}'
+                  .toLowerCase()
+                  .contains(_query.trim().toLowerCase()),
         )
         .toList();
     return Dialog(
@@ -55,8 +58,8 @@ class _CampusCommandsState extends State<_CampusCommands> {
                 autofocus: true,
                 decoration: const InputDecoration(
                   prefixIcon: Icon(Icons.search_rounded),
-                  labelText: '搜索功能',
-                  hintText: '课表、记账、GPA…',
+                  label: UiText('搜索功能'),
+                  hint: UiText('课表、记账、GPA…'),
                 ),
                 onChanged: (value) => setState(() => _query = value),
                 onSubmitted: (_) {
@@ -71,7 +74,7 @@ class _CampusCommandsState extends State<_CampusCommands> {
               child: matches.isEmpty
                   ? const Padding(
                       padding: EdgeInsets.all(24),
-                      child: Text('没有匹配的功能，请换个关键词。'),
+                      child: UiText('没有匹配的功能，请换个关键词。'),
                     )
                   : ListView(
                       shrinkWrap: true,
@@ -80,7 +83,7 @@ class _CampusCommandsState extends State<_CampusCommands> {
                         for (final command in matches)
                           ListTile(
                             leading: Icon(command.$1),
-                            title: Text(command.$2),
+                            title: UiText(command.$2),
                             trailing: const Icon(
                               Icons.north_east_rounded,
                               size: 16,
@@ -95,14 +98,14 @@ class _CampusCommandsState extends State<_CampusCommands> {
               child: Row(
                 children: [
                   Expanded(
-                    child: Text(
+                    child: UiText(
                       '输入筛选 · 回车打开',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ),
                   TextButton(
                     onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('关闭'),
+                    child: const UiText('关闭'),
                   ),
                 ],
               ),

@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 import '../../timetable_capture/scnu_web_session.dart';
 import '../services/scnu_timetable_source.dart';
@@ -60,7 +61,7 @@ class _AcademicManagementPageState extends State<AcademicManagementPage> {
     if (isCourse && _semesters.isEmpty) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('请先新建学期')));
+      ).showSnackBar(const SnackBar(content: UiText('请先新建学期')));
       return;
     }
     final saved = await showDialog<bool>(
@@ -141,183 +142,212 @@ class _AcademicManagementPageState extends State<AcademicManagementPage> {
   }
 
   @override
-  Widget build(BuildContext context) => DefaultTabController(
-    length: 2,
-    child: Scaffold(
-      appBar: AppBar(
-        title: const Text('学期与课程'),
-        actions: [
-          IconButton(
-            tooltip: '刷新',
-            onPressed: _busy ? null : _load,
-            icon: const Icon(Icons.refresh),
-          ),
-          IconButton(
-            tooltip: '重新读取 / 从备份恢复',
-            onPressed: _busy
-                ? null
-                : () async {
-                    if (await recoverCampusData(context, widget.data) &&
-                        mounted) {
-                      await _load();
-                    }
-                  },
-            icon: const Icon(Icons.restore),
-          ),
-        ],
-        bottom: const TabBar(
-          tabs: [
-            Tab(text: '学期'),
-            Tab(text: '课程'),
-          ],
-        ),
-      ),
-      body: Column(
-        children: [
-          if (_busy) const LinearProgressIndicator(),
-          if (_error != null)
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                key: const Key('academic-error'),
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Icon(
-                    Icons.error_outline,
-                    size: 18,
-                    color: Theme.of(context).colorScheme.error,
-                  ),
-                  const SizedBox(width: 6),
-                  Expanded(
-                    child: Text(
-                      _error!,
-                      style: TextStyle(
-                        color: Theme.of(context).colorScheme.error,
-                      ),
-                    ),
-                  ),
-                ],
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return DefaultTabController(
+        length: 2,
+        child: Scaffold(
+          appBar: AppBar(
+            title: const UiText('学期与课程'),
+            actions: [
+              IconButton(
+                tooltip: AppLanguage.text('刷新'),
+                onPressed: _busy ? null : _load,
+                icon: const Icon(Icons.refresh),
               ),
-            ),
-          Expanded(
-            child: TabBarView(
-              children: [
-                ListView(
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    FilledButton.icon(
-                      key: const Key('new-semester'),
-                      onPressed: _busy ? null : () => _edit(),
-                      icon: const Icon(Icons.add),
-                      label: const Text('新建学期'),
-                    ),
-                    if (_semesters.isEmpty && !_busy)
-                      const Padding(
-                        padding: EdgeInsets.all(20),
-                        child: Text('先添加学期，再录入课程。'),
-                      ),
-                    for (final semester in _semesters)
-                      Card(
-                        child: ListTile(
-                          title: Text(semester.name),
-                          subtitle: Text(
-                            '${_date(semester.startDate)} — ${_date(semester.endDate)}\n第 1 周周一：${_date(semester.week1Monday)}',
-                          ),
-                          trailing: PopupMenuButton<String>(
-                            key: Key('semester-actions-${semester.id}'),
-                            enabled: !_busy,
-                            onSelected: (v) {
-                              if (v == 'edit') {
-                                _edit(semester: semester);
-                              } else {
-                                _remove(semester.id, semester.name, false);
-                              }
-                            },
-                            itemBuilder: (_) => const [
-                              PopupMenuItem(value: 'edit', child: Text('编辑')),
-                              PopupMenuItem(value: 'delete', child: Text('删除')),
-                            ],
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-                ListView(
-                  padding: const EdgeInsets.all(16),
-                  children: [
-                    FilledButton.icon(
-                      key: const Key('new-course'),
-                      onPressed: _busy ? null : () => _edit(isCourse: true),
-                      icon: const Icon(Icons.add),
-                      label: const Text('新建课程'),
-                    ),
-                    const SizedBox(height: 8),
-                    OutlinedButton.icon(
-                      key: const Key('import-timetable'),
-                      onPressed: _busy || _semesters.isEmpty
-                          ? null
-                          : _openTimetableImport,
-                      icon: const Icon(Icons.upload_file),
-                      label: const Text('从课表导入'),
-                    ),
-                    const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 12),
-                      child: Text(
-                        '课程按所属学期、周次和星期进入日程。绩点采用自定义 5.0 规则，不代表学校官方换算。',
-                      ),
-                    ),
-                    if (_courses.isEmpty && !_busy) const Text('暂无课程'),
-                    for (final course in _courses)
-                      Card(
-                        child: ListTile(
-                          title: Text(course.name),
-                          onTap: _busy
-                              ? null
-                              : () async {
-                                  await Navigator.of(context).push<void>(
-                                    MaterialPageRoute(
-                                      builder: (_) => CourseDetailPage(
-                                        data: widget.data,
-                                        id: course.id,
-                                      ),
-                                    ),
-                                  );
-                                  if (mounted) await _load();
-                                },
-                          subtitle: Text(
-                            '${_semesters.where((s) => s.id == course.semesterId).map((s) => s.name).firstOrNull ?? course.semesterId} · ${course.credits} 学分\n${course.slots.length} 个上课时段',
-                          ),
-                          trailing: PopupMenuButton<String>(
-                            key: Key('course-actions-${course.id}'),
-                            enabled: !_busy,
-                            onSelected: (v) {
-                              if (v == 'edit') {
-                                _edit(course: course, isCourse: true);
-                              } else if (v == 'records') {
-                                _openRecords(course);
-                              } else {
-                                _remove(course.id, course.name, true);
-                              }
-                            },
-                            itemBuilder: (_) => const [
-                              PopupMenuItem(value: 'edit', child: Text('编辑')),
-                              PopupMenuItem(
-                                value: 'records',
-                                child: Text('作业与考试'),
-                              ),
-                              PopupMenuItem(value: 'delete', child: Text('删除')),
-                            ],
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
+              IconButton(
+                tooltip: AppLanguage.text('重新读取 / 从备份恢复'),
+                onPressed: _busy
+                    ? null
+                    : () async {
+                        if (await recoverCampusData(context, widget.data) &&
+                            mounted) {
+                          await _load();
+                        }
+                      },
+                icon: const Icon(Icons.restore),
+              ),
+            ],
+            bottom: const TabBar(
+              tabs: [
+                Tab(text: '学期'),
+                Tab(text: '课程'),
               ],
             ),
           ),
-        ],
-      ),
-    ),
+          body: Column(
+            children: [
+              if (_busy) const LinearProgressIndicator(),
+              if (_error != null)
+                Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Row(
+                    key: const Key('academic-error'),
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.error_outline,
+                        size: 18,
+                        color: Theme.of(context).colorScheme.error,
+                      ),
+                      const SizedBox(width: 6),
+                      Expanded(
+                        child: Text(
+                          _error!,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              Expanded(
+                child: TabBarView(
+                  children: [
+                    ListView(
+                      padding: const EdgeInsets.all(16),
+                      children: [
+                        FilledButton.icon(
+                          key: const Key('new-semester'),
+                          onPressed: _busy ? null : () => _edit(),
+                          icon: const Icon(Icons.add),
+                          label: const UiText('新建学期'),
+                        ),
+                        if (_semesters.isEmpty && !_busy)
+                          const Padding(
+                            padding: EdgeInsets.all(20),
+                            child: UiText('先添加学期，再录入课程。'),
+                          ),
+                        for (final semester in _semesters)
+                          Card(
+                            child: ListTile(
+                              title: Text(semester.name),
+                              subtitle:
+                                  UiText.template("{0} — {1}\n第 1 周周一：{2}", [
+                                    _date(semester.startDate),
+                                    _date(semester.endDate),
+                                    _date(semester.week1Monday),
+                                  ]),
+                              trailing: PopupMenuButton<String>(
+                                key: Key('semester-actions-${semester.id}'),
+                                enabled: !_busy,
+                                onSelected: (v) {
+                                  if (v == 'edit') {
+                                    _edit(semester: semester);
+                                  } else {
+                                    _remove(semester.id, semester.name, false);
+                                  }
+                                },
+                                itemBuilder: (_) => const [
+                                  PopupMenuItem(
+                                    value: 'edit',
+                                    child: UiText('编辑'),
+                                  ),
+                                  PopupMenuItem(
+                                    value: 'delete',
+                                    child: UiText('删除'),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                    ListView(
+                      padding: const EdgeInsets.all(16),
+                      children: [
+                        FilledButton.icon(
+                          key: const Key('new-course'),
+                          onPressed: _busy ? null : () => _edit(isCourse: true),
+                          icon: const Icon(Icons.add),
+                          label: const UiText('新建课程'),
+                        ),
+                        const SizedBox(height: 8),
+                        OutlinedButton.icon(
+                          key: const Key('import-timetable'),
+                          onPressed: _busy || _semesters.isEmpty
+                              ? null
+                              : _openTimetableImport,
+                          icon: const Icon(Icons.upload_file),
+                          label: const UiText('从课表导入'),
+                        ),
+                        const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 12),
+                          child: UiText(
+                            '课程按所属学期、周次和星期进入日程。绩点采用自定义 5.0 规则，不代表学校官方换算。',
+                          ),
+                        ),
+                        if (_courses.isEmpty && !_busy) const UiText('暂无课程'),
+                        for (final course in _courses)
+                          Card(
+                            child: ListTile(
+                              title: Text(course.name),
+                              onTap: _busy
+                                  ? null
+                                  : () async {
+                                      await Navigator.of(context).push<void>(
+                                        MaterialPageRoute(
+                                          builder: (_) => CourseDetailPage(
+                                            data: widget.data,
+                                            id: course.id,
+                                          ),
+                                        ),
+                                      );
+                                      if (mounted) await _load();
+                                    },
+                              subtitle:
+                                  UiText.template("{0} · {1} 学分\n{2} 个上课时段", [
+                                    _semesters
+                                            .where(
+                                              (s) => s.id == course.semesterId,
+                                            )
+                                            .map((s) => s.name)
+                                            .firstOrNull ??
+                                        course.semesterId,
+                                    course.credits,
+                                    course.slots.length,
+                                  ]),
+                              trailing: PopupMenuButton<String>(
+                                key: Key('course-actions-${course.id}'),
+                                enabled: !_busy,
+                                onSelected: (v) {
+                                  if (v == 'edit') {
+                                    _edit(course: course, isCourse: true);
+                                  } else if (v == 'records') {
+                                    _openRecords(course);
+                                  } else {
+                                    _remove(course.id, course.name, true);
+                                  }
+                                },
+                                itemBuilder: (_) => const [
+                                  PopupMenuItem(
+                                    value: 'edit',
+                                    child: UiText('编辑'),
+                                  ),
+                                  PopupMenuItem(
+                                    value: 'records',
+                                    child: UiText('作业与考试'),
+                                  ),
+                                  PopupMenuItem(
+                                    value: 'delete',
+                                    child: UiText('删除'),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
   );
 }
 

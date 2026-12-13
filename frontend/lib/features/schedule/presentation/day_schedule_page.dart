@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import '../../../app/module_body.dart';
 import 'package:flutter/material.dart';
 import '../../../shared/presentation/undo_removal.dart';
@@ -194,16 +195,16 @@ class _DaySchedulePageState extends State<DaySchedulePage>
       final confirmed = await showDialog<bool>(
         context: context,
         builder: (context) => AlertDialog(
-          title: const Text('删除任务？'),
-          content: const Text('删除后可在本次会话内短时撤销。'),
+          title: const UiText('删除任务？'),
+          content: const UiText('删除后可在本次会话内短时撤销。'),
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('取消'),
+              child: const UiText('取消'),
             ),
             FilledButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('删除'),
+              child: const UiText('删除'),
             ),
           ],
         ),
@@ -277,11 +278,10 @@ class _DaySchedulePageState extends State<DaySchedulePage>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              '时间冲突 · ${pairs.length} 对冲突',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const Text('可以保留安排，也可编辑任务调整时间。'),
+            UiText.template("时间冲突 · {0} 对冲突", [
+              pairs.length,
+            ], style: Theme.of(context).textTheme.titleMedium),
+            const UiText('可以保留安排，也可编辑任务调整时间。'),
             for (final pair in pairs)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
@@ -303,19 +303,20 @@ class _DaySchedulePageState extends State<DaySchedulePage>
     }
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(message)));
+    ).showSnackBar(SnackBar(content: UiText(message)));
   }
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final schedule = widget.controller.schedule;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('日程手账'),
+        title: const UiText('日程手账'),
         actions: [
           IconButton(
             key: const Key('refresh-schedule'),
-            tooltip: '刷新日程',
+            tooltip: AppLanguage.text('刷新日程'),
             onPressed: widget.controller.isLoading
                 ? null
                 : widget.controller.retry,
@@ -324,7 +325,7 @@ class _DaySchedulePageState extends State<DaySchedulePage>
           if (widget.onManageAcademic != null)
             IconButton(
               key: const Key('manage-academic'),
-              tooltip: '管理课程、作业与考试',
+              tooltip: AppLanguage.text('管理课程、作业与考试'),
               icon: const Icon(Icons.school),
               onPressed: _opening
                   ? null
@@ -333,14 +334,14 @@ class _DaySchedulePageState extends State<DaySchedulePage>
           if (widget.onManageEvents != null)
             IconButton(
               key: const Key('manage-events'),
-              tooltip: '管理事件',
+              tooltip: AppLanguage.text('管理事件'),
               icon: const Icon(Icons.event_note),
               onPressed: _managingEvents ? null : _manageEvents,
             ),
 
           if (widget.onRecover != null)
             IconButton(
-              tooltip: '重新读取 / 从备份恢复',
+              tooltip: AppLanguage.text('重新读取 / 从备份恢复'),
               onPressed: _recovering ? null : () => _recover(),
               icon: const Icon(Icons.restore),
             ),
@@ -357,7 +358,7 @@ class _DaySchedulePageState extends State<DaySchedulePage>
                   alignment: Alignment.centerRight,
                   child: TextButton.icon(
                     icon: const Icon(Icons.view_week_outlined),
-                    label: const Text('周课表'),
+                    label: const UiText('周课表'),
                     onPressed: () async {
                       final target = await widget.onOpenWeek!(
                         widget.controller.selectedDate,
@@ -377,7 +378,7 @@ class _DaySchedulePageState extends State<DaySchedulePage>
               key: const Key('day-schedule-add-task'),
               onPressed: _adding ? null : _showAddTaskDialog,
               icon: const Icon(Icons.add),
-              label: const Text('添加任务'),
+              label: const UiText('添加任务'),
             )
           : null,
     );
@@ -407,7 +408,7 @@ class _DaySchedulePageState extends State<DaySchedulePage>
               FilledButton.icon(
                 onPressed: widget.controller.retry,
                 icon: const Icon(Icons.refresh),
-                label: const Text('重试'),
+                label: const UiText('重试'),
               ),
             ],
           ),
@@ -480,7 +481,7 @@ class _DaySchedulePageState extends State<DaySchedulePage>
                         ),
                       ),
                 icon: const Icon(Icons.add),
-                label: const Text('新建作业'),
+                label: const UiText('新建作业'),
               ),
           ],
         ),
@@ -497,7 +498,9 @@ class _DaySchedulePageState extends State<DaySchedulePage>
                 key: Key('assignment-deadline-${assignment.id}'),
                 leading: const Icon(Icons.assignment_outlined),
                 title: Text(assignment.title),
-                subtitle: Text('作业截止 · ${_formatDateTime(assignment.dueAt)}'),
+                subtitle: UiText.template("作业截止 · {0}", [
+                  _formatDateTime(assignment.dueAt),
+                ]),
                 onTap: widget.onOpenAssignment == null || _opening
                     ? null
                     : () => _open(() => widget.onOpenAssignment!(assignment)),
@@ -517,7 +520,7 @@ class _DaySchedulePageState extends State<DaySchedulePage>
                 TextButton.icon(
                   onPressed: _adding ? null : _showAddTaskDialog,
                   icon: const Icon(Icons.add, size: 18),
-                  label: const Text('创建第一项任务'),
+                  label: const UiText('创建第一项任务'),
                 ),
             ],
           )
@@ -536,7 +539,9 @@ class _DaySchedulePageState extends State<DaySchedulePage>
         if (schedule.completedTasks.isNotEmpty)
           ExpansionTile(
             key: const Key('completed-tasks'),
-            title: Text('已完成任务（全部）· ${schedule.completedTasks.length}'),
+            title: UiText.template("已完成任务（全部）· {0}", [
+              schedule.completedTasks.length,
+            ]),
             children: [
               for (final task in schedule.completedTasks)
                 _UnscheduledTaskTile(
@@ -567,7 +572,7 @@ class _DaySchedulePageState extends State<DaySchedulePage>
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('$label读取失败。健康来源仍可使用；如有旧记录，为上次成功读取的数据。'),
+            UiText.template("{0}读取失败。健康来源仍可使用；如有旧记录，为上次成功读取的数据。", [label]),
             Wrap(
               spacing: 8,
               children: [
@@ -575,12 +580,12 @@ class _DaySchedulePageState extends State<DaySchedulePage>
                   onPressed: widget.controller.isLoading
                       ? null
                       : widget.controller.retry,
-                  child: const Text('重试'),
+                  child: const UiText('重试'),
                 ),
                 if (recover != null)
                   TextButton(
                     onPressed: _recovering ? null : recover,
-                    child: Text('恢复$label'),
+                    child: UiText.template("恢复{0}", [label]),
                   ),
               ],
             ),
@@ -611,13 +616,14 @@ class _DemoDataBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final scheme = Theme.of(context).colorScheme;
     return Container(
       key: const Key('day-schedule-demo-banner'),
       width: double.infinity,
       color: scheme.tertiaryContainer,
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-      child: Text(
+      child: UiText(
         '演示数据：仅存内存，退出后不保留',
         style: Theme.of(
           context,
@@ -657,6 +663,7 @@ class _DateNavigatorState extends State<_DateNavigator> {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final controller = widget.controller;
     final selected = controller.selectedDate;
     final monday = DateTime(
@@ -672,7 +679,7 @@ class _DateNavigatorState extends State<_DateNavigator> {
           Row(
             children: [
               IconButton(
-                tooltip: '前一天',
+                tooltip: AppLanguage.text('前一天'),
                 onPressed: controller.goToPreviousDay,
                 icon: const Icon(Icons.chevron_left),
               ),
@@ -688,7 +695,7 @@ class _DateNavigatorState extends State<_DateNavigator> {
                 ),
               ),
               IconButton(
-                tooltip: '后一天',
+                tooltip: AppLanguage.text('后一天'),
                 onPressed: controller.goToNextDay,
                 icon: const Icon(Icons.chevron_right),
               ),
@@ -725,7 +732,7 @@ class _DateNavigatorState extends State<_DateNavigator> {
                                 ),
                                 child: Column(
                                   children: [
-                                    Text(
+                                    UiText(
                                       const [
                                         '一',
                                         '二',
@@ -766,7 +773,7 @@ class _DateNavigatorState extends State<_DateNavigator> {
               TextButton(
                 key: const Key('schedule-today'),
                 onPressed: () => controller.loadDay(DateTime.now()),
-                child: const Text('今天'),
+                child: const UiText('今天'),
               ),
             ],
           ),
@@ -783,9 +790,10 @@ class _SectionTitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Text(label, style: Theme.of(context).textTheme.titleLarge),
+      child: UiText(label, style: Theme.of(context).textTheme.titleLarge),
     );
   }
 }
@@ -797,6 +805,7 @@ class _EmptyMessage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
@@ -811,7 +820,10 @@ class _EmptyMessage extends StatelessWidget {
             ),
             const SizedBox(width: 14),
             Expanded(
-              child: Text(label, style: Theme.of(context).textTheme.bodyMedium),
+              child: UiText(
+                label,
+                style: Theme.of(context).textTheme.bodyMedium,
+              ),
             ),
           ],
         ),
@@ -841,6 +853,7 @@ class _ScheduledItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final timeRange = _formatRange(item);
     final subtitle =
         '${item.sourceType == ScheduleSourceType.task ? '计划 ' : ''}'
@@ -911,61 +924,67 @@ class _ScheduledTaskDetailsState extends State<_ScheduledTaskDetails> {
   }
 
   @override
-  Widget build(BuildContext context) => ExpansionTile(
-    title: const Text('任务详情'),
-    onExpansionChanged: (expanded) {
-      if (expanded) _load();
-    },
-    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-    expandedCrossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      if (_future == null)
-        const SizedBox.shrink()
-      else
-        FutureBuilder<Task>(
-          future: _future,
-          builder: (context, snapshot) {
-            if (snapshot.connectionState != ConnectionState.done) {
-              return const Padding(
-                padding: EdgeInsets.only(bottom: 12),
-                child: LinearProgressIndicator(),
-              );
-            }
-            final task = snapshot.data;
-            if (task == null || snapshot.hasError) {
-              return Padding(
-                padding: EdgeInsets.only(bottom: 12),
-                child: Column(
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return ExpansionTile(
+        title: const UiText('任务详情'),
+        onExpansionChanged: (expanded) {
+          if (expanded) _load();
+        },
+        childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+        expandedCrossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          if (_future == null)
+            const SizedBox.shrink()
+          else
+            FutureBuilder<Task>(
+              future: _future,
+              builder: (context, snapshot) {
+                if (snapshot.connectionState != ConnectionState.done) {
+                  return const Padding(
+                    padding: EdgeInsets.only(bottom: 12),
+                    child: LinearProgressIndicator(),
+                  );
+                }
+                final task = snapshot.data;
+                if (task == null || snapshot.hasError) {
+                  return Padding(
+                    padding: EdgeInsets.only(bottom: 12),
+                    child: Column(
+                      children: [
+                        const UiText('任务详情读取失败，请重试。'),
+                        TextButton(
+                          onPressed: () => setState(() {
+                            _future = widget.loadTask();
+                          }),
+                          child: const UiText('重试详情'),
+                        ),
+                      ],
+                    ),
+                  );
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text('任务详情读取失败，请重试。'),
-                    TextButton(
-                      onPressed: () => setState(() {
-                        _future = widget.loadTask();
-                      }),
-                      child: const Text('重试详情'),
+                    UiText.template("估时 {0} 分钟", [task.estimatedMinutes]),
+                    if (task.scheduledRange != null)
+                      UiText.template("计划 {0} → {1}", [
+                        _formatDateTime(task.scheduledRange!.start),
+                        _formatDateTime(task.scheduledRange!.end),
+                      ]),
+                    UiText(
+                      task.dueAt == null
+                          ? '截止：未设置'
+                          : '截止 ${_formatDateTime(task.dueAt!)}',
                     ),
                   ],
-                ),
-              );
-            }
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('估时 ${task.estimatedMinutes} 分钟'),
-                if (task.scheduledRange != null)
-                  Text(
-                    '计划 ${_formatDateTime(task.scheduledRange!.start)} → ${_formatDateTime(task.scheduledRange!.end)}',
-                  ),
-                Text(
-                  task.dueAt == null
-                      ? '截止：未设置'
-                      : '截止 ${_formatDateTime(task.dueAt!)}',
-                ),
-              ],
-            );
-          },
-        ),
-    ],
+                );
+              },
+            ),
+        ],
+      );
+    },
   );
 }
 
@@ -983,6 +1002,7 @@ class _UnscheduledTaskTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final due = task.dueAt == null
         ? '无截止时间'
         : '截止 ${_formatDateTime(task.dueAt!)}';
@@ -992,7 +1012,7 @@ class _UnscheduledTaskTile extends StatelessWidget {
       child: ListTile(
         leading: const CircleAvatar(child: Icon(Icons.pending_actions)),
         title: Text(task.title),
-        subtitle: Text('${task.estimatedMinutes} 分钟 · $due'),
+        subtitle: UiText.template("{0} 分钟 · {1}", [task.estimatedMinutes, due]),
         trailing: _TaskActions(
           id: task.id,
           completed: task.isCompleted,
@@ -1017,25 +1037,30 @@ class _TaskActions extends StatelessWidget {
   final ValueChanged<String>? onAction;
 
   @override
-  Widget build(BuildContext context) => Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      if (onToggle != null)
-        Checkbox(value: completed, onChanged: (v) => onToggle!(v ?? false))
-      else if (completed)
-        const Icon(Icons.check, semanticLabel: '已完成'),
-      if (onAction != null)
-        PopupMenuButton<String>(
-          key: Key('task-actions-$id'),
-          tooltip: '任务操作',
-          onSelected: onAction,
-          itemBuilder: (_) => const [
-            PopupMenuItem(value: 'edit', child: Text('编辑 / 安排时间')),
-            PopupMenuItem(value: 'copy', child: Text('复制任务')),
-            PopupMenuItem(value: 'delete', child: Text('删除任务')),
-          ],
-        ),
-    ],
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (onToggle != null)
+            Checkbox(value: completed, onChanged: (v) => onToggle!(v ?? false))
+          else if (completed)
+            const Icon(Icons.check, semanticLabel: '已完成'),
+          if (onAction != null)
+            PopupMenuButton<String>(
+              key: Key('task-actions-$id'),
+              tooltip: AppLanguage.text('任务操作'),
+              onSelected: onAction,
+              itemBuilder: (_) => const [
+                PopupMenuItem(value: 'edit', child: UiText('编辑 / 安排时间')),
+                PopupMenuItem(value: 'copy', child: UiText('复制任务')),
+                PopupMenuItem(value: 'delete', child: UiText('删除任务')),
+              ],
+            ),
+        ],
+      );
+    },
   );
 }
 

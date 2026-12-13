@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -76,27 +77,29 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
     final minutes = await showDialog<int>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('自定义专注时长'),
+        title: const UiText('自定义专注时长'),
         scrollable: true,
         content: Form(
           key: form,
           child: TextFormField(
             initialValue: input,
             keyboardType: TextInputType.number,
-            decoration: const InputDecoration(labelText: '分钟（1–180）'),
+            decoration: const InputDecoration(label: UiText('分钟（1–180）')),
             onChanged: (value) => input = value,
             validator: (value) {
               final amount = int.tryParse(value?.trim() ?? '');
-              return amount == null || amount < 1 || amount > 180
-                  ? '请输入 1 到 180 的整数。'
-                  : null;
+              return AppLanguage.validation(
+                amount == null || amount < 1 || amount > 180
+                    ? '请输入 1 到 180 的整数。'
+                    : null,
+              );
             },
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('取消'),
+            child: const UiText('取消'),
           ),
           FilledButton(
             onPressed: () {
@@ -104,7 +107,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
                 Navigator.pop(context, int.parse(input.trim()));
               }
             },
-            child: const Text('应用'),
+            child: const UiText('应用'),
           ),
         ],
       ),
@@ -120,6 +123,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final seconds = (_timer.remaining.inMilliseconds / 1000).ceil();
     final display =
         '${(seconds ~/ 60).toString().padLeft(2, '0')}:${(seconds % 60).toString().padLeft(2, '0')}';
@@ -131,13 +135,13 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
         ? '已暂停'
         : '准备开始';
     return Scaffold(
-      appBar: AppBar(title: const Text('专注计时')),
+      appBar: AppBar(title: const UiText('专注计时')),
       body: ModuleBody(
         child: ListView(
           padding: const EdgeInsets.all(20),
           children: [
             if (_timer.label case final label?)
-              Text(label, style: Theme.of(context).textTheme.titleLarge),
+              UiText(label, style: Theme.of(context).textTheme.titleLarge),
             Text(status),
             Semantics(
               label: '剩余 ${seconds ~/ 60} 分 ${seconds % 60} 秒',
@@ -152,7 +156,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
                   1 -
                   _timer.remaining.inMilliseconds /
                       _timer.duration.inMilliseconds,
-              semanticsLabel: '本轮专注进度',
+              semanticsLabel: AppLanguage.text('本轮专注进度'),
             ),
             const SizedBox(height: 18),
             Wrap(
@@ -160,7 +164,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
               children: [
                 for (final minutes in [5, 15, 25, 45, 60])
                   ChoiceChip(
-                    label: Text('$minutes 分钟'),
+                    label: UiText.template("{0} 分钟", [minutes]),
                     selected: _timer.duration.inMinutes == minutes,
                     onSelected: _timer.started && !_timer.finished
                         ? null
@@ -170,7 +174,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
                   onPressed: _timer.started && !_timer.finished
                       ? null
                       : _customDuration,
-                  child: const Text('自定义'),
+                  child: const UiText('自定义'),
                 ),
               ],
             ),
@@ -181,7 +185,7 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
                 FilledButton.icon(
                   onPressed: _toggle,
                   icon: Icon(_timer.running ? Icons.pause : Icons.play_arrow),
-                  label: Text(
+                  label: UiText(
                     _timer.running
                         ? '暂停'
                         : _timer.finished
@@ -198,12 +202,12 @@ class _FocusTimerPageState extends State<FocusTimerPage> {
                           _ticker?.cancel();
                           setState(_timer.reset);
                         },
-                  child: const Text('重置'),
+                  child: const UiText('重置'),
                 ),
               ],
             ),
             const SizedBox(height: 12),
-            const Text('返回其他页面时继续计时。本轮进度在本次应用运行期间保留。'),
+            const UiText('返回其他页面时继续计时。本轮进度在本次应用运行期间保留。'),
           ],
         ),
       ),

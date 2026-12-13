@@ -1,3 +1,4 @@
+import '../l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 
 import '../../features/academic/models/assignment.dart';
@@ -111,6 +112,7 @@ class _GardenHomeSummaryState extends State<GardenHomeSummary>
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final now = DateTime.now();
     if (_loadedDate.year != now.year ||
         _loadedDate.month != now.month ||
@@ -126,19 +128,23 @@ class _GardenHomeSummaryState extends State<GardenHomeSummary>
           return TextButton.icon(
             onPressed: _refresh,
             icon: const Icon(Icons.refresh, size: 16),
-            label: const Text('今日摘要暂时无法读取，点击重试'),
+            label: const UiText('今日摘要暂时无法读取，点击重试'),
           );
         }
         final summary = snapshot.data;
         if (summary == null) {
-          return Text('正在读取今日安排…', style: theme.textTheme.bodySmall);
+          return UiText('正在读取今日安排…', style: theme.textTheme.bodySmall);
         }
         Widget metric(String title, int value, String route) => TextButton(
           onPressed: () => _open(route),
           child: Text.rich(
             TextSpan(
               children: [
-                TextSpan(text: '$title  ', style: theme.textTheme.bodyMedium),
+                TextSpan(
+                  text:
+                      '${AppLanguage.text(title, language: AppLanguage.of(context))}  ',
+                  style: theme.textTheme.bodyMedium,
+                ),
                 TextSpan(text: '$value', style: theme.textTheme.titleMedium),
               ],
             ),
@@ -161,12 +167,12 @@ class _GardenHomeSummaryState extends State<GardenHomeSummary>
               TextButton.icon(
                 onPressed: () => _open('/academic'),
                 icon: const Icon(Icons.add, size: 15),
-                label: const Text('添加第一门课程'),
+                label: const UiText('添加第一门课程'),
               )
             else if (summary.reminder != null)
               TextButton(
                 onPressed: () => _open('/today'),
-                child: Text(
+                child: UiText(
                   summary.reminder!,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,

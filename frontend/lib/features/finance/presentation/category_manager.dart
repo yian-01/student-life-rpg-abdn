@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/presentation/record_editor_dialog.dart';
@@ -126,16 +127,18 @@ class _CategoryManagerDialogState extends State<CategoryManagerDialog> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('删除分类？'),
-        content: Text('删除“${category.name}”后无法撤销。被记录或预算引用时不能删除。'),
+        title: const UiText('删除分类？'),
+        content: UiText.template("删除“{0}”后无法撤销。被记录或预算引用时不能删除。", [
+          category.name,
+        ]),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('取消'),
+            child: const UiText('取消'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('删除'),
+            child: const UiText('删除'),
           ),
         ],
       ),
@@ -145,7 +148,7 @@ class _CategoryManagerDialogState extends State<CategoryManagerDialog> {
     if (!saved && mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
+          content: UiText(
             _errorMessage(widget.controller.error, '删除失败，请检查引用后重试。'),
           ),
         ),
@@ -155,9 +158,10 @@ class _CategoryManagerDialogState extends State<CategoryManagerDialog> {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final categories = widget.controller.availableCategories;
     return AlertDialog(
-      title: const Text('分类管理'),
+      title: const UiText('分类管理'),
       content: SizedBox(
         width: 420,
         child: SingleChildScrollView(
@@ -170,7 +174,7 @@ class _CategoryManagerDialogState extends State<CategoryManagerDialog> {
                   Expanded(
                     child: TextField(
                       controller: _nameController,
-                      decoration: const InputDecoration(labelText: '新分类名称'),
+                      decoration: const InputDecoration(label: UiText('新分类名称')),
                     ),
                   ),
                   const SizedBox(width: 8),
@@ -180,7 +184,7 @@ class _CategoryManagerDialogState extends State<CategoryManagerDialog> {
                         .map(
                           (type) => DropdownMenuItem(
                             value: type,
-                            child: Text(
+                            child: UiText(
                               type == FinanceType.expense ? '支出' : '收入',
                             ),
                           ),
@@ -196,38 +200,38 @@ class _CategoryManagerDialogState extends State<CategoryManagerDialog> {
                       final name = _nameController.text;
                       if (name.trim().isEmpty) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('分类名称不能为空。')),
+                          const SnackBar(content: UiText('分类名称不能为空。')),
                         );
                         return;
                       }
                       _add();
                     },
-                    child: const Text('添加'),
+                    child: const UiText('添加'),
                   ),
                 ],
               ),
               const SizedBox(height: 12),
               if (categories.isEmpty)
-                const Text('暂无分类')
+                const UiText('暂无分类')
               else
                 ...categories.map(
                   (category) => ListTile(
                     dense: true,
                     contentPadding: EdgeInsets.zero,
                     title: Text(category.name, overflow: TextOverflow.ellipsis),
-                    subtitle: Text(
+                    subtitle: UiText(
                       category.type == FinanceType.expense ? '支出' : '收入',
                     ),
                     trailing: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         IconButton(
-                          tooltip: '编辑',
+                          tooltip: AppLanguage.text('编辑'),
                           onPressed: () => _edit(category),
                           icon: const Icon(Icons.edit, size: 18),
                         ),
                         IconButton(
-                          tooltip: '删除',
+                          tooltip: AppLanguage.text('删除'),
                           onPressed: () => _delete(category),
                           icon: const Icon(Icons.delete, size: 18),
                         ),
@@ -242,7 +246,7 @@ class _CategoryManagerDialogState extends State<CategoryManagerDialog> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('关闭'),
+          child: const UiText('关闭'),
         ),
       ],
     );
@@ -286,37 +290,42 @@ class _CategoryFormDialogState extends State<_CategoryFormDialog> {
   }
 
   @override
-  Widget build(BuildContext context) => RecordEditorDialog(
-    title: widget.title,
-    onSave: () => widget.onSave(_name.text, _type),
-    child: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        TextField(
-          key: const Key('category-name'),
-          controller: _name,
-          decoration: const InputDecoration(labelText: '名称'),
+  Widget build(BuildContext context) => Builder(
+    builder: (context) {
+      AppLanguage.of(context);
+      return RecordEditorDialog(
+        title: widget.title,
+        onSave: () => widget.onSave(_name.text, _type),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              key: const Key('category-name'),
+              controller: _name,
+              decoration: const InputDecoration(label: UiText('名称')),
+            ),
+            const SizedBox(height: 8),
+            DropdownButtonFormField<FinanceType>(
+              initialValue: _type,
+              isExpanded: true,
+              decoration: const InputDecoration(label: UiText('类型')),
+              items: FinanceType.values
+                  .map(
+                    (type) => DropdownMenuItem(
+                      value: type,
+                      child: UiText(type == FinanceType.expense ? '支出' : '收入'),
+                    ),
+                  )
+                  .toList(),
+              onChanged: widget.typeEnabled
+                  ? (value) {
+                      if (value != null) setState(() => _type = value);
+                    }
+                  : null,
+            ),
+          ],
         ),
-        const SizedBox(height: 8),
-        DropdownButtonFormField<FinanceType>(
-          initialValue: _type,
-          isExpanded: true,
-          decoration: const InputDecoration(labelText: '类型'),
-          items: FinanceType.values
-              .map(
-                (type) => DropdownMenuItem(
-                  value: type,
-                  child: Text(type == FinanceType.expense ? '支出' : '收入'),
-                ),
-              )
-              .toList(),
-          onChanged: widget.typeEnabled
-              ? (value) {
-                  if (value != null) setState(() => _type = value);
-                }
-              : null,
-        ),
-      ],
-    ),
+      );
+    },
   );
 }

@@ -24,6 +24,7 @@ abstract final class GardenTheme {
       brightness: brightness,
       colorScheme: scheme,
       fontFamily: 'GardenSerif',
+      fontFamilyFallback: const ['GardenKorean'],
       scaffoldBackgroundColor: Colors.transparent,
       canvasColor: background,
       textTheme: TextTheme(

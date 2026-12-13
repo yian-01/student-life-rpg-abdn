@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 
 import '../models/section_state.dart';
@@ -28,6 +29,7 @@ class DashboardSectionView<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(16),
@@ -35,7 +37,7 @@ class DashboardSectionView<T> extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(title, style: Theme.of(context).textTheme.titleMedium),
+            UiText(title, style: Theme.of(context).textTheme.titleMedium),
             if (description != null)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
@@ -67,7 +69,7 @@ class DashboardSectionView<T> extends StatelessWidget {
                   height: 16,
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
-                Text('加载中'),
+                UiText('加载中'),
               ],
             ),
           ),
@@ -75,14 +77,14 @@ class DashboardSectionView<T> extends StatelessWidget {
       case SectionStatus.notIntegrated:
         return const Padding(
           padding: EdgeInsets.symmetric(vertical: 12),
-          child: Text('未接入'),
+          child: UiText('未接入'),
         );
       case SectionStatus.error:
         final error = state.error;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text('加载失败'),
+            const UiText('加载失败'),
             const SizedBox(height: 4),
             Text(
               '$error',
@@ -93,7 +95,10 @@ class DashboardSectionView<T> extends StatelessWidget {
             if (onRetry != null)
               Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: TextButton(onPressed: onRetry, child: const Text('重试')),
+                child: TextButton(
+                  onPressed: onRetry,
+                  child: const UiText('重试'),
+                ),
               ),
           ],
         );
@@ -103,7 +108,7 @@ class DashboardSectionView<T> extends StatelessWidget {
         if (builder == null) {
           return const Padding(
             padding: EdgeInsets.symmetric(vertical: 12),
-            child: Text('暂无数据'),
+            child: UiText('暂无数据'),
           );
         }
         return builder(context, data);

@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 
 import '../../hud/models/hud_view_data.dart';
@@ -19,6 +20,7 @@ class SceneViewport extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final SceneTransform transform;
@@ -51,7 +53,7 @@ class SceneViewport extends StatelessWidget {
                     fit: BoxFit.fill,
                     semanticLabel: '卧室与左侧 Menu 门',
                     errorBuilder: (_, _, _) =>
-                        const Center(child: Text('卧室素材加载失败，请重新启动应用')),
+                        const Center(child: UiText('卧室素材加载失败，请重新启动应用')),
                   ),
                 ),
                 Positioned(

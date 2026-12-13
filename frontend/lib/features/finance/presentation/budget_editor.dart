@@ -1,3 +1,4 @@
+import '../../../app/l10n/ui_text.dart';
 import 'package:flutter/material.dart';
 
 import '../../../shared/presentation/record_editor_dialog.dart';
@@ -76,6 +77,7 @@ class _BudgetEditorDialogState extends State<BudgetEditorDialog> {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final categories = widget.controller.expenseCategories;
     return RecordEditorDialog(
       title: '设置分类月度预算',
@@ -98,7 +100,7 @@ class _BudgetEditorDialogState extends State<BudgetEditorDialog> {
           DropdownButtonFormField<String>(
             initialValue: _categoryId,
             isExpanded: true,
-            decoration: const InputDecoration(labelText: '支出分类'),
+            decoration: const InputDecoration(label: UiText('支出分类')),
             items: categories
                 .map(
                   (category) => DropdownMenuItem(
@@ -115,8 +117,8 @@ class _BudgetEditorDialogState extends State<BudgetEditorDialog> {
             controller: _amount,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             decoration: const InputDecoration(
-              labelText: '月预算（元，0 为有效预算）',
-              hintText: '例如 500 或 0',
+              label: UiText('月预算（元，0 为有效预算）'),
+              hint: UiText('例如 500 或 0'),
             ),
           ),
         ],
@@ -185,6 +187,7 @@ class _BudgetSectionState extends State<BudgetSection> {
 
   @override
   Widget build(BuildContext context) {
+    AppLanguage.of(context);
     final controller = widget.controller;
     final categories = controller.expenseCategories;
     return Column(
@@ -193,36 +196,34 @@ class _BudgetSectionState extends State<BudgetSection> {
         Row(
           children: [
             Expanded(
-              child: Text(
-                '分类月度预算 · ${_monthLabel()}',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
+              child: UiText.template("分类月度预算 · {0}", [
+                _monthLabel(),
+              ], style: Theme.of(context).textTheme.titleMedium),
             ),
             TextButton.icon(
               onPressed: controller.isLoading || categories.isEmpty
                   ? null
                   : () => showBudgetEditor(context, controller: controller),
               icon: const Icon(Icons.add, size: 18),
-              label: const Text('设置预算'),
+              label: const UiText('设置预算'),
             ),
           ],
         ),
-        if (controller.isLoading) const Text('加载中'),
+        if (controller.isLoading) const UiText('加载中'),
         if (controller.error != null) ...[
-          Text(
-            '错误：${controller.error}',
-            style: TextStyle(color: Theme.of(context).colorScheme.error),
-          ),
+          UiText.template("错误：{0}", [
+            controller.error,
+          ], style: TextStyle(color: Theme.of(context).colorScheme.error)),
           Align(
             alignment: Alignment.centerLeft,
             child: TextButton(
               onPressed: controller.retry,
-              child: const Text('重试'),
+              child: const UiText('重试'),
             ),
           ),
         ],
         if (categories.isEmpty)
-          const Text('暂无支出分类')
+          const UiText('暂无支出分类')
         else
           ...categories.map((category) {
             final isSet = controller.isBudgetSet(category.id);
@@ -250,9 +251,9 @@ class _BudgetSectionState extends State<BudgetSection> {
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(isSet ? '${formatAmountMinor(amount ?? 0)} 元' : '—'),
+                  UiText(isSet ? '${formatAmountMinor(amount ?? 0)} 元' : '—'),
                   IconButton(
-                    tooltip: '设置',
+                    tooltip: AppLanguage.text('设置'),
                     onPressed: controller.isSaving
                         ? null
                         : () => showBudgetEditor(
@@ -263,7 +264,7 @@ class _BudgetSectionState extends State<BudgetSection> {
                     icon: const Icon(Icons.edit, size: 18),
                   ),
                   IconButton(
-                    tooltip: '清除',
+                    tooltip: AppLanguage.text('清除'),
                     onPressed: (!isSet || controller.isSaving)
                         ? null
                         : () => controller.removeBudget(category.id),
