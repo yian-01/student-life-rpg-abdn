@@ -202,7 +202,7 @@ void main() {
       await changeDate(tester, 'exam-end', DateTime(2028, 2, 29, 10));
       await tester.tap(find.widgetWithText(FilledButton, '保存'));
       await tester.pumpAndSettle();
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
       expect(controller.selectedDate, day);
       expect(
@@ -264,7 +264,7 @@ void main() {
       await changeDate(tester, 'assignment-due', DateTime(2028, 2, 29, 18));
       await tester.tap(find.widgetWithText(FilledButton, '保存'));
       await tester.pumpAndSettle();
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
       expect(controller.selectedDate, day);
       expect(controller.schedule!.assignmentDeadlines, isEmpty);
@@ -314,12 +314,12 @@ void main() {
       expect(find.byKey(const Key('schedule-record-delete')), findsNothing);
       expect(find.byKey(const Key('schedule-record-edit')), findsNothing);
       expect(find.text('进入学期与课程管理'), findsOneWidget);
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
       await tapRow(tester, '事件源');
       expect(find.text('事件详情'), findsOneWidget);
       expect(find.text('事件备注'), findsOneWidget);
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
       await tapRow(tester, '任务源');
       expect(find.text('编辑任务'), findsOneWidget);
@@ -400,7 +400,7 @@ void main() {
       save();
       await tester.pumpAndSettle();
       expect(await data.exams.list(), hasLength(1));
-      await tester.pageBack();
+      await tester.tap(find.byType(BackButton).last);
       await tester.pumpAndSettle();
       expect(find.text('保留的新标题'), findsOneWidget);
       await data.exams.remove('exam');
